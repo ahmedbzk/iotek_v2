@@ -1,9 +1,20 @@
-<div class="page-banner" [style.backgroundImage]="'url(' + bgImage + ')'">
-  <div class="banner-overlay"></div>
+<section class="page-banner" [style.--banner-fade]="fadeTo">
+  <!-- Photo and shade live in one layer so the whole layer can fade out at the bottom -->
+  <div class="banner-bg" aria-hidden="true">
+    <div class="banner-overlay"></div>
+  </div>
+
   <div class="container banner-content">
-    <h1 class="banner-title animate-fade-up">{{ title }}</h1>
+    <nav class="banner-breadcrumb" [attr.aria-label]="t().breadcrumb">
+      <a routerLink="/">{{ t().home }}</a>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      <span aria-current="page">{{ title }}</span>
+    </nav>
+
+    <h1 class="banner-title">{{ title }}</h1>
+    <span class="banner-accent" aria-hidden="true"></span>
     @if (subtitle) {
-      <p class="banner-subtitle animate-fade-up" style="animation-delay: 0.2s;">{{ subtitle }}</p>
+      <p class="banner-subtitle">{{ subtitle }}</p>
     }
   </div>
-</div>
+</section>

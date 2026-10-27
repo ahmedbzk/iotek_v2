@@ -1,11 +1,19 @@
+// The host keeps the full (unscrolled) height in the page flow so shrinking the bar on scroll
+// never shifts the layout — otherwise scroll anchoring pulls scrollY back under the threshold
+// and the header flickers between both states. The empty strip below a shrunk bar lets clicks through.
 :host {
   display: block;
   position: sticky;
   top: 0;
   z-index: 1000;
+  height: 101px; // bar + 1px border
+  pointer-events: none;
+
+  @media (max-width: 480px) { height: 71px; }
 }
 
 .site-header {
+  pointer-events: auto;
   background: #fff;
   border-bottom: 1px solid rgba(0, 0, 0, 0.07);
   transition: box-shadow 0.3s ease;
@@ -13,7 +21,7 @@
   &.scrolled {
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
     .header-inner { height: 70px; }
-    .logo-img { height: 50px; }
+    .logo-img { height: 48px; }
   }
 }
 
@@ -36,12 +44,12 @@
 }
 
 .logo-img {
-  height: 70px;
+  height: 64px;
   width: auto;
   object-fit: contain;
   transition: height 0.3s ease;
 
-  @media (max-width: 480px) { height: 50px; }
+  @media (max-width: 480px) { height: 46px; }
 }
 
 /* ── Desktop Nav ── */
@@ -168,7 +176,7 @@
   border: none;
   cursor: pointer;
   padding: 6px;
-  margin-left: auto;
+  margin-left: 0.5rem;
   width: 40px;
   height: 40px;
   border-radius: 8px;
@@ -200,31 +208,49 @@
 .mobile-menu {
   position: fixed;
   top: 0;
-  right: -100%;
-  width: min(320px, 88vw);
+  right: 0;
+  width: min(340px, 88vw);
   height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background: #fff;
   box-shadow: -8px 0 40px rgba(0,0,0,0.14);
   overflow-y: auto;
-  transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  visibility: hidden; // keeps closed-menu links out of the tab order
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.35s;
   z-index: 1001;
 
-  &.open { right: 0; }
+  &.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; &.open { transition: none; } }
 }
 
 .mobile-menu-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid rgba(0,0,0,0.07);
+  flex-shrink: 0;
+  padding: 0 1.25rem;
   height: 76px;
+  background: #fff;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
 
-  @media (max-width: 480px) { height: 64px; }
+  @media (max-width: 480px) { height: 70px; }
 }
 
+.mobile-logo-link { display: flex; line-height: 0; }
+
 .mobile-logo {
-  height: 38px;
+  height: 44px;
   width: auto;
   object-fit: contain;
 }
@@ -233,34 +259,45 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   background: #f4f5f7;
   border: none;
   border-radius: 50%;
   cursor: pointer;
   color: #444;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s;
 
-  &:hover { background: #e8eaed; }
+  &:hover { background: #e8eaed; color: var(--color-primary); }
+  &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 }
 
 .mobile-nav {
-  padding: 1rem 1.25rem 2rem;
+  padding: 0.75rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 2px;
 }
 
+.mobile-nav-group,
+.mobile-nav > .mobile-nav-link {
+  border-bottom: 1px solid #f0f2f4;
+}
+
+// Square corners keep the separator line straight
+.mobile-nav > .mobile-nav-link,
+.mobile-nav-group > .mobile-nav-link { border-radius: 0; }
+
 .mobile-nav-link {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 50px;
   font-family: var(--font-heading);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   color: #2a2a2a;
-  padding: 0.75rem 0.9rem;
+  padding: 0.75rem 0.85rem;
   border-radius: 8px;
   text-decoration: none;
   background: none;
@@ -270,47 +307,167 @@
   text-align: left;
   transition: color 0.2s, background 0.2s;
 
-  svg { transition: transform 0.3s; flex-shrink: 0; }
-  svg.rotate { transform: rotate(180deg); }
+  svg { transition: transform 0.3s; flex-shrink: 0; color: #8a9199; }
+  svg.rotate { transform: rotate(180deg); color: var(--color-primary); }
 
-  &:hover { color: var(--color-primary); background: rgba(0,171,205,0.07); }
+  &:hover { color: var(--color-primary); background: rgba(0,171,205,0.06); }
+  &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+
+  // Current page (or a group containing it)
+  &.active {
+    color: var(--color-primary);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 3px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--color-primary);
+      transform: translateY(-50%);
+    }
+  }
 }
+
+.mobile-nav-group.expanded > .mobile-nav-link { color: var(--color-primary); }
 
 .mobile-dropdown {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease;
-  &.open { max-height: 500px; }
+  visibility: hidden; // keeps collapsed links out of the tab order
+  transition: max-height 0.3s ease, visibility 0s linear 0.3s;
+
+  &.open {
+    max-height: 600px;
+    visibility: visible;
+    transition: max-height 0.35s ease, visibility 0s;
+  }
 }
 
 .mobile-dropdown-item {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 13.5px;
+  min-height: 44px;
+  font-size: 14px;
   color: #555;
-  padding: 0.65rem 0.9rem 0.65rem 1.6rem;
+  padding: 0.55rem 0.85rem 0.55rem 1.25rem;
+  margin-bottom: 2px;
+  border-radius: 8px;
   text-decoration: none;
-  border-bottom: 1px solid #f6f7f9;
   transition: color 0.2s, background 0.2s;
 
   .dropdown-layer-icon {
     width: 15px;
     height: 15px;
     color: var(--color-primary);
+    opacity: 0.7;
   }
 
-  &:hover {
+  &:hover { color: var(--color-primary); background: rgba(0,171,205,0.06); }
+
+  &.active {
     color: var(--color-primary);
-    background: rgba(0,171,205,0.07);
+    font-weight: 600;
+    background: rgba(0,171,205,0.08);
+
+    .dropdown-layer-icon { opacity: 1; }
   }
+
+  &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+}
+
+.mobile-menu-footer {
+  margin-top: auto;
+  padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--color-bg-light);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile-lang {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.mobile-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &.active { background: var(--color-primary); color: #fff; }
+  &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+}
+
+.mobile-lang-code {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
 }
 
 .mobile-cta {
-  margin-top: 1.25rem;
   width: 100%;
   justify-content: center;
   gap: 0.5rem;
+}
+
+.mobile-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mobile-contact-title {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  margin-bottom: 0.15rem;
+}
+
+.mobile-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  text-decoration: none;
+
+  svg { flex-shrink: 0; color: var(--color-primary); }
+
+  small {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-text-light);
+  }
+
+  &:hover { color: var(--color-primary); }
 }
 
 .mobile-overlay {
@@ -319,4 +476,66 @@
   background: rgba(0,0,0,0.45);
   z-index: 1000;
   backdrop-filter: blur(2px);
+}
+
+/* ── Language Switch ── */
+.lang-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-left: 0.75rem;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg-light);
+
+  @media (max-width: 991px) { margin-left: auto; }
+}
+
+.lang-btn {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 0.45rem 0.7rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover { color: var(--color-primary); }
+
+  &.active {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Desktop width tiers ──
+   The header uses its own, wider container than page content so logo, nav, language switch and CTA
+   fit on one line; each tier tightens spacing so the row never overflows the container. */
+.header-inner.container { max-width: 1320px; }
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .header-inner { gap: 1rem; }
+  .logo-img { height: 56px; }
+  .nav-link { padding: 0.55rem 0.6rem; }
+  .lang-switch { margin-left: 0.5rem; }
+  .header-cta { margin-left: 0.5rem; padding: 0.6rem 1rem; }
+}
+
+// Narrow desktops/landscape tablets: drop the CTA ("Bize Ulaşın" is already in the nav)
+@media (min-width: 992px) and (max-width: 1199px) {
+  .header-inner { gap: 1rem; }
+  .logo-img { height: 52px; }
+  .nav-link { padding: 0.55rem 0.5rem; font-size: 13px; }
+  .lang-switch { margin-left: 0.5rem; }
+  .header-cta { display: none; }
 }

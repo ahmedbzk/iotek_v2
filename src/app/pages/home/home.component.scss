@@ -376,13 +376,20 @@
     transform: translateY(-5px);
   }
 
+  // Mobile: logo on the left, description and link stacked on the right
   @media (max-width: 767px) {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 1.25rem;
+    row-gap: 0.5rem;
     text-align: left;
     padding: 1.25rem;
 
-    .brand-logo-wrap { flex-shrink: 0; width: 120px; }
-    .brand-desc, .brand-link { align-self: flex-start; }
+    .brand-logo-wrap { grid-row: 1 / span 2; width: 120px; }
+    .brand-desc { align-self: end; }
+    .brand-link { align-self: start; margin-top: 0; }
   }
 }
 
@@ -612,101 +619,7 @@
   }
 }
 
-.home-contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-
-    @media (max-width: 600px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-
-    label {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--color-heading);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--color-border);
-      border-radius: var(--border-radius-md);
-      background: #fdfdfd;
-      font-family: inherit;
-      font-size: 15px;
-      color: var(--color-text);
-      transition: all 0.3s ease;
-
-      &:focus {
-        outline: none;
-        border-color: var(--color-primary);
-        box-shadow: 0 0 0 3px rgba(0,171,205,0.15);
-        background: #fff;
-      }
-
-      &::placeholder {
-        color: #adb5bd;
-      }
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-
-    .error-text {
-      color: #e74c3c;
-      font-size: 13px;
-      font-weight: 500;
-      margin-top: 4px;
-    }
-  }
-
-  .form-success {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1rem;
-    background: rgba(46, 204, 113, 0.1);
-    color: #27ae60;
-    border-radius: var(--border-radius-md);
-    font-weight: 600;
-    font-size: 15px;
-  }
+// Reserves the form's height until the deferred contact form loads, avoiding layout shift
+.contact-form-placeholder {
+  min-height: 720px;
 }
-
-.file-input {
-  padding: 0.75rem;
-  border: 1px dashed var(--color-border);
-  background: #fdfdfd;
-  cursor: pointer;
-
-  &::file-selector-button {
-    background: var(--color-primary);
-    color: #fff;
-    border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    margin-right: 1rem;
-    cursor: pointer;
-    font-weight: 500;
-    transition: opacity 0.3s;
-  }
-  &::file-selector-button:hover {
-    opacity: 0.9;
-  }
-}
-
-

@@ -1,57 +1,111 @@
 <app-page-banner
-  title="Ürünlerimiz"
-  subtitle="Endüstriyel Standartlarda İleri Teknoloji Donanımları"
-  bgImage="assets/banner.jpg">
+  [title]="t().banner.title"
+  [subtitle]="t().banner.subtitle"
+  fadeTo="var(--color-bg-light)">
 </app-page-banner>
 
-<section id="products-section" class="section products-section bg-accent">
+<section id="products-section" class="section products-section">
   <div class="container">
+
+    <!-- Beeses Audio redirect strip -->
+    <div class="beeses-strip">
+      <img src="assets/BeesesLogo.png" alt="Beeses Audio" class="beeses-logo" width="160" height="48" />
+      <div class="beeses-text">
+        <span class="beeses-badge">{{ t().beeses.badge }}</span>
+        <h2 class="beeses-title">{{ t().beeses.title }}</h2>
+        <p>{{ t().beeses.text }}</p>
+      </div>
+      <a [href]="beesesUrl" target="_blank" rel="noopener" class="btn btn-primary beeses-cta"
+         [attr.aria-label]="t().beeses.cta + ' (' + t().externalHint + ')'">
+        {{ t().beeses.cta }}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </a>
+    </div>
+
     <div class="products-layout">
-      <!-- Sidebar Tabs -->
-      <div class="products-sidebar shadow-sm">
-        <h3 class="sidebar-title">Ürün Kategorileri</h3>
+      <!-- Sidebar Filters -->
+      <aside class="products-sidebar">
+        <h3 class="sidebar-title">{{ t().sidebarTitle }}</h3>
         <ul class="category-tabs">
-          @for (cat of categories; track cat.id) {
-            <li class="tab-item" [class.active]="activeCategoryId === cat.id">
-              <button (click)="setActive(cat.id)">
-                <span>{{ cat.name }}</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
+          <li class="tab-item" [class.active]="activeFilter() === 'all'">
+            <button type="button" (click)="setActive('all')" [attr.aria-pressed]="activeFilter() === 'all'">
+              <span class="tab-code">ALL</span>
+              <span class="tab-name">{{ t().allProducts }}</span>
+            </button>
+          </li>
+          @for (cat of categories(); track cat.id) {
+            <li class="tab-item" [class.active]="activeFilter() === cat.id">
+              <button type="button" (click)="setActive(cat.id)" [attr.aria-pressed]="activeFilter() === cat.id">
+                <span class="tab-code">{{ cat.code }}</span>
+                <span class="tab-name">
+                  {{ cat.name }}
+                  <small>{{ t().productCount(cat.count) }}</small>
+                </span>
               </button>
             </li>
           }
         </ul>
-      </div>
+      </aside>
 
-      <!-- Main Content -->
+      <!-- Product Grid -->
       <div class="products-content">
-        @for (cat of categories; track cat.id) {
-          @if (activeCategoryId === cat.id) {
-            <div class="category-view animate-fade-up">
-              <div class="category-header">
-                <h2 class="h2">{{ cat.name }}</h2>
-                <div class="divider"></div>
+        <div class="category-header">
+          <h2 class="h2">{{ activeTitle() }}</h2>
+          <div class="divider"></div>
+        </div>
+
+        <div class="products-grid">
+          @for (prod of products(); track prod.id) {
+            <article class="product-card">
+              <div class="product-image">
+                <img [src]="prod.image" [alt]="prod.name" loading="lazy" />
               </div>
-              
-              <div class="products-grid">
-                @for (prod of cat.products; track prod.name; let i = $index) {
-                  <div class="product-card shadow-sm animate-fade-up" [style.animation-delay]="(i * 0.1) + 's'">
-                    <div class="product-image">
-                      <img [src]="prod.image" [alt]="prod.name">
-                    </div>
-                    <div class="product-info">
-                      <h4 class="h4">{{ prod.name }}</h4>
-                      <p class="text-muted">{{ prod.desc }}</p>
-                      <button class="btn btn-outline-primary btn-sm mt-3 w-full" style="font-weight: 600;">Detayları İncele</button>
-                    </div>
-                  </div>
-                }
+              <div class="product-info">
+                <span class="product-group">{{ prod.group }}</span>
+                <h3 class="product-name">{{ prod.name }}</h3>
+                <p class="product-desc">{{ prod.desc }}</p>
+                <div class="product-actions">
+                  @if (prod.beesesUrl) {
+                    <a [href]="prod.beesesUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm"
+                       [attr.aria-label]="prod.name + ' – ' + t().viewOnBeeses + ' (' + t().externalHint + ')'">
+                      {{ t().viewOnBeeses }}
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                      </svg>
+                    </a>
+                  } @else {
+                    <a routerLink="/iletisim" class="btn btn-primary btn-sm">{{ t().requestQuote }}</a>
+                  }
+                  @if (prod.datasheet) {
+                    <a [href]="prod.datasheet" target="_blank" rel="noopener" class="btn btn-outline btn-sm"
+                       [attr.aria-label]="prod.name + ' – ' + t().datasheet">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                      </svg>
+                      {{ t().datasheet }}
+                    </a>
+                  }
+                </div>
               </div>
-            </div>
+            </article>
           }
-        }
+        </div>
       </div>
     </div>
+
+    <!-- Contact CTA -->
+    <div class="products-cta">
+      <div>
+        <h2>{{ t().cta.title }}</h2>
+        <p>{{ t().cta.text }}</p>
+      </div>
+      <a routerLink="/iletisim" class="btn btn-outline-white">{{ t().cta.button }}</a>
+    </div>
+
   </div>
 </section>

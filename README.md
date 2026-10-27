@@ -1,28 +1,49 @@
-# IotekV2
+# Iotek Teknoloji Web Sitesi
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.7.
+Iotek Teknoloji kurumsal web sitesi. Angular 17 (standalone component'ler), SSR ve prerender ile çalışır; Türkçe ve İngilizce içerik sunar.
 
-## Development server
+## Komutlar
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+| Komut | Açıklama |
+| --- | --- |
+| `npm start` | Geliştirme sunucusu: http://localhost:4200 |
+| `npm run build` | Prod build `dist/iotek_v2/` altına; tüm sayfalar prerender edilir |
+| `npm run serve:ssr:iotek_v2` | Prod build'i Node/Express SSR sunucusuyla çalıştırır (varsayılan port 4000, `PORT` ile değişir) |
 
-## Code scaffolding
+Build sonrası iki yayın seçeneği vardır:
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Statik hosting:** `dist/iotek_v2/browser/` klasörü tek başına yayınlanabilir; her sayfanın prerender edilmiş HTML'i içindedir.
+- **Node sunucusu:** `dist/iotek_v2/` klasörü yüklenip `node server/server.mjs` çalıştırılır.
 
-## Build
+## Proje yapısı
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+src/app/
+  app.routes.ts          Rotalar, sayfa başlıkları ve TR/EN meta açıklamaları
+  i18n/                  Dil servisi (TR/EN) ve SEO meta etiketlerini yöneten başlık stratejisi
+  components/layout/     Header (dil seçici dahil), footer, page-banner
+  components/shared/     contact-form (paylaşılan iletişim formu), solution-detail (çözüm sayfaları)
+  data/solutions.data.ts 7 çözüm sayfasının TR/EN içeriği
+  pages/                 Sayfalar; ürün kataloğu pages/urunlerimiz/urunlerimiz.data.ts içinde
+  services/              contact.service.ts (form gönderimi)
+src/assets/              Görseller, ürün görselleri ve teknik föyler (datasheets/)
+src/robots.txt, src/sitemap.xml
+```
 
-## Running unit tests
+## Çoklu dil (TR/EN)
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- Her component'in yanında bir `*.i18n.ts` sözlüğü vardır: `const tr = {...}; const en: typeof tr = {...}`. `en` sözlüğünde eksik bir anahtar derleme hatası verir.
+- Component içinde `t = localized(SOZLUK)`, template'te `{{ t().anahtar }}` kullanılır.
+- Seçilen dil tarayıcıda (localStorage) saklanır. Sunucu her zaman Türkçe render eder; tarayıcı, hydration sonrasında kayıtlı dile geçer.
+- Her iki dil aynı URL'leri kullanır. Sayfa başlığı ve meta açıklamaları rotalardaki `title` / `data.description` (TR) ve `data.titleEn` / `data.descriptionEn` (EN) alanlarından gelir.
 
-## Running end-to-end tests
+## Yeni içerik ekleme
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+- **Ürün:** `pages/urunlerimiz/urunlerimiz.data.ts` dosyasına ürünü, `urunlerimiz.i18n.ts` dosyasına TR/EN açıklamasını ekleyin. Görseli `assets/images/products/`, varsa teknik föyü `assets/datasheets/` altına koyun.
+- **Sayfa:** `app.routes.ts` içine TR/EN başlık ve açıklamalarıyla ekleyin; `src/sitemap.xml` dosyasını da güncelleyin.
 
-## Further help
+## Canlıya almadan önce
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
-"# iotek_v2" 
+- [ ] **İletişim formu:** `src/app/services/contact.service.ts` içindeki `CONTACT_ENDPOINT` ayarlanmalı. Ayarlanmadığı sürece form doğrulama yapar ve başarı mesajı gösterir, ama **mesaj hiçbir yere gönderilmez**.
+- [ ] **Yasal metinler:** `pages/legal/legal.i18n.ts` içindeki Gizlilik Politikası ve Kullanım Koşulları genel bir taslaktır; hukuki kontrolden geçirilmeli ve şirketin tam ticari unvanı eklenmeli.
+- [ ] **Alan adı:** Site adresi `https://iotek.com.tr` olarak `i18n/i18n-title.strategy.ts` (`SITE_URL`), `src/index.html`, `src/robots.txt` ve `src/sitemap.xml` içinde geçer; farklıysa güncelleyin.

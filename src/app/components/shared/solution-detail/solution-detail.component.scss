@@ -11,22 +11,43 @@
    ───────────────────────────────────────────────────────────────────────────── */
 .solution-hero {
   position: relative;
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+  background-color: #ffffff; // shows through where .hero-bg fades out
   color: #ffffff;
   padding-top: 3.5rem;
-  padding-bottom: 5.5rem;
+  padding-bottom: 6.5rem;
   min-height: 480px;
   display: flex;
   align-items: center;
+}
+
+// Photo + existing shade in one layer that fades out over its last 120px (eased stops),
+// so the hero blends into the white section below without a band or hard edge
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url('/assets/banner.jpg') center / cover no-repeat;
+  $fade: 120px; // starts just below the stats card so the card always sits on the dark part
+  $mask: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 calc(100% - #{$fade}),
+    rgba(0, 0, 0, 0.94) calc(100% - #{$fade * 0.85}),
+    rgba(0, 0, 0, 0.8) calc(100% - #{$fade * 0.7}),
+    rgba(0, 0, 0, 0.6) calc(100% - #{$fade * 0.55}),
+    rgba(0, 0, 0, 0.38) calc(100% - #{$fade * 0.4}),
+    rgba(0, 0, 0, 0.18) calc(100% - #{$fade * 0.25}),
+    rgba(0, 0, 0, 0.05) calc(100% - #{$fade * 0.1}),
+    transparent 100%
+  );
+  mask-image: $mask;
+  -webkit-mask-image: $mask;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
-  z-index: 1;
 }
 
 .hero-container {
@@ -147,7 +168,7 @@
   backdrop-filter: blur(14px);
   border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 30px rgba(13, 43, 41, 0.18);
 
   @media (max-width: 991px) {
     grid-template-columns: repeat(2, 1fr);

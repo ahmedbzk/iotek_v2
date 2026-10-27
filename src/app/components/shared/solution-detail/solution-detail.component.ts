@@ -1,7 +1,11 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, inject, PLATFORM_ID } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, computed, inject, signal, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SolutionDetail, SOLUTIONS_DATA } from '../../../data/solutions.data';
+import { I18nService, localized } from '../../../i18n/i18n.service';
+import { SOLUTION_DETAIL_I18N } from './solution-detail.i18n';
+
+const DEFAULT_SLUG = 'kamera-sistemleri';
 
 @Component({
   selector: 'app-solution-detail',
@@ -10,29 +14,30 @@ import { SolutionDetail, SOLUTIONS_DATA } from '../../../data/solutions.data';
   templateUrl: './solution-detail.component.html',
   styleUrl: './solution-detail.component.scss'
 })
-export class SolutionDetailComponent implements OnInit, OnChanges {
+export class SolutionDetailComponent implements OnChanges {
   @Input({ required: true }) slug!: string;
 
-  solution!: SolutionDetail;
   private platformId = inject(PLATFORM_ID);
+  private i18n = inject(I18nService);
+  private currentSlug = signal<string>(DEFAULT_SLUG);
 
-  ngOnInit(): void {
-    this.loadSolution();
-    this.scrollToTop();
-  }
+  t = localized(SOLUTION_DETAIL_I18N);
+
+  private data = computed(() => SOLUTIONS_DATA[this.i18n.lang()]);
+
+  solution = computed<SolutionDetail>(() => {
+    const data = this.data();
+    return data[this.currentSlug()] ?? data[DEFAULT_SLUG];
+  });
+
+  otherSolutions = computed<SolutionDetail[]>(() =>
+    Object.values(this.data()).filter(s => s.slug !== this.currentSlug())
+  );
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['slug']) {
-      this.loadSolution();
+      this.currentSlug.set(this.slug);
       this.scrollToTop();
-    }
-  }
-
-  private loadSolution(): void {
-    if (this.slug && SOLUTIONS_DATA[this.slug]) {
-      this.solution = SOLUTIONS_DATA[this.slug];
-    } else {
-      this.solution = SOLUTIONS_DATA['kamera-sistemleri'];
     }
   }
 
@@ -40,10 +45,6 @@ export class SolutionDetailComponent implements OnInit, OnChanges {
     if (isPlatformBrowser(this.platformId)) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
-  }
-
-  get otherSolutions(): SolutionDetail[] {
-    return Object.values(SOLUTIONS_DATA).filter(s => s.slug !== this.slug);
   }
 
   scrollToSection(id: string): void {

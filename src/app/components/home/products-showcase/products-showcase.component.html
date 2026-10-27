@@ -1,0 +1,72 @@
+<section class="products-showcase section" aria-labelledby="products-showcase-title">
+  <div class="container">
+
+    <div class="showcase-head">
+      <div class="showcase-intro">
+        <span class="showcase-badge">{{ t().badge }}</span>
+        <h2 id="products-showcase-title">{{ t().title }}</h2>
+        <p>{{ t().desc }}</p>
+      </div>
+
+      <div class="showcase-arrows">
+        <button type="button" class="arrow-btn" (click)="scroll(-1)" [disabled]="atStart()" [attr.aria-label]="t().prev">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="arrow-btn" (click)="scroll(1)" [disabled]="atEnd()" [attr.aria-label]="t().next">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="showcase-filters" role="group" [attr.aria-label]="t().filterLabel">
+      @for (f of filters(); track f.id) {
+        <button type="button" class="filter-chip" [class.active]="activeFilter() === f.id"
+                [attr.aria-pressed]="activeFilter() === f.id" (click)="setFilter(f.id)">
+          {{ f.label }}
+        </button>
+      }
+    </div>
+
+    <div class="showcase-track" #track (scroll)="updateEdges()">
+      @for (prod of products(); track prod.id) {
+        <article class="product-card">
+          <div class="product-media">
+            @if (prod.brand === 'beeses') {
+              <span class="brand-pill">Beeses Audio</span>
+            }
+            <img [src]="prod.image" [alt]="prod.name" loading="lazy" width="800" height="534" />
+          </div>
+          <div class="product-body">
+            <span class="product-group">{{ prod.group }}</span>
+            <h3>{{ prod.name }}</h3>
+            <p>{{ prod.desc }}</p>
+            @if (prod.beesesUrl) {
+              <a [href]="prod.beesesUrl" target="_blank" rel="noopener" class="product-link"
+                 [attr.aria-label]="prod.name + ' – ' + catalog().viewOnBeeses + ' (' + catalog().externalHint + ')'">
+                {{ catalog().viewOnBeeses }}
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+            } @else {
+              <a routerLink="/urunlerimiz" [fragment]="prod.category" class="product-link"
+                 [attr.aria-label]="prod.name + ' – ' + t().details">
+                {{ t().details }}
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="showcase-foot">
+      <a routerLink="/urunlerimiz" class="btn btn-primary">{{ t().allProducts }}</a>
+      <p>
+        {{ t().beesesNote }}
+        <a [href]="beesesUrl" target="_blank" rel="noopener">{{ t().beesesLink }}</a>
+      </p>
+    </div>
+
+  </div>
+</section>

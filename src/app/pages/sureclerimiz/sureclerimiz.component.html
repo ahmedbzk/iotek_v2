@@ -1,13 +1,13 @@
 <app-page-banner
-  title="Hizmetlerimiz"
-  subtitle="Geleceği Şekillendiren Mühendislik Adımları"
-  bgImage="/assets/banner.jpg">
+  [title]="t().banner.title"
+  [subtitle]="t().banner.subtitle"
+  fadeTo="var(--color-bg-light)">
 </app-page-banner>
 
 <section class="process-section section bg-accent">
   <div class="container">
     <div class="process-steps">
-      @for (hizmet of hizmetler; track hizmet.id; let i = $index) {
+      @for (hizmet of t().steps; track hizmet.id; let i = $index) {
         <div class="process-step" [class.reverse]="i % 2 !== 0" [id]="hizmet.id">
           <div class="process-content animate-fade-up">
             <span class="step-number" [style.color]="hizmet.color">0{{ i + 1 }}</span>
@@ -60,8 +60,8 @@
 <!-- CTA Section -->
 <section class="cta-section section" style="background-color: var(--color-primary); color: #fff; text-align: center;">
   <div class="container">
-    <h2 class="h2 mb-4" style="color: #fff;">Projeleriniz İçin Hazırız</h2>
-    <p class="mb-5" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Size özel çözümler üretmek ve sorularınızı yanıtlamak için uzman mühendis ekibimizle buradayız. Bizimle hemen iletişime geçin.</p>
-    <a routerLink="/iletisim" class="btn" style="background: #fff; color: var(--color-primary); padding: 1rem 2.5rem; font-weight: 600; font-size: 1.1rem;">Bize Ulaşın</a>
+    <h2 class="h2 mb-4" style="color: #fff;">{{ t().cta.title }}</h2>
+    <p class="mb-5" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">{{ t().cta.text }}</p>
+    <a routerLink="/iletisim" class="btn" style="background: #fff; color: var(--color-primary); padding: 1rem 2.5rem; font-weight: 600; font-size: 1.1rem;">{{ t().cta.button }}</a>
   </div>
 </section>

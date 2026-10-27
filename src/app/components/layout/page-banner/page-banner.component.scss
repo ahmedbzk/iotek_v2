@@ -1,47 +1,116 @@
+// Same photo as the solution pages hero, so all inner pages share one look
 .page-banner {
+  --banner-fade: #ffffff;
   position: relative;
-  height: 380px;
-  background-size: cover;
-  background-position: center;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-top: 0;
+  min-height: 420px;
+  padding-block: 5rem 6rem;
+  // Shows through where the photo layer fades out, matching the next section
+  background-color: var(--banner-fade);
+  color: #fff;
 
   @media (max-width: 767px) {
-    height: 280px;
-    margin-top: 0;
+    min-height: 0;
+    padding-block: 3.5rem 5.5rem;
   }
 }
 
+// Photo + shade in one layer. The layer itself fades to transparent over the last 120px
+// with eased stops, so there is no visible band or edge where the banner ends.
+.banner-bg {
+  position: absolute;
+  inset: 0;
+  background: url(/assets/banner.jpg) center / cover no-repeat;
+  $fade: 120px;
+  $mask: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 calc(100% - #{$fade}),
+    rgba(0, 0, 0, 0.94) calc(100% - #{$fade * 0.85}),
+    rgba(0, 0, 0, 0.8) calc(100% - #{$fade * 0.7}),
+    rgba(0, 0, 0, 0.6) calc(100% - #{$fade * 0.55}),
+    rgba(0, 0, 0, 0.38) calc(100% - #{$fade * 0.4}),
+    rgba(0, 0, 0, 0.18) calc(100% - #{$fade * 0.25}),
+    rgba(0, 0, 0, 0.05) calc(100% - #{$fade * 0.1}),
+    transparent 100%
+  );
+  mask-image: $mask;
+  -webkit-mask-image: $mask;
+}
+
+// Even shade for legible white text; it does not get darker towards the bottom,
+// so no dark strip forms right above the fade
 .banner-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.26) 100%);
 }
 
 .banner-content {
   position: relative;
-  z-index: 2;
-  text-align: center;
-  padding-top: 2rem;
+  z-index: 1;
+  animation: fadeInUp 0.6s ease both;
+
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+.banner-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+
+  a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover { color: var(--color-primary-light); }
+  }
+
+  svg { opacity: 0.7; }
+
+  span {
+    color: #fff;
+    padding-bottom: 2px;
+    border-bottom: 2px solid var(--color-primary);
+  }
 }
 
 .banner-title {
   color: #fff !important;
   font-family: var(--font-heading);
-  font-size: clamp(36px, 6vw, 64px);
+  font-size: clamp(34px, 5vw, 56px);
   font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
   margin: 0;
-  text-shadow: 0 4px 20px rgba(0,0,0,0.2);
-  letter-spacing: -1px;
+  max-width: 820px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.3);
+}
+
+.banner-accent {
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 1.25rem;
+  border-radius: 2px;
+  background: var(--color-primary);
 }
 
 .banner-subtitle {
-  color: rgba(255, 255, 255, 0.95);
-  font-size: clamp(16px, 2.5vw, 22px);
-  max-width: 700px;
-  margin: 1.5rem auto 0;
-  font-weight: 500;
+  margin: 1.25rem 0 0;
+  max-width: 640px;
+  font-size: clamp(16px, 2vw, 19px);
+  font-weight: 600;
   line-height: 1.6;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
 }

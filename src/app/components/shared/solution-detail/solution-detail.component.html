@@ -1,9 +1,11 @@
-@if (solution) {
+@if (solution(); as solution) {
   <div class="solution-page">
 
     <!-- ─── 1. HERO BANNER ─────────────────────────────────────────────── -->
-    <section class="solution-hero" style="background-image: url('assets/banner.jpg')">
-      <div class="hero-overlay"></div>
+    <section class="solution-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-overlay"></div>
+      </div>
       <div class="container hero-container">
 
         <!-- Breadcrumbs -->
@@ -13,10 +15,10 @@
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
               <polyline points="9 22 9 12 15 12 15 22"/>
             </svg>
-            <span>Ana Sayfa</span>
+            <span>{{ t().breadcrumbHome }}</span>
           </a>
           <span class="breadcrumb-separator">/</span>
-          <span class="breadcrumb-category">Çözümlerimiz</span>
+          <span class="breadcrumb-category">{{ t().breadcrumbSolutions }}</span>
           <span class="breadcrumb-separator">/</span>
           <span class="breadcrumb-current">{{ solution.title }}</span>
         </nav>
@@ -39,14 +41,14 @@
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                 <polyline points="22,6 12,13 2,6"/>
               </svg>
-              <span>Teklif ve Bilgi Alın</span>
+              <span>{{ t().heroQuote }}</span>
             </a>
             <button type="button" class="btn btn-outline-white btn-lg" (click)="scrollToSection('cozum-detay')">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10"/>
                 <polyline points="12 8 12 12 14 14"/>
               </svg>
-              <span>Çözüm Detayları</span>
+              <span>{{ t().heroDetails }}</span>
             </button>
           </div>
         </div>
@@ -73,7 +75,7 @@
           <div class="overview-content">
             <div class="section-tag">
               <span class="tag-dot"></span>
-              <span>IOTEK TEKNOLOJİ ÇÖZÜMLERİ</span>
+              <span>{{ t().overviewTag }}</span>
             </div>
             <h2 class="overview-heading">{{ solution.overviewHeading }}</h2>
             <div class="accent-line"></div>
@@ -83,7 +85,7 @@
 
             <!-- Feature Checkpoints -->
             <div class="feature-checklist">
-              <h4 class="checklist-title">Sistem Yetenekleri ve Kapsam</h4>
+              <h4 class="checklist-title">{{ t().checklistTitle }}</h4>
               <ul class="checklist">
                 @for (item of solution.featuresList; track item) {
                   <li class="checklist-item">
@@ -103,9 +105,9 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
-                <span>Mühendislerimizle Görüşün</span>
+                <span>{{ t().talkToEngineers }}</span>
               </a>
-              <span class="overview-call-info">veya hemen arayın: <strong>0 (850) 203 4060</strong></span>
+              <span class="overview-call-info">{{ t().orCallNow }} <strong>0 (850) 203 4060</strong></span>
             </div>
           </div>
 
@@ -130,8 +132,8 @@
                   </svg>
                 </div>
                 <div class="callout-content">
-                  <h5>Uçtan Uca Mühendislik & Güvence</h5>
-                  <p>Keşiften kuruluma, testlerden 7/24 teknik desteğe kadar tam sorumluluk.</p>
+                  <h5>{{ t().calloutTitle }}</h5>
+                  <p>{{ t().calloutText }}</p>
                 </div>
               </div>
             </div>
@@ -147,11 +149,11 @@
         <div class="section-header text-center">
           <div class="section-tag justify-center">
             <span class="tag-dot"></span>
-            <span>MODÜLLER VE YETENEKLER</span>
+            <span>{{ t().capabilitiesTag }}</span>
           </div>
-          <h2 class="section-title">Kapsamlı Çözüm Bileşenleri</h2>
+          <h2 class="section-title">{{ t().capabilitiesTitle }}</h2>
           <p class="section-desc">
-            Endüstriyel tesisler, kritik sahalar ve kurumsal operasyonlar için modüler, güvenilir ve yüksek performanslı teknoloji katmanları.
+            {{ t().capabilitiesDesc }}
           </p>
         </div>
 
@@ -271,7 +273,7 @@
                     }
                   }
                 </div>
-                <span class="cap-badge">Endüstriyel Standart</span>
+                <span class="cap-badge">{{ t().capabilityBadge }}</span>
               </div>
               <h3 class="cap-title">{{ cap.title }}</h3>
               <p class="cap-desc">{{ cap.description }}</p>
@@ -287,38 +289,22 @@
         <div class="section-header text-center">
           <div class="section-tag justify-center">
             <span class="tag-dot"></span>
-            <span>ÇALIŞMA METODOLOJİMİZ</span>
+            <span>{{ t().processTag }}</span>
           </div>
-          <h2 class="section-title">Nasıl Çalışıyoruz?</h2>
+          <h2 class="section-title">{{ t().processTitle }}</h2>
           <p class="section-desc">
-            Sistemin kusursuz işlemesi için 4 adımlı standart mühendislik sürecimiz.
+            {{ t().processDesc }}
           </p>
         </div>
 
         <div class="process-steps-grid">
-          <div class="process-step-card">
-            <div class="step-number">01</div>
-            <h4 class="step-title">İhtiyaç Analizi & Keşif</h4>
-            <p class="step-desc">Sahanızda detaylı fizibilite ve teknik ölçümler yaparak en uygun sistem gereksinimlerini tespit ediyoruz.</p>
-          </div>
-
-          <div class="process-step-card">
-            <div class="step-number">02</div>
-            <h4 class="step-title">Mühendislik & Projelendirme</h4>
-            <p class="step-desc">Standartlara uygun mimari tasarım, donanım seçimi, simülasyon ve şartname planlamasını hazırlıyoruz.</p>
-          </div>
-
-          <div class="process-step-card">
-            <div class="step-number">03</div>
-            <h4 class="step-title">Kurulum & Entegrasyon</h4>
-            <p class="step-desc">Sertifikalı uzman saha ekiplerimizle montaj, yapısal kablolama ve sistem konfigürasyonunu tamamlıyoruz.</p>
-          </div>
-
-          <div class="process-step-card">
-            <div class="step-number">04</div>
-            <h4 class="step-title">Devreye Alma & 7/24 Destek</h4>
-            <p class="step-desc">Kapsamlı test ve kabul süreçleri, kullanıcı eğitimleri ve kesintisiz bakım-destek güvencesi sunuyoruz.</p>
-          </div>
+          @for (step of t().steps; track $index) {
+            <div class="process-step-card">
+              <div class="step-number">0{{ $index + 1 }}</div>
+              <h4 class="step-title">{{ step.title }}</h4>
+              <p class="step-desc">{{ step.desc }}</p>
+            </div>
+          }
         </div>
       </div>
     </section>
@@ -332,13 +318,13 @@
               <svg class="badge-spark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
               </svg>
-              <span>TEKNİK ÜSTÜNLÜKLER & STANDARTLAR</span>
+              <span>{{ t().techTag }}</span>
             </div>
             <h2 class="tech-section-title">
-              Neden <span class="text-iotek-cyan">Iotek</span> Çözümlerini Tercih Etmelisiniz?
+              {{ t().techTitleBefore }}<span class="text-iotek-cyan">Iotek</span>{{ t().techTitleAfter }}
             </h2>
             <p class="tech-section-desc">
-              Yerli Ar-Ge gücümüz, uluslararası kalite standartlarımız ve saha mühendisliği deneyimimizle operasyonel riskleri sıfıra indiriyoruz.
+              {{ t().techDesc }}
             </p>
           </div>
 
@@ -373,11 +359,11 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
               </svg>
-              <span>BİZE ULAŞIN</span>
+              <span>{{ t().ctaTag }}</span>
             </div>
-            <h2 class="cta-heading">Projeniz İçin En Doğru Çözümü Birlikte Belirleyelim</h2>
+            <h2 class="cta-heading">{{ t().ctaHeading }}</h2>
             <p class="cta-lead">
-              Uzman mühendislik ekibimiz; saha keşfi, ihtiyaç analizi, bütçelendirme ve anahtar teslim uygulama süreçlerinde bir telefon uzağınızda.
+              {{ t().ctaLead }}
             </p>
 
             <!-- Quick Channels Bar with Icons -->
@@ -389,7 +375,7 @@
                   </svg>
                 </div>
                 <div class="channel-info">
-                  <span class="channel-label">Müşteri Hizmetleri</span>
+                  <span class="channel-label">{{ t().channelPhone }}</span>
                   <span class="channel-value">0 (850) 203 4060</span>
                 </div>
               </a>
@@ -402,7 +388,7 @@
                   </svg>
                 </div>
                 <div class="channel-info">
-                  <span class="channel-label">Doğrudan E-posta</span>
+                  <span class="channel-label">{{ t().channelEmail }}</span>
                   <span class="channel-value">info&#64;iotek.com.tr</span>
                 </div>
               </a>
@@ -415,8 +401,8 @@
                   </svg>
                 </div>
                 <div class="channel-info">
-                  <span class="channel-label">Merkez Ofis</span>
-                  <span class="channel-value">Giyimkent, Esenler / İstanbul</span>
+                  <span class="channel-label">{{ t().channelOffice }}</span>
+                  <span class="channel-value">{{ t().officeLocation }}</span>
                 </div>
               </div>
             </div>
@@ -428,10 +414,10 @@
                   <line x1="22" y1="2" x2="11" y2="13"/>
                   <polygon points="22 2 15 22 11 13 2 9 22 2"/>
                 </svg>
-                <span>Hemen Teklif Formunu Doldurun</span>
+                <span>{{ t().ctaForm }}</span>
               </a>
               <a href="tel:08502034060" class="btn btn-outline-white btn-lg">
-                <span>0 (850) 203 4060 ile Arayın</span>
+                <span>{{ t().ctaCall }}</span>
               </a>
             </div>
           </div>
@@ -445,17 +431,17 @@
         <div class="section-header text-center">
           <div class="section-tag justify-center">
             <span class="tag-dot"></span>
-            <span>KEŞFETMEYE DEVAM EDİN</span>
+            <span>{{ t().otherTag }}</span>
           </div>
-          <h2 class="section-title">Diğer Çözümlerimiz</h2>
+          <h2 class="section-title">{{ t().otherTitle }}</h2>
           <p class="section-desc">
-            Iotek Teknoloji'nin endüstriyel güvenlik, altyapı ve enerji alanındaki geniş çözüm yelpazesini inceleyin.
+            {{ t().otherDesc }}
           </p>
         </div>
 
         <div class="other-solutions-grid">
-          @for (other of otherSolutions; track other.slug) {
-            <a [routerLink]="'/hizmetler/' + other.slug" class="other-solution-card">
+          @for (other of otherSolutions(); track other.slug) {
+            <a [routerLink]="'/cozumlerimiz/' + other.slug" class="other-solution-card">
               <div class="other-card-img-wrap">
                 <img [src]="other.bannerImage" [alt]="other.title" class="other-card-img" loading="lazy" />
                 <span class="other-card-badge">{{ other.badge }}</span>
@@ -464,7 +450,7 @@
                 <h4 class="other-card-title">{{ other.title }}</h4>
                 <p class="other-card-desc">{{ other.heroSubtitle }}</p>
                 <div class="other-card-link">
-                  <span>Detaylı İncele</span>
+                  <span>{{ t().otherLink }}</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                     <line x1="5" y1="12" x2="19" y2="12"/>
                     <polyline points="12 5 19 12 12 19"/>

@@ -1,0 +1,202 @@
+:host { display: block; }
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-heading);
+  }
+
+  input:not([type="checkbox"]), select, textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    background: #fdfdfd;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--color-text-dark);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(0, 171, 205, 0.15);
+      background: #fff;
+    }
+
+    &::placeholder { color: #9aa3ab; }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  &.has-error {
+    input:not([type="checkbox"]), select, textarea {
+      border-color: #d93025;
+      background: #fffafa;
+
+      &:focus { box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15); }
+    }
+  }
+}
+
+.req { color: #d93025; }
+
+.error-text {
+  color: #c5221f;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.field-hint,
+.char-count {
+  font-size: 12.5px;
+  color: var(--color-text-light);
+}
+
+.field-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+
+  .char-count { margin-left: auto; white-space: nowrap; }
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-group .file-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem;
+  border-style: dashed;
+  cursor: pointer;
+
+  &::file-selector-button {
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    margin-right: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+    transition: opacity 0.2s;
+  }
+
+  &::file-selector-button:hover { opacity: 0.9; }
+}
+
+.file-clear {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+
+  &:hover { color: #d93025; border-color: #d93025; }
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-weight: 400 !important;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text) !important;
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  a {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+// Honeypot field: off-screen rather than display:none, which some bots skip
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  font-size: 14.5px;
+
+  &--success { background: rgba(46, 204, 113, 0.12); color: #1e8449; }
+  &--error { background: rgba(217, 48, 37, 0.08); color: #c5221f; }
+}
+
+.submit-btn {
+  width: 100%;
+  justify-content: center;
+
+  &:disabled {
+    opacity: 0.75;
+    cursor: progress;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,24 @@
+<app-page-banner [title]="doc().title"></app-page-banner>
+
+<section class="section legal-section">
+  <div class="container">
+    <article class="legal-content">
+      <p class="legal-updated">{{ t().lastUpdated }}</p>
+      <p class="legal-intro">{{ doc().intro }}</p>
+
+      @for (section of doc().sections; track section.heading) {
+        <h2>{{ section.heading }}</h2>
+        @for (paragraph of section.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+        @if (section.items) {
+          <ul>
+            @for (item of section.items; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        }
+      }
+    </article>
+  </div>
+</section>
