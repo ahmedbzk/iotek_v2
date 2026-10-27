@@ -7,13 +7,18 @@
     @for (slide of t().slides; track slide.title; let i = $index) {
       <div class="hero-slide" [class.active]="i === currentSlide">
         <div class="hero-bg">
-          <img [src]="slide.bgImage" [alt]="slide.title" />
+          <img [src]="slide.bgImage" alt="" />
           <div class="hero-overlay"></div>
         </div>
         <div class="container hero-content">
           <div class="hero-text">
             <span class="hero-badge">{{ slide.tag }}</span>
-            <h1 class="hero-title">{{ slide.title }}</h1>
+            <!-- One h1 per page: only the first slide's title is the page heading -->
+            @if (i === 0) {
+              <h1 class="hero-title">{{ slide.title }}</h1>
+            } @else {
+              <h2 class="hero-title">{{ slide.title }}</h2>
+            }
             <p class="hero-subtitle">{{ slide.subtitle }}</p>
             <p class="hero-desc">{{ slide.description }}</p>
             <div class="hero-actions">

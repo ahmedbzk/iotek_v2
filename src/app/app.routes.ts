@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
+import { LEGACY_REDIRECTS } from './seo/redirects';
 
 // Solution pages share one component; `data.slug` is bound to its `slug` input (withComponentInputBinding)
 const loadSolutionDetail = () =>
@@ -14,8 +15,8 @@ export const routes: Routes = [
     title: 'Iotek Teknoloji - Güvenli altyapılar, akıllı çözümler.',
     data: {
       titleEn: 'Iotek Technology - Secure infrastructure, smart solutions.',
-      description: 'Iotek Teknoloji; kamera, ses ve haberleşme sistemleri, maden ekipmanları, güç elektroniği, kontrol merkezi ve elektrikli arazi aracı alanlarında uçtan uca mühendislik çözümleri sunar.',
-      descriptionEn: 'Iotek Technology delivers end-to-end engineering solutions in camera, sound and communication systems, mining equipment, power electronics, control centers and electric off-road vehicles.'
+      description: 'Kamera, ses ve haberleşme sistemleri, maden ekipmanları, güç elektroniği ve kontrol merkezi alanlarında uçtan uca mühendislik çözümleri. İstanbul.',
+      descriptionEn: 'End-to-end engineering solutions in camera, sound and communication systems, mining equipment, power electronics and control centers. Istanbul, Türkiye.'
     }
   },
   {
@@ -168,29 +169,14 @@ export const routes: Routes = [
     title: 'Kullanım Koşulları | Iotek Teknoloji',
     data: {
       titleEn: 'Terms of Use | Iotek Technology',
-      description: 'Iotek Teknoloji web sitesi kullanım koşulları.',
-      descriptionEn: 'Terms of use for the Iotek Technology website.',
+      description: 'Iotek Teknoloji web sitesinin kullanım koşulları: içeriklerin kullanımı, fikri mülkiyet hakları, sorumluluk sınırları ve harici bağlantılar.',
+      descriptionEn: 'Terms of use for the Iotek Technology website: use of content, intellectual property rights, limitation of liability and external links.',
       doc: 'terms'
     }
   },
 
-  { path: 'hakkimizda', redirectTo: 'kurumsal/hakkimizda' },
-  { path: 'hizmetler/kamera-sistemleri', redirectTo: 'cozumlerimiz/kamera-sistemleri' },
-  { path: 'hizmetler/haberlesme-sistemleri', redirectTo: 'cozumlerimiz/haberlesme-sistemleri' },
-  { path: 'hizmetler/ses-sistemleri', redirectTo: 'cozumlerimiz/ses-sistemleri' },
-  { path: 'hizmetler/maden-ekipmanlari', redirectTo: 'cozumlerimiz/maden-ekipmanlari' },
-  { path: 'hizmetler/guc-elektronigi', redirectTo: 'cozumlerimiz/guc-elektronigi' },
-  { path: 'hizmetler/kontrol-merkezi', redirectTo: 'cozumlerimiz/kontrol-merkezi' },
-  { path: 'hizmetler/elektrikli-arazi-araci', redirectTo: 'cozumlerimiz/elektrikli-arazi-araci' },
-
-  // Current WordPress site (iotek.com.tr) URLs, so existing links keep working after launch
-  { path: 'cozumlerimiz', redirectTo: 'cozumlerimiz/kamera-sistemleri', pathMatch: 'full' },
-  { path: 'hizmetlerimiz', redirectTo: 'sureclerimiz' },
-  { path: 'bize-ulasin', redirectTo: 'iletisim' },
-  { path: 'talep-cozumler', redirectTo: 'iletisim' },
-  { path: 'talep-servis', redirectTo: 'iletisim' },
-  { path: 'talep-insan-kaynaklari', redirectTo: 'iletisim' },
-  { path: 'iocar', redirectTo: 'kurumsal/markalarimiz' },
+  // Old URLs; the server answers these with a 301 before Angular renders
+  ...Object.entries(LEGACY_REDIRECTS).map(([path, redirectTo]) => ({ path, redirectTo, pathMatch: 'full' as const })),
 
   {
     path: '**',
