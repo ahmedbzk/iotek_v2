@@ -1,4 +1,4 @@
-import { ProductCategoryId } from './urunlerimiz.data';
+import { ProductCategoryId, ProductGroupId } from './urunlerimiz.data';
 
 interface ProductText {
   desc: string;
@@ -14,6 +14,11 @@ const tr = {
   sidebarTitle: 'Ürün Kategorileri',
   allProducts: 'Tüm Ürünler',
   productCount: (n: number) => `${n} ürün`,
+  groups: {
+    'ses-sistemleri': 'Ses Sistemleri',
+    'maden-ekipmani': 'Maden Ekipmanı'
+  } as Record<ProductGroupId, string>,
+  toggleGroup: (group: string) => `${group} alt kategorilerini aç/kapat`,
   categories: {
     sql: { name: 'SQL Serisi', group: 'Ses Sistemi' },
     of: { name: 'OF Serisi', group: 'Ses Sistemi' },
@@ -57,6 +62,11 @@ const en: typeof tr = {
   sidebarTitle: 'Product Categories',
   allProducts: 'All Products',
   productCount: (n: number) => `${n} ${n === 1 ? 'product' : 'products'}`,
+  groups: {
+    'ses-sistemleri': 'Sound Systems',
+    'maden-ekipmani': 'Mining Equipment'
+  },
+  toggleGroup: (group: string) => `Expand/collapse ${group} subcategories`,
   categories: {
     sql: { name: 'SQL Series', group: 'Sound System' },
     of: { name: 'OF Series', group: 'Sound System' },

@@ -1,9 +1,18 @@
+import { ProductGroupId } from '../../../pages/urunlerimiz/urunlerimiz.data';
+
 const tr = {
   breadcrumbHome: 'Ana Sayfa',
   breadcrumbSolutions: 'Çözümlerimiz',
   heroQuote: 'Teklif ve Bilgi Alın',
   heroDetails: 'Çözüm Detayları',
-  overviewTag: 'IOTEK TEKNOLOJİ ÇÖZÜMLERİ',
+  visitBeeses: 'Beeses Audio\'yu İnceleyin',
+  visitBeesesSite: 'beesesaudio.com\'u Ziyaret Edin',
+  heroBeesesBefore: 'Ses sistemlerimiz grup şirketimiz',
+  heroBeesesAfter: 'ile üretilmektedir',
+  beesesBadge: 'Grup Şirketimiz',
+  beesesTitle: 'Ses sistemlerimiz Beeses Audio markasıyla üretiliyor',
+  beesesText: 'Araç ses sistemlerinden profesyonel anons altyapılarına; SQL, OF ve PETEK serisi amplifikatörlerin ürün detayları, kullanım kılavuzları ve garanti işlemleri için Beeses Audio web sitesini ziyaret edin.',
+  overviewTag: 'İOTEK TEKNOLOJİ ÇÖZÜMLERİ',
   checklistTitle: 'Sistem Yetenekleri ve Kapsam',
   talkToEngineers: 'Mühendislerimizle Görüşün',
   orCallNow: 'veya hemen arayın:',
@@ -35,6 +44,17 @@ const tr = {
     }
   ],
   techTag: 'TEKNİK ÜSTÜNLÜKLER & STANDARTLAR',
+  brandName: 'İotek',
+  productsTag: 'Ürünlerimiz',
+  productsTitle: {
+    'ses-sistemleri': 'Beeses Audio Ürünleri',
+    'maden-ekipmani': 'Maden Ekipmanı Ürünlerimiz'
+  } as Record<ProductGroupId, string>,
+  productsDesc: {
+    'ses-sistemleri': 'Grup şirketimiz Beeses Audio tarafından üretilen SQL, OF ve PETEK serisi amplifikatörler.',
+    'maden-ekipmani': 'Yer altı maden sahaları için tasarlayıp ürettiğimiz aydınlatma ve güvenlik ekipmanları.'
+  } as Record<ProductGroupId, string>,
+  productsAll: 'Tüm Ürünleri Görüntüle',
   techTitleBefore: 'Neden ',
   techTitleAfter: ' Çözümlerini Tercih Etmelisiniz?',
   techDesc: 'Yerli Ar-Ge gücümüz, uluslararası kalite standartlarımız ve saha mühendisliği deneyimimizle operasyonel riskleri sıfıra indiriyoruz.',
@@ -46,10 +66,10 @@ const tr = {
   channelOffice: 'Merkez Ofis',
   officeLocation: 'Giyimkent, Esenler / İstanbul',
   ctaForm: 'Hemen Teklif Formunu Doldurun',
-  ctaCall: '0 (850) 203 4060 ile Arayın',
+  ctaCall: '+90 533 501 29 29 ile Arayın',
   otherTag: 'KEŞFETMEYE DEVAM EDİN',
   otherTitle: 'Diğer Çözümlerimiz',
-  otherDesc: 'Iotek Teknoloji\'nin endüstriyel güvenlik, altyapı ve enerji alanındaki geniş çözüm yelpazesini inceleyin.',
+  otherDesc: 'İotek Teknoloji\'nin endüstriyel güvenlik, altyapı ve enerji alanındaki geniş çözüm yelpazesini inceleyin.',
   otherLink: 'Detaylı İncele'
 };
 
@@ -58,6 +78,13 @@ const en: typeof tr = {
   breadcrumbSolutions: 'Solutions',
   heroQuote: 'Request a Quote',
   heroDetails: 'Solution Details',
+  visitBeeses: 'Explore Beeses Audio',
+  visitBeesesSite: 'Visit beesesaudio.com',
+  heroBeesesBefore: 'Our sound systems are manufactured by our group company',
+  heroBeesesAfter: '',
+  beesesBadge: 'Our Group Company',
+  beesesTitle: 'Our sound systems are manufactured under the Beeses Audio brand',
+  beesesText: 'From car audio to professional public address systems: visit the Beeses Audio website for product details, user manuals and warranty services for the SQL, OF and PETEK series amplifiers.',
   overviewTag: 'IOTEK TECHNOLOGY SOLUTIONS',
   checklistTitle: 'System Capabilities & Scope',
   talkToEngineers: 'Talk to Our Engineers',
@@ -90,6 +117,17 @@ const en: typeof tr = {
     }
   ],
   techTag: 'TECHNICAL ADVANTAGES & STANDARDS',
+  brandName: 'Iotek',
+  productsTag: 'Our Products',
+  productsTitle: {
+    'ses-sistemleri': 'Beeses Audio Products',
+    'maden-ekipmani': 'Our Mining Equipment Products'
+  },
+  productsDesc: {
+    'ses-sistemleri': 'SQL, OF and PETEK series amplifiers manufactured by our group company Beeses Audio.',
+    'maden-ekipmani': 'Lighting and safety equipment we design and manufacture for underground mining sites.'
+  },
+  productsAll: 'View All Products',
   techTitleBefore: 'Why Choose ',
   techTitleAfter: ' Solutions?',
   techDesc: 'With our in-house R&D, international quality standards and field engineering experience, we minimize operational risk.',
@@ -101,7 +139,7 @@ const en: typeof tr = {
   channelOffice: 'Head Office',
   officeLocation: 'Giyimkent, Esenler / Istanbul',
   ctaForm: 'Fill Out the Quote Form',
-  ctaCall: 'Call 0 (850) 203 4060',
+  ctaCall: 'Call +90 533 501 29 29',
   otherTag: 'KEEP EXPLORING',
   otherTitle: 'Our Other Solutions',
   otherDesc: 'Explore Iotek Technology\'s broad portfolio of solutions in industrial security, infrastructure and energy.',

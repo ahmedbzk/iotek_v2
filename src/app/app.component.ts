@@ -1,11 +1,12 @@
-import { Component, OnInit, inject, PLATFORM_ID, afterNextRender } from '@angular/core';
+import { Component, OnInit, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Router, NavigationEnd, RouterOutlet } from '@angular/router';
+import { Router, NavigationEnd, ResolveEnd, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { HeaderComponent } from './components/layout/header/header.component';
 import { FooterComponent } from './components/layout/footer/footer.component';
 import { SocialFabComponent } from './components/layout/social-fab/social-fab.component';
 import { I18nService } from './i18n/i18n.service';
+import { langFromUrl } from './i18n/paths';
 
 @Component({
   selector: 'app-root',
@@ -26,15 +27,15 @@ import { I18nService } from './i18n/i18n.service';
   `]
 })
 export class AppComponent implements OnInit {
-  title = 'iotek-v2';
-
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
   private i18n = inject(I18nService);
 
   constructor() {
-    // Switch to the saved language only after hydration so server and client markup match
-    afterNextRender(() => this.i18n.restoreSavedLang());
+    // The language follows the URL; set it before the new page's components are created
+    this.router.events
+      .pipe(filter((e): e is ResolveEnd => e instanceof ResolveEnd))
+      .subscribe(e => this.i18n.setLang(langFromUrl(e.urlAfterRedirects)));
   }
 
   ngOnInit(): void {

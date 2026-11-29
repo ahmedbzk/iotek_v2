@@ -1,37 +1,32 @@
-import { Injectable, PLATFORM_ID, Signal, computed, inject, signal } from '@angular/core';
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Injectable, Signal, computed, inject, signal } from '@angular/core';
+import { DOCUMENT, PlatformLocation } from '@angular/common';
+import { langFromUrl } from './paths';
 
 export type Lang = 'tr' | 'en';
 
 export const LANGS: Lang[] = ['tr', 'en'];
 
-const STORAGE_KEY = 'iotek-lang';
-
+/**
+ * The active language comes from the URL (/en/... is English, everything else Turkish),
+ * so the server renders each page in its own language and search engines can index both.
+ * AppComponent keeps it in sync on navigation; switching language means navigating to the other URL.
+ */
 @Injectable({ providedIn: 'root' })
 export class I18nService {
-  private platformId = inject(PLATFORM_ID);
   private document = inject(DOCUMENT);
 
-  // The server always renders Turkish; the browser switches to the saved language after hydration
-  private readonly current = signal<Lang>('tr');
+  // Read from the URL right away so the first render (server and hydration) is already in the right language
+  private readonly current = signal<Lang>(langFromUrl(inject(PlatformLocation).pathname));
   readonly lang = this.current.asReadonly();
 
-  restoreSavedLang(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem(STORAGE_KEY);
-    } catch {}
-    if (saved === 'tr' || saved === 'en') this.setLang(saved);
+  constructor() {
+    this.document.documentElement.lang = this.current();
   }
 
   setLang(lang: Lang): void {
+    if (lang === this.current()) return;
     this.current.set(lang);
     this.document.documentElement.lang = lang;
-    if (!isPlatformBrowser(this.platformId)) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {}
   }
 }
 

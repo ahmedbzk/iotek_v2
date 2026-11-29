@@ -18,7 +18,7 @@
           <div class="process-visual animate-fade-up" [style.animationDelay]="'0.2s'">
             <div class="visual-wrapper">
               <div class="visual-blob-bg" [style.backgroundColor]="hizmet.color + '30'"></div>
-              <img [src]="hizmet.image" [alt]="hizmet.title" class="process-image">
+              <img [src]="hizmet.image" [alt]="hizmet.title" class="process-image" loading="lazy">
               <div class="visual-icon-overlay" [style.backgroundColor]="hizmet.color">
                 @switch (hizmet.icon) {
                   @case ('search') {
@@ -62,6 +62,6 @@
   <div class="container">
     <h2 class="h2 mb-4" style="color: #fff;">{{ t().cta.title }}</h2>
     <p class="mb-5" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">{{ t().cta.text }}</p>
-    <a routerLink="/iletisim" class="btn" style="background: #fff; color: var(--color-primary); padding: 1rem 2.5rem; font-weight: 600; font-size: 1.1rem;">{{ t().cta.button }}</a>
+    <a [routerLink]="'/iletisim' | localize" class="btn" style="background: #fff; color: var(--color-primary); padding: 1rem 2.5rem; font-weight: 600; font-size: 1.1rem;">{{ t().cta.button }}</a>
   </div>
 </section>

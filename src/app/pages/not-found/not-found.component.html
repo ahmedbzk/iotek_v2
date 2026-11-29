@@ -6,10 +6,10 @@
       {{ t().text }}
     </p>
     <div class="action-buttons animate-fade-up" style="animation-delay: 0.3s;">
-      <a routerLink="/" class="btn btn-primary btn-lg">
+      <a [routerLink]="'/' | localize" class="btn btn-primary btn-lg">
         {{ t().home }}
       </a>
-      <a routerLink="/iletisim" class="btn btn-outline btn-lg">
+      <a [routerLink]="'/iletisim' | localize" class="btn btn-outline btn-lg">
         {{ t().contact }}
       </a>
     </div>

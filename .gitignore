@@ -59,3 +59,7 @@ testem.log
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# ── Contact form SMTP settings (template: src/api/config.example.php) ──
+src/api/config.php
+iotek-mail-config.php

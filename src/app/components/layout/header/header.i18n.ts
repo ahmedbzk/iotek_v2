@@ -1,6 +1,8 @@
 export interface NavItem {
   label: string;
   route?: string;
+  /** External link, opened in a new tab */
+  href?: string;
   fragment?: string;
   children?: NavItem[];
 }
@@ -40,15 +42,26 @@ const tr = {
     {
       label: 'Ürünlerimiz',
       children: [
-        { label: 'SQL Serisi', route: '/urunlerimiz', fragment: 'sql' },
-        { label: 'OF Serisi', route: '/urunlerimiz', fragment: 'of' },
-        { label: 'PETEK Serisi', route: '/urunlerimiz', fragment: 'petek' },
-        { label: 'Madenci Kafa Lambası', route: '/urunlerimiz', fragment: 'mkl' },
-        { label: 'Maden Aydınlatma', route: '/urunlerimiz', fragment: 'maa' }
+        {
+          label: 'Ses Sistemleri', route: '/urunlerimiz', fragment: 'ses-sistemleri',
+          children: [
+            { label: 'SQL Serisi', route: '/urunlerimiz', fragment: 'sql' },
+            { label: 'OF Serisi', route: '/urunlerimiz', fragment: 'of' },
+            { label: 'PETEK Serisi', route: '/urunlerimiz', fragment: 'petek' }
+          ]
+        },
+        {
+          label: 'Maden Ekipmanı', route: '/urunlerimiz', fragment: 'maden-ekipmani',
+          children: [
+            { label: 'Madenci Kafa Lambası', route: '/urunlerimiz', fragment: 'mkl' },
+            { label: 'Maden Aydınlatma', route: '/urunlerimiz', fragment: 'maa' }
+          ]
+        }
       ]
     },
     { label: 'Bize Ulaşın', route: '/iletisim' }
   ] as NavItem[],
+  logoAlt: 'İotek Teknoloji',
   cta: 'İletişime Geç',
   toggleMenu: 'Menüyü Aç/Kapat',
   close: 'Kapat',
@@ -56,7 +69,8 @@ const tr = {
   menuLabel: 'Site menüsü',
   langNames: { tr: 'Türkçe', en: 'English' },
   contactTitle: 'Bize ulaşın',
-  hours: 'Hafta içi 08:00–18:00'
+  hours: 'Hafta içi 08:00–18:00',
+  allInGroup: (group: string) => `Tüm ${group}`
 };
 
 const en: typeof tr = {
@@ -94,15 +108,26 @@ const en: typeof tr = {
     {
       label: 'Products',
       children: [
-        { label: 'SQL Series', route: '/urunlerimiz', fragment: 'sql' },
-        { label: 'OF Series', route: '/urunlerimiz', fragment: 'of' },
-        { label: 'PETEK Series', route: '/urunlerimiz', fragment: 'petek' },
-        { label: 'Miner Cap Lamp', route: '/urunlerimiz', fragment: 'mkl' },
-        { label: 'Mining Lighting', route: '/urunlerimiz', fragment: 'maa' }
+        {
+          label: 'Sound Systems', route: '/urunlerimiz', fragment: 'ses-sistemleri',
+          children: [
+            { label: 'SQL Series', route: '/urunlerimiz', fragment: 'sql' },
+            { label: 'OF Series', route: '/urunlerimiz', fragment: 'of' },
+            { label: 'PETEK Series', route: '/urunlerimiz', fragment: 'petek' }
+          ]
+        },
+        {
+          label: 'Mining Equipment', route: '/urunlerimiz', fragment: 'maden-ekipmani',
+          children: [
+            { label: 'Miner Cap Lamp', route: '/urunlerimiz', fragment: 'mkl' },
+            { label: 'Mining Lighting', route: '/urunlerimiz', fragment: 'maa' }
+          ]
+        }
       ]
     },
     { label: 'Contact Us', route: '/iletisim' }
   ],
+  logoAlt: 'Iotek Technology',
   cta: 'Get in Touch',
   toggleMenu: 'Toggle menu',
   close: 'Close',
@@ -110,7 +135,8 @@ const en: typeof tr = {
   menuLabel: 'Site menu',
   langNames: { tr: 'Türkçe', en: 'English' },
   contactTitle: 'Get in touch',
-  hours: 'Weekdays 08:00–18:00'
+  hours: 'Weekdays 08:00–18:00',
+  allInGroup: (group: string) => `All ${group}`
 };
 
 export const HEADER_I18N = { tr, en };

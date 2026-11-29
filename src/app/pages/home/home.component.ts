@@ -1,20 +1,23 @@
+import { BrandPipe } from '../../i18n/brand.pipe';
 import { Component, OnInit, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { isPlatformBrowser } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 import { ContactFormComponent } from '../../components/shared/contact-form/contact-form.component';
 import { ProductsShowcaseComponent } from '../../components/home/products-showcase/products-showcase.component';
 import { localized } from '../../i18n/i18n.service';
 import { HOME_I18N } from './home.i18n';
+import { LocalizePipe } from '../../i18n/localize.pipe';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, ContactFormComponent, ProductsShowcaseComponent],
+  imports: [LocalizePipe, RouterLink, BrandPipe, ContactFormComponent, ProductsShowcaseComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
+  private router = inject(Router);
   t = localized(HOME_I18N);
 
   currentSlide = 0;
@@ -45,6 +48,19 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.stopServiceAutoplay();
     this.activeServiceIndex = (this.activeServiceIndex + 1) % this.t().services.length;
     this.startServiceAutoplay();
+  }
+
+  /** First click centers a card; clicking the centered card opens its page */
+  onServiceClick(i: number, event: MouseEvent) {
+    if (this.activeServiceIndex !== i) {
+      event.preventDefault();
+      this.goToServiceSlide(i);
+      return;
+    }
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    const href = (event.currentTarget as HTMLAnchorElement).getAttribute('href');
+    if (href) this.router.navigateByUrl(href);
   }
 
   goToServiceSlide(i: number) {

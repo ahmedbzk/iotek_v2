@@ -2,11 +2,12 @@ import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { localized } from '../../../i18n/i18n.service';
 import { PAGE_BANNER_I18N } from './page-banner.i18n';
+import { LocalizePipe } from '../../../i18n/localize.pipe';
 
 @Component({
   selector: 'app-page-banner',
   standalone: true,
-  imports: [RouterLink],
+  imports: [LocalizePipe, RouterLink],
   templateUrl: './page-banner.component.html',
   styleUrl: './page-banner.component.scss'
 })

@@ -103,22 +103,10 @@
   padding: 0;
   margin: 0;
 
-  // On tablets and phones the filters become a horizontally scrollable chip row
-  @media (max-width: 991px) {
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    padding-bottom: 0.25rem;
-    scrollbar-width: thin;
-  }
 
   .tab-item {
     margin-bottom: 0.35rem;
 
-    @media (max-width: 991px) {
-      margin-bottom: 0;
-      flex-shrink: 0;
-    }
 
     button {
       width: 100%;
@@ -137,13 +125,6 @@
       transition: background 0.2s, color 0.2s, box-shadow 0.2s;
       cursor: pointer;
 
-      @media (max-width: 991px) {
-        border-color: var(--color-border);
-        background: var(--color-bg-light);
-        white-space: nowrap;
-        padding: 0.5rem 0.8rem;
-        gap: 0.5rem;
-      }
 
       &:hover { background: #f4f6f9; color: var(--color-primary); }
 
@@ -189,7 +170,6 @@
     font-weight: 400;
     color: var(--color-text-light);
 
-    @media (max-width: 991px) { display: none; }
   }
 }
 
@@ -315,4 +295,79 @@
     align-items: flex-start;
     padding: 1.75rem 1.5rem;
   }
+}
+
+
+/* Beeses Audio colors on the redirect strip */
+.beeses-strip {
+  background: var(--beeses-dark);
+  border-color: var(--beeses-dark);
+  border-left-color: var(--beeses-gold);
+
+  .beeses-badge { color: var(--beeses-gold); }
+  .beeses-title { color: #fff; }
+  .beeses-text p { color: rgba(255, 255, 255, 0.75); }
+}
+
+
+/* ── Sidebar groups (Ses Sistemleri / Maden Ekipmanı) with collapsible sub-lists ── */
+.category-tabs .tab-group {
+  &.active > .tab-group-row,
+  &.in-group > .tab-group-row { color: var(--color-primary); }
+
+  /* the whole row is highlighted when the group itself is the active filter */
+  &.active > .tab-group-row {
+    background: var(--color-primary);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 171, 205, 0.3);
+
+    button { color: #fff; background: transparent; }
+    .tab-code { background: rgba(255,255,255,0.2); color: #fff; }
+    small { color: rgba(255,255,255,0.85); }
+  }
+
+  &.in-group:not(.active) > .tab-group-row .tab-group-btn { color: var(--color-primary); }
+}
+
+.tab-group-row {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+
+  .tab-group-btn { flex: 1; min-width: 0; }
+}
+
+.category-tabs .tab-item .tab-group-toggle {
+  width: 40px;
+  flex-shrink: 0;
+  justify-content: center;
+  padding: 0;
+  color: var(--color-text-light);
+
+  svg { transition: transform 0.25s; }
+}
+
+.tab-group.expanded .tab-group-toggle svg { transform: rotate(180deg); }
+
+.tab-sub {
+  list-style: none;
+  margin: 0 0 0 1.35rem;
+  padding: 0 0 0 0.6rem;
+  border-left: 2px solid rgba(0, 171, 205, 0.15);
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: max-height 0.3s ease, margin 0.3s ease, visibility 0s linear 0.3s;
+
+  .tab-group.expanded > & {
+    max-height: 400px;
+    margin-top: 0.35rem;
+    visibility: visible;
+    transition: max-height 0.35s ease, margin 0.3s ease, visibility 0s;
+  }
+}
+
+.category-tabs .tab-sub-item button {
+  padding: 0.55rem 0.75rem;
+  font-size: 13.5px;
 }

@@ -7,9 +7,9 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Iotek">
+  <meta name="apple-mobile-web-app-title" content="İotek">
 
-  <title>Iotek Teknoloji - Güvenli altyapılar, akıllı çözümler.</title>
+  <title>İotek Teknoloji - Güvenli altyapılar, akıllı çözümler.</title>
   <!-- Defaults; I18nTitleStrategy updates these per page and language -->
   <meta name="description" content="Kamera, ses ve haberleşme sistemleri, maden ekipmanları, güç elektroniği ve kontrol merkezi alanlarında uçtan uca mühendislik çözümleri. İstanbul.">
   <meta name="robots" content="index, follow">
@@ -17,20 +17,21 @@
   <link rel="canonical" href="https://iotek.com.tr/">
 
   <!-- Open Graph -->
-  <meta property="og:site_name" content="Iotek Teknoloji">
+  <meta property="og:site_name" content="İotek Teknoloji">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Iotek Teknoloji - Güvenli altyapılar, akıllı çözümler.">
+  <meta property="og:title" content="İotek Teknoloji - Güvenli altyapılar, akıllı çözümler.">
   <meta property="og:description" content="Kamera, ses, haberleşme ve maden teknolojilerinde kurumsal çözümler.">
   <meta property="og:url" content="https://iotek.com.tr/">
   <meta property="og:image" content="https://iotek.com.tr/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="İotek Teknoloji">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Iotek Teknoloji - Güvenli altyapılar, akıllı çözümler.">
+  <meta name="twitter:title" content="İotek Teknoloji - Güvenli altyapılar, akıllı çözümler.">
   <meta name="twitter:description" content="Kamera, ses, haberleşme ve maden teknolojilerinde kurumsal çözümler.">
   <meta name="twitter:image" content="https://iotek.com.tr/assets/og-image.jpg">
 
@@ -44,32 +45,83 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Schema.org -->
+  <!-- Schema.org: company, business location (Google Maps / local results) and website -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Iotek Teknoloji",
-    "alternateName": "Iotek Technology",
-    "url": "https://iotek.com.tr",
-    "logo": "https://iotek.com.tr/assets/iotek-logo.png",
-    "image": "https://iotek.com.tr/assets/og-image.jpg",
-    "description": "Güvenli altyapılar, akıllı çözümler.",
-    "email": "info@iotek.com.tr",
-    "telephone": "+90 850 203 40 60",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Oruçreis Mah. Giyimkent Sitesi 16. Sokak No:112-114",
-      "addressLocality": "Esenler",
-      "addressRegion": "İstanbul",
-      "postalCode": "34235",
-      "addressCountry": "TR"
-    },
-    "sameAs": [
-      "https://www.facebook.com/iotekcorp/",
-      "https://www.instagram.com/iotekcorp/",
-      "https://www.linkedin.com/company/iotekcorp/",
-      "https://www.youtube.com/channel/UC8H2WYNX7a5_DyJ2W5ij83A"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://iotek.com.tr/#organization",
+        "name": "İotek Teknoloji",
+        "alternateName": "Iotek Technology",
+        "url": "https://iotek.com.tr/",
+        "logo": "https://iotek.com.tr/assets/iotek-logo.webp",
+        "image": "https://iotek.com.tr/assets/og-image.jpg",
+        "description": "Güvenli altyapılar, akıllı çözümler.",
+        "email": "info@iotek.com.tr",
+        "telephone": "+90 533 501 29 29",
+        "sameAs": [
+          "https://www.facebook.com/iotekcorp/",
+          "https://www.instagram.com/iotekcorp/",
+          "https://www.linkedin.com/company/iotekcorp/",
+          "https://www.youtube.com/channel/UC8H2WYNX7a5_DyJ2W5ij83A"
+        ]
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://iotek.com.tr/#business",
+        "name": "İotek Teknoloji",
+        "parentOrganization": {
+          "@id": "https://iotek.com.tr/#organization"
+        },
+        "url": "https://iotek.com.tr/",
+        "image": "https://iotek.com.tr/assets/og-image.jpg",
+        "email": "info@iotek.com.tr",
+        "telephone": "+90 533 501 29 29",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Oruçreis Mah. Giyimkent Sitesi 16. Sokak No:112-114",
+          "addressLocality": "Esenler",
+          "addressRegion": "İstanbul",
+          "postalCode": "34235",
+          "addressCountry": "TR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 41.073763,
+          "longitude": 28.870146
+        },
+        "hasMap": "https://www.google.com/maps?cid=6405928756979799582",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "18:00"
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://iotek.com.tr/#website",
+        "url": "https://iotek.com.tr/",
+        "name": "İotek Teknoloji",
+        "alternateName": "Iotek Technology",
+        "inLanguage": [
+          "tr-TR",
+          "en-US"
+        ],
+        "publisher": {
+          "@id": "https://iotek.com.tr/#organization"
+        }
+      }
     ]
   }
   </script>

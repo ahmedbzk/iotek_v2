@@ -539,3 +539,106 @@
   .lang-switch { margin-left: 0.5rem; }
   .header-cta { display: none; }
 }
+
+
+/* ── Nested submenu (Ürünlerimiz › Ses Sistemleri / Maden Ekipmanı) ── */
+.dropdown-sub {
+  position: relative;
+  border-bottom: 1px solid #f2f3f5;
+
+  &:last-child { border-bottom: none; }
+
+  > .dropdown-item { border-bottom: none; }
+}
+
+.dropdown-sub-chevron {
+  flex-shrink: 0;
+  color: #9aa3ad;
+  transition: transform 0.2s, color 0.2s;
+}
+
+/* Opens to the right of the parent menu */
+.dropdown-submenu {
+  position: absolute;
+  top: -0.5rem;
+  left: calc(100% + 4px);
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+  padding: 0.5rem 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-6px);
+  transition: opacity 0.18s, visibility 0.18s, transform 0.18s;
+
+  /* invisible bridge so the pointer can travel from the item to the flyout */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 100%;
+    width: 8px;
+    height: 100%;
+  }
+}
+
+.dropdown-sub.open,
+.dropdown-sub:focus-within {
+  > .dropdown-sub-trigger {
+    color: #000;
+    background: #f7fcfd;
+    .dropdown-sub-chevron { color: var(--color-primary); transform: translateX(2px); }
+  }
+
+  > .dropdown-submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+}
+
+.dropdown-sub-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.dropdown-submenu .dropdown-item:hover .dropdown-sub-dot,
+.dropdown-submenu .dropdown-item.active .dropdown-sub-dot { opacity: 1; }
+
+/* Mobile nested group */
+.mobile-sub-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  > span { flex-grow: 1; }
+}
+
+.mobile-sub-chevron {
+  flex-shrink: 0;
+  transition: transform 0.25s;
+
+  &.rotate { transform: rotate(180deg); }
+}
+
+.mobile-sub-group.expanded > .mobile-sub-trigger { color: var(--color-primary); font-weight: 600; }
+
+.mobile-submenu {
+  margin-left: 1.6rem;
+  border-left: 2px solid rgba(0,171,205,0.15);
+}
+
+.mobile-submenu-item {
+  min-height: 40px;
+  font-size: 13.5px;
+  padding-left: 0.9rem;
+}

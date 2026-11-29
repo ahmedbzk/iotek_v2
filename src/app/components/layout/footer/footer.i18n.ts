@@ -1,5 +1,6 @@
 const tr = {
-  desc: 'Iotek Teknoloji; kamera, ses ve haberleşme sistemlerinden maden ekipmanları ve güç elektroniğine kadar uçtan uca mühendislik çözümleri sunan teknoloji odaklı bir firmadır.',
+  logoAlt: 'İotek Teknoloji',
+  desc: 'İotek Teknoloji; kamera, ses ve haberleşme sistemlerinden maden ekipmanları ve güç elektroniğine kadar uçtan uca mühendislik çözümleri sunan teknoloji odaklı bir firmadır.',
   followUs: 'Bizi takip edin',
   solutionsTitle: 'Çözümlerimiz',
   corporateTitle: 'Kurumsal',
@@ -17,12 +18,13 @@ const tr = {
   hours: 'Hafta içi 08:00–18:00',
   addressLabel: 'Adres',
   directions: 'Yol tarifi al',
-  copyright: 'Iotek Teknoloji. Tüm hakları saklıdır.',
+  copyright: 'İotek Teknoloji. Tüm hakları saklıdır.',
   privacy: 'Gizlilik Politikası',
   terms: 'Kullanım Koşulları'
 };
 
 const en: typeof tr = {
+  logoAlt: 'Iotek Technology',
   desc: 'Iotek Technology is a technology-driven company delivering end-to-end engineering solutions, from camera, sound and communication systems to mining equipment and power electronics.',
   followUs: 'Follow us',
   solutionsTitle: 'Solutions',

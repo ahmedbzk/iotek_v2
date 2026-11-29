@@ -6,20 +6,22 @@
 
 .hero-slider {
   position: relative;
-  height: 750px;
+  height: 640px;
+  background: #081226;
 
-  @media (max-width: 767px) { height: 600px; }
-  @media (max-width: 480px) { height: 500px; }
+  @media (max-width: 991px) { height: 600px; }
+  @media (max-width: 480px) { height: 520px; }
 }
 
 .hero-slide {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 1.4s ease;
+  transition: opacity 1.2s ease;
   &.active { opacity: 1; z-index: 1; }
 }
 
+/* Background: the slide image, heavily blurred and darkened (its resolution doesn't matter here) */
 .hero-bg {
   position: absolute;
   inset: 0;
@@ -30,27 +32,20 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    transform: scale(1.06);
-    transition: transform 8s ease-out;
+    filter: blur(36px) saturate(1.2);
+    transform: scale(1.2);
   }
-}
-
-.hero-slide.active .hero-bg img {
-  transform: scale(1);
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to right,
-    rgba(8, 18, 38, 0.9) 0%,
-    rgba(8, 18, 38, 0.6) 55%,
-    rgba(8, 18, 38, 0.18) 100%
-  );
+  background:
+    radial-gradient(circle at 78% 50%, rgba(0, 171, 205, 0.18), transparent 45%),
+    linear-gradient(to right, rgba(8, 18, 38, 0.95) 0%, rgba(8, 18, 38, 0.82) 50%, rgba(8, 18, 38, 0.7) 100%);
 
-  @media (max-width: 767px) {
-    background: rgba(8, 18, 38, 0.82);
+  @media (max-width: 991px) {
+    background: linear-gradient(rgba(8, 18, 38, 0.78), rgba(8, 18, 38, 0.92));
   }
 }
 
@@ -58,16 +53,66 @@
   position: relative;
   z-index: 2;
   height: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
   align-items: center;
-  padding-block: 3rem;
+  gap: 4rem;
+  padding-block: 3rem 4rem;
+
+  @media (max-width: 1199px) { gap: 2.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); }
+  @media (max-width: 991px) { grid-template-columns: 1fr; }
 }
 
 .hero-text {
   max-width: 560px;
   color: #fff;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease 0.25s, transform 0.7s ease 0.25s;
 
-  @media (max-width: 767px) { max-width: 100%; }
+  @media (max-width: 991px) { max-width: 100%; }
+}
+
+/* Sharp image card on the right, never shown larger than the source image */
+.hero-visual {
+  position: relative;
+  opacity: 0;
+  transform: translateX(24px) scale(0.98);
+  transition: opacity 0.8s ease 0.35s, transform 0.8s ease 0.35s;
+
+  @media (max-width: 991px) { display: none; }
+
+  /* offset accent frame behind the card */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 22px -18px -18px 22px;
+    border: 2px solid rgba(0, 171, 205, 0.55);
+    border-radius: 22px;
+  }
+}
+
+.hero-visual-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.04);
+    transition: transform 6s ease-out;
+  }
+}
+
+.hero-slide.active {
+  .hero-text, .hero-visual { opacity: 1; transform: none; }
+  .hero-visual-frame img { transform: scale(1); }
 }
 
 .hero-badge {
@@ -168,6 +213,14 @@
   padding: 0;
   transition: background 0.3s, width 0.3s;
   flex-shrink: 0;
+
+  /* Larger invisible tap area for touch screens; the visible dot stays small */
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -9px -4px;
+  }
 
   &.active {
     background: var(--color-primary);
@@ -326,6 +379,14 @@
   padding: 0;
   transition: background 0.3s, width 0.3s;
   flex-shrink: 0;
+
+  /* Larger invisible tap area for touch screens; the visible dot stays small */
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -9px -4px;
+  }
 
   &.active {
     background: var(--color-primary);
@@ -622,4 +683,50 @@
 // Reserves the form's height until the deferred contact form loads, avoiding layout shift
 .contact-form-placeholder {
   min-height: 720px;
+}
+
+
+/* ── Beeses Audio branding (slides/cards that link to beesesaudio.com) ── */
+.hero-brand-logo {
+  display: block;
+  width: clamp(140px, 18vw, 200px);
+  height: auto;
+  margin-bottom: 1.25rem;
+}
+
+.hero-slide--beeses {
+  .hero-overlay {
+    background:
+      radial-gradient(circle at 78% 50%, rgba(181, 129, 49, 0.2), transparent 45%),
+      linear-gradient(to right, rgba(18, 18, 18, 0.96) 0%, rgba(28, 24, 16, 0.85) 55%, rgba(28, 24, 16, 0.72) 100%);
+
+    @media (max-width: 991px) {
+      background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.93));
+    }
+  }
+
+  .hero-visual::before { border-color: rgba(181, 129, 49, 0.65); }
+
+  .hero-badge {
+    background: var(--beeses-gold);
+    color: var(--beeses-dark);
+  }
+
+  .hero-subtitle { color: var(--beeses-gold-light); }
+}
+
+.service-card--beeses .service-icon {
+  background: var(--beeses-gold);
+  color: var(--beeses-dark);
+  box-shadow: 0 4px 15px rgba(181, 129, 49, 0.45);
+}
+
+.brand-card--beeses {
+  background: var(--beeses-dark);
+  border-color: var(--beeses-dark);
+
+  .brand-desc { color: rgba(255, 255, 255, 0.75); }
+  .brand-link { color: var(--beeses-gold); }
+
+  &:hover { box-shadow: 0 15px 50px rgba(181, 129, 49, 0.3); }
 }

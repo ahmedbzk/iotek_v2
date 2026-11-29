@@ -1,14 +1,15 @@
 import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { RouterModule, ActivatedRoute } from '@angular/router';
+import { isPlatformBrowser } from '@angular/common';
+import { RouterLink, ActivatedRoute } from '@angular/router';
 import { PageBannerComponent } from '../../components/layout/page-banner/page-banner.component';
 import { localized } from '../../i18n/i18n.service';
 import { SURECLERIMIZ_I18N } from './sureclerimiz.i18n';
+import { LocalizePipe } from '../../i18n/localize.pipe';
 
 @Component({
   selector: 'app-sureclerimiz',
   standalone: true,
-  imports: [CommonModule, RouterModule, PageBannerComponent],
+  imports: [LocalizePipe, RouterLink, PageBannerComponent],
   templateUrl: './sureclerimiz.component.html',
   styleUrl: './sureclerimiz.component.scss'
 })

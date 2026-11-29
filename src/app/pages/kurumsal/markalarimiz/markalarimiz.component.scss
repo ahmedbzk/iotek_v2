@@ -85,3 +85,8 @@
     transform: translate(10px, 10px);
   }
 }
+
+/* Anchor targets (/kurumsal/markalarimiz#piltek) must clear the fixed header */
+.brand-row {
+  scroll-margin-top: 90px;
+}

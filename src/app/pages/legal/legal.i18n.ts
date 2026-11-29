@@ -19,11 +19,11 @@ const tr = {
   docs: {
     privacy: {
       title: 'Gizlilik Politikası',
-      intro: 'Iotek Teknoloji olarak kişisel verilerinizin güvenliğine önem veriyoruz. Bu politika, web sitemizi ziyaret ettiğinizde ve bizimle iletişime geçtiğinizde kişisel verilerinizin 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında nasıl işlendiğini açıklar.',
+      intro: 'İotek Teknoloji olarak kişisel verilerinizin güvenliğine önem veriyoruz. Bu politika, web sitemizi ziyaret ettiğinizde ve bizimle iletişime geçtiğinizde kişisel verilerinizin 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında nasıl işlendiğini açıklar.',
       sections: [
         {
           heading: 'Veri Sorumlusu',
-          paragraphs: [`Kişisel verileriniz, veri sorumlusu sıfatıyla Iotek Teknoloji (${ADDRESS_TR}) tarafından işlenmektedir.`]
+          paragraphs: [`Kişisel verileriniz, veri sorumlusu sıfatıyla İotek Teknoloji (${ADDRESS_TR}) tarafından işlenmektedir.`]
         },
         {
           heading: 'İşlenen Kişisel Veriler',
@@ -71,7 +71,7 @@ const tr = {
         },
         {
           heading: 'Fikri Mülkiyet',
-          paragraphs: ['Sitedeki metin, görsel, logo, marka ve diğer tüm içerikler Iotek Teknoloji\'ye veya ilgili hak sahiplerine aittir. Yazılı izin alınmadan kopyalanamaz, çoğaltılamaz veya ticari amaçla kullanılamaz.']
+          paragraphs: ['Sitedeki metin, görsel, logo, marka ve diğer tüm içerikler İotek Teknoloji\'ye veya ilgili hak sahiplerine aittir. Yazılı izin alınmadan kopyalanamaz, çoğaltılamaz veya ticari amaçla kullanılamaz.']
         },
         {
           heading: 'Üçüncü Taraf Bağlantıları',
@@ -79,7 +79,7 @@ const tr = {
         },
         {
           heading: 'Sorumluluğun Sınırlandırılması',
-          paragraphs: ['Iotek Teknoloji, sitenin kesintisiz veya hatasız çalışacağını garanti etmez ve site içeriğinin kullanımından doğabilecek doğrudan veya dolaylı zararlardan sorumlu tutulamaz.']
+          paragraphs: ['İotek Teknoloji, sitenin kesintisiz veya hatasız çalışacağını garanti etmez ve site içeriğinin kullanımından doğabilecek doğrudan veya dolaylı zararlardan sorumlu tutulamaz.']
         },
         {
           heading: 'Değişiklikler ve Uygulanacak Hukuk',

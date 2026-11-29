@@ -3,15 +3,15 @@
 
 export const CONTACT = {
   phone: {
-    display: '0 (850) 203 4060',
-    href: 'tel:+908502034060'
+    display: '+90 533 501 29 29',
+    href: 'tel:+905335012929'
   },
   email: 'info@iotek.com.tr',
   /**
    * WhatsApp number in international format without "+" or spaces (e.g. '905321234567').
    * The WhatsApp button is hidden while this is null.
    */
-  whatsapp: null as string | null,
+  whatsapp: '905335012929' as string | null,
   social: {
     instagram: 'https://www.instagram.com/iotekcorp/',
     linkedin: 'https://www.linkedin.com/company/iotekcorp/',

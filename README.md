@@ -10,17 +10,34 @@ Iotek Teknoloji kurumsal web sitesi. Angular 17 (standalone component'ler), SSR 
 | `npm run build` | Prod build `dist/iotek_v2/` altına; tüm sayfalar prerender edilir |
 | `npm run serve:ssr:iotek_v2` | Prod build'i Node/Express SSR sunucusuyla çalıştırır (varsayılan port 4000, `PORT` ile değişir) |
 
-Build sonrası iki yayın seçeneği vardır:
+## Sunucuya çıkış (Apache / cPanel + PHP)
 
-- **Statik hosting:** `dist/iotek_v2/browser/` klasörü tek başına yayınlanabilir; her sayfanın prerender edilmiş HTML'i içindedir.
-- **Node sunucusu:** `dist/iotek_v2/` klasörü yüklenip `node server/server.mjs` çalıştırılır.
+İletişim formları PHP (PHPMailer) ile mail gönderdiği için site, PHP destekli bir Apache hostinge (cPanel vb.) statik olarak yüklenir:
+
+1. `npm run build`
+2. `dist/iotek_v2/browser/` klasörünün **içeriğini** `public_html/` altına yükleyin. Gizli dosyalar dahil: `.htaccess`, `api/.htaccess` ve `api/.user.ini` de gitmeli.
+3. `src/api/config.example.php` dosyasını kopyalayıp SMTP bilgileriyle doldurun ve sunucuda **`public_html`'in bir üst klasörüne** `iotek-mail-config.php` adıyla koyun (ör. `/home/kullanici/iotek-mail-config.php`). Alternatif: `public_html/api/config.php`. Bu dosya git'e ve build'e girmez.
+4. Formdan deneme mesajı gönderin. Gelmezse hata nedeni hostingin PHP error log'unda `[contact]` ile başlar.
+
+`.htaccess` şunları yapar: http/www → https://iotek.com.tr 301, sondaki `/` kaldırma, eski adreslerin 301 yönlendirmesi (`src/app/seo/redirects.ts` ile senkron tutulmalı), prerender edilmiş sayfaların sunulması, TR/EN 404 sayfası (gerçek 404 kodu), önbellek ve güvenlik başlıkları.
+
+Node sunucusu (`server.ts`) alternatif olarak duruyor ama PHP çalıştıramaz; formlar için PHP hosting gerekir.
+
+## İletişim formu (PHPMailer)
+
+- Ana sayfadaki ve Bize Ulaşın sayfasındaki form aynı component'i (`components/shared/contact-form`) kullanır ve `/api/contact.php`'ye gönderir. Mailde formun hangi sayfadan gönderildiği de yazar.
+- `src/api/contact.php`: sunucu tarafı doğrulama (formdaki kurallarla aynı), sadece gerçek PDF eki (en fazla 10 MB), honeypot, IP başına hız sınırı (varsayılan 10 dakikada 5), başka sitelerden gönderimi reddetme. Mail kendi SMTP hesabımızdan gider, "Yanıtla" ziyaretçiye gider.
+- PHPMailer `src/api/lib/PHPMailer/` içinde (v7.2.0, composer gerekmez).
+- Konu listesi `contact-form.i18n.ts` (`SUBJECT_VALUES`) ve `contact.php` (`SUBJECTS`) içinde aynı olmalı.
+- `npm start` ile geliştirmede PHP çalışmadığı için gönderim sadece simüle edilir (konsola yazar).
+- İsteğe bağlı: config'te `auto_reply => true` ziyaretçiye kendi dilinde "mesajınızı aldık" maili gönderir.
 
 ## Proje yapısı
 
 ```
 src/app/
   app.routes.ts          Rotalar, sayfa başlıkları ve TR/EN meta açıklamaları
-  i18n/                  Dil servisi (TR/EN) ve SEO meta etiketlerini yöneten başlık stratejisi
+  i18n/                  Dil servisi (TR/EN), TR↔EN adres eşlemesi (paths.ts), localize pipe ve SEO meta/hreflang etiketlerini yöneten başlık stratejisi
   components/layout/     Header (dil seçici dahil), footer, page-banner
   components/shared/     contact-form (paylaşılan iletişim formu), solution-detail (çözüm sayfaları)
   data/solutions.data.ts 7 çözüm sayfasının TR/EN içeriği
@@ -34,16 +51,20 @@ src/robots.txt, src/sitemap.xml
 
 - Her component'in yanında bir `*.i18n.ts` sözlüğü vardır: `const tr = {...}; const en: typeof tr = {...}`. `en` sözlüğünde eksik bir anahtar derleme hatası verir.
 - Component içinde `t = localized(SOZLUK)`, template'te `{{ t().anahtar }}` kullanılır.
-- Seçilen dil tarayıcıda (localStorage) saklanır. Sunucu her zaman Türkçe render eder; tarayıcı, hydration sonrasında kayıtlı dile geçer.
-- Her iki dil aynı URL'leri kullanır. Sayfa başlığı ve meta açıklamaları rotalardaki `title` / `data.description` (TR) ve `data.titleEn` / `data.descriptionEn` (EN) alanlarından gelir.
+- Dil URL'den gelir: Türkçe sayfalar kökte (`/iletisim`), İngilizce sayfalar `/en` altında İngilizce adreslerle (`/en/contact`). Her iki dil ayrı ayrı prerender edilir ve Google tarafından indekslenir; sayfalar birbirine `hreflang` ile bağlıdır.
+- TR → EN adres eşlemesi `i18n/paths.ts` (`EN_PATHS`) içindedir. Koddaki linkler her zaman Türkçe yolu kullanır ve `localize` pipe'ından geçer: `[routerLink]="'/iletisim' | localize"`. Dil değiştirici, aynı sayfanın diğer dildeki adresine gider.
+- Sayfa başlığı ve meta açıklamaları rotalardaki `title` / `data.description` (TR) ve `data.titleEn` / `data.descriptionEn` (EN) alanlarından gelir.
 
 ## Yeni içerik ekleme
 
 - **Ürün:** `pages/urunlerimiz/urunlerimiz.data.ts` dosyasına ürünü, `urunlerimiz.i18n.ts` dosyasına TR/EN açıklamasını ekleyin. Görseli `assets/images/products/`, varsa teknik föyü `assets/datasheets/` altına koyun.
-- **Sayfa:** `app.routes.ts` içine TR/EN başlık ve açıklamalarıyla ekleyin; `src/sitemap.xml` dosyasını da güncelleyin.
+- **Sayfa:** `app.routes.ts` içine Türkçe yoluyla, TR/EN başlık ve açıklamalarıyla ekleyin (İngilizce rota otomatik oluşur); İngilizce adresini `i18n/paths.ts` içindeki `EN_PATHS`'e, iki adresi de `src/sitemap.xml` dosyasına ekleyin.
+- **Görsel:** JPG/PNG'yi `src/assets` altına koyup `npm run optimize:images` çalıştırın. Görsel WebP'ye çevrilir, uygun boyuta küçültülür ve orijinali silinir; koddaki referansı `.webp` olarak yazın. (`og-image.jpg` ve favicon'lar olduğu gibi kalır.)
 
 ## Canlıya almadan önce
 
-- [ ] **İletişim formu:** `src/app/services/contact.service.ts` içindeki `CONTACT_ENDPOINT` ayarlanmalı. Ayarlanmadığı sürece form doğrulama yapar ve başarı mesajı gösterir, ama **mesaj hiçbir yere gönderilmez**.
+- [ ] **İletişim formu:** Sunucuda mail config dosyası oluşturulmalı (yukarıdaki 3. adım) ve test mesajı gönderilmeli. SMTP kullanıcısı ile `from` adresi aynı olmalı; alan adında SPF/DKIM kayıtları açık olmalı, yoksa mailler spam'e düşer.
+- [ ] **HTTPS:** SSL sertifikası çalıştıktan sonra `.htaccess` içindeki `Strict-Transport-Security` satırı açılabilir.
+- [ ] **Google Search Console:** Site doğrulanıp `https://iotek.com.tr/sitemap.xml` gönderilmeli. Google Business Profile adres/telefon bilgisi sitedekiyle aynı olmalı.
 - [ ] **Yasal metinler:** `pages/legal/legal.i18n.ts` içindeki Gizlilik Politikası ve Kullanım Koşulları genel bir taslaktır; hukuki kontrolden geçirilmeli ve şirketin tam ticari unvanı eklenmeli.
 - [ ] **Alan adı:** Site adresi `https://iotek.com.tr` olarak `i18n/i18n-title.strategy.ts` (`SITE_URL`), `src/index.html`, `src/robots.txt` ve `src/sitemap.xml` içinde geçer; farklıysa güncelleyin.

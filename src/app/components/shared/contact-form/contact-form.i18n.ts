@@ -17,6 +17,9 @@ const SUBJECT_VALUES = [
 
 type SubjectValue = (typeof SUBJECT_VALUES)[number];
 
+/** Preselected subject; the form also returns to it after a reset */
+export const DEFAULT_SUBJECT: SubjectValue = 'Genel Bilgi';
+
 const SUBJECT_LABELS_EN: Record<SubjectValue, string> = {
   'Servis': 'Service',
   'Teknik Destek': 'Technical Support',
@@ -59,7 +62,6 @@ const tr = {
   },
   subject: {
     label: 'Konu',
-    placeholder: 'Konu seçiniz...',
     required: 'Lütfen bir konu seçiniz.',
     options: SUBJECT_VALUES.map(value => ({ value, label: value as string }))
   },
@@ -89,6 +91,7 @@ const tr = {
   sending: 'Gönderiliyor...',
   success: 'Mesajınız başarıyla gönderildi! Sizinle en kısa sürede iletişime geçeceğiz.',
   error: 'Mesajınız gönderilemedi. Lütfen daha sonra tekrar deneyin veya info@iotek.com.tr adresine yazın.',
+  rateLimited: 'Kısa sürede çok fazla mesaj gönderildi. Lütfen birkaç dakika sonra tekrar deneyin.',
   invalidSummary: 'Lütfen işaretli alanları kontrol ediniz.'
 };
 
@@ -118,7 +121,6 @@ const en: typeof tr = {
   },
   subject: {
     label: 'Subject',
-    placeholder: 'Select a subject...',
     required: 'Please select a subject.',
     options: SUBJECT_VALUES.map(value => ({ value, label: SUBJECT_LABELS_EN[value] }))
   },
@@ -148,6 +150,7 @@ const en: typeof tr = {
   sending: 'Sending...',
   success: 'Your message has been sent successfully! We will get back to you as soon as possible.',
   error: 'Your message could not be sent. Please try again later or email us at info@iotek.com.tr.',
+  rateLimited: 'Too many messages were sent in a short time. Please try again in a few minutes.',
   invalidSummary: 'Please check the highlighted fields.'
 };
 

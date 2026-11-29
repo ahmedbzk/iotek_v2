@@ -1,3 +1,4 @@
+import { BrandPipe } from '../../i18n/brand.pipe';
 import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -12,7 +13,7 @@ type LegalDocId = 'privacy' | 'terms';
 @Component({
   selector: 'app-legal',
   standalone: true,
-  imports: [PageBannerComponent],
+  imports: [PageBannerComponent, BrandPipe],
   templateUrl: './legal.component.html',
   styleUrl: './legal.component.scss'
 })

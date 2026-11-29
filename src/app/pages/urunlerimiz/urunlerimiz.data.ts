@@ -5,12 +5,26 @@ export const BEESES_URL = 'https://beesesaudio.com';
 
 export type ProductCategoryId = 'sql' | 'of' | 'petek' | 'mkl' | 'maa';
 
+/** Top-level product groups; ids double as URL fragments (/urunlerimiz#ses-sistemleri) */
+export type ProductGroupId = 'ses-sistemleri' | 'maden-ekipmani';
+
 export interface ProductCategory {
   id: ProductCategoryId;
   code: string;
+  group: ProductGroupId;
   /** Brand that manufactures the series; Beeses series link out to beesesaudio.com */
   brand: 'beeses' | 'iotek';
 }
+
+export interface ProductGroup {
+  id: ProductGroupId;
+  code: string;
+}
+
+export const PRODUCT_GROUPS: ProductGroup[] = [
+  { id: 'ses-sistemleri', code: 'SES' },
+  { id: 'maden-ekipmani', code: 'MDN' }
+];
 
 export interface Product {
   id: string;
@@ -24,11 +38,11 @@ export interface Product {
 }
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
-  { id: 'sql', code: 'SQL', brand: 'beeses' },
-  { id: 'of', code: 'OF', brand: 'beeses' },
-  { id: 'petek', code: 'PTK', brand: 'beeses' },
-  { id: 'mkl', code: 'MKL', brand: 'iotek' },
-  { id: 'maa', code: 'MAA', brand: 'iotek' }
+  { id: 'sql', code: 'SQL', group: 'ses-sistemleri', brand: 'beeses' },
+  { id: 'of', code: 'OF', group: 'ses-sistemleri', brand: 'beeses' },
+  { id: 'petek', code: 'PTK', group: 'ses-sistemleri', brand: 'beeses' },
+  { id: 'mkl', code: 'MKL', group: 'maden-ekipmani', brand: 'iotek' },
+  { id: 'maa', code: 'MAA', group: 'maden-ekipmani', brand: 'iotek' }
 ];
 
 export const PRODUCTS: Product[] = [
@@ -69,6 +83,7 @@ export const PRODUCTS: Product[] = [
     name: 'OF-4',
     category: 'of',
     image: 'assets/images/products/of-4.webp',
+    datasheet: 'assets/datasheets/beeses-of-4.pdf',
     beesesUrl: `${BEESES_URL}/products/of-4`
   },
   {

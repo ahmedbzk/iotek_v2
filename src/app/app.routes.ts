@@ -1,18 +1,20 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './pages/home/home.component';
 import { LEGACY_REDIRECTS } from './seo/redirects';
+import { localizePath } from './i18n/paths';
 
 // Solution pages share one component; `data.slug` is bound to its `slug` input (withComponentInputBinding)
 const loadSolutionDetail = () =>
   import('./components/shared/solution-detail/solution-detail.component').then(m => m.SolutionDetailComponent);
 
 // Turkish title/description go in `title` and `data.description`, English ones in
-// `data.titleEn` and `data.descriptionEn` (see I18nTitleStrategy, which also sets the SEO meta tags)
-export const routes: Routes = [
+// `data.titleEn` and `data.descriptionEn` (see I18nTitleStrategy, which also sets the SEO meta tags).
+// Each page is listed once with its Turkish path; the English route (/en/...) is generated from i18n/paths.ts.
+const pages: Routes = [
   {
     path: '',
     component: HomeComponent,
-    title: 'Iotek Teknoloji - Güvenli altyapılar, akıllı çözümler.',
+    title: 'İotek Teknoloji - Güvenli altyapılar, akıllı çözümler.',
     data: {
       titleEn: 'Iotek Technology - Secure infrastructure, smart solutions.',
       description: 'Kamera, ses ve haberleşme sistemleri, maden ekipmanları, güç elektroniği ve kontrol merkezi alanlarında uçtan uca mühendislik çözümleri. İstanbul.',
@@ -22,7 +24,7 @@ export const routes: Routes = [
   {
     path: 'urunlerimiz',
     loadComponent: () => import('./pages/urunlerimiz/urunlerimiz.component').then(m => m.UrunlerimizComponent),
-    title: 'Ürünlerimiz | Iotek Teknoloji',
+    title: 'Ürünlerimiz | İotek Teknoloji',
     data: {
       titleEn: 'Products | Iotek Technology',
       description: 'Beeses Audio SQL, OF ve PETEK serisi amplifikatörler, madenci kafa lambası ve yer altı LED aydınlatma ürünleri. Teknik föyler ve ürün detayları.',
@@ -32,30 +34,30 @@ export const routes: Routes = [
   {
     path: 'kurumsal/hakkimizda',
     loadComponent: () => import('./pages/kurumsal/hakkimizda/hakkimizda.component').then(m => m.HakkimizdaComponent),
-    title: 'Hakkımızda | Iotek Teknoloji',
+    title: 'Hakkımızda | İotek Teknoloji',
     data: {
       titleEn: 'About Us | Iotek Technology',
-      description: '10 yılı aşkın deneyimiyle Iotek Teknoloji; güvenlik, iletişim ve endüstriyel altyapı projelerinde güvenilir çözüm ortağınız.',
+      description: '10 yılı aşkın deneyimiyle İotek Teknoloji; güvenlik, iletişim ve endüstriyel altyapı projelerinde güvenilir çözüm ortağınız.',
       descriptionEn: 'With over 10 years of experience, Iotek Technology is your trusted partner for security, communication and industrial infrastructure projects.'
     }
   },
   {
     path: 'kurumsal/markalarimiz',
     loadComponent: () => import('./pages/kurumsal/markalarimiz/markalarimiz.component').then(m => m.MarkalarimizComponent),
-    title: 'Markalarımız | Iotek Teknoloji',
+    title: 'Markalarımız | İotek Teknoloji',
     data: {
       titleEn: 'Our Brands | Iotek Technology',
-      description: 'Iotek Teknoloji grup şirketleri: Beeses Audio ses teknolojileri, Piltek Elektronik güç elektroniği ve IOCAR elektrikli araç çözümleri.',
+      description: 'İotek Teknoloji grup şirketleri: Beeses Audio ses teknolojileri, Piltek Elektronik güç elektroniği ve IOCAR elektrikli araç çözümleri.',
       descriptionEn: 'Iotek Technology group companies: Beeses Audio sound technologies, Piltek Elektronik power electronics and IOCAR electric vehicle solutions.'
     }
   },
   {
     path: 'iletisim',
     loadComponent: () => import('./pages/contact/contact.component').then(m => m.ContactComponent),
-    title: 'İletişim | Iotek Teknoloji',
+    title: 'İletişim | İotek Teknoloji',
     data: {
       titleEn: 'Contact | Iotek Technology',
-      description: 'Projeleriniz, teklif talepleriniz ve teknik destek için Iotek Teknoloji ile iletişime geçin. Esenler, İstanbul.',
+      description: 'Projeleriniz, teklif talepleriniz ve teknik destek için İotek Teknoloji ile iletişime geçin. Esenler, İstanbul.',
       descriptionEn: 'Contact Iotek Technology for your projects, quotation requests and technical support. Esenler, Istanbul.'
     }
   },
@@ -64,7 +66,7 @@ export const routes: Routes = [
   {
     path: 'cozumlerimiz/kamera-sistemleri',
     loadComponent: loadSolutionDetail,
-    title: 'Kamera Sistemleri | Iotek Teknoloji',
+    title: 'Kamera Sistemleri | İotek Teknoloji',
     data: {
       slug: 'kamera-sistemleri',
       titleEn: 'Camera Systems | Iotek Technology',
@@ -75,7 +77,7 @@ export const routes: Routes = [
   {
     path: 'cozumlerimiz/haberlesme-sistemleri',
     loadComponent: loadSolutionDetail,
-    title: 'Haberleşme Sistemleri | Iotek Teknoloji',
+    title: 'Haberleşme Sistemleri | İotek Teknoloji',
     data: {
       slug: 'haberlesme-sistemleri',
       titleEn: 'Communication Systems | Iotek Technology',
@@ -86,29 +88,29 @@ export const routes: Routes = [
   {
     path: 'cozumlerimiz/ses-sistemleri',
     loadComponent: loadSolutionDetail,
-    title: 'Ses Sistemleri | Iotek Teknoloji',
+    title: 'Ses Sistemleri | İotek Teknoloji',
     data: {
       slug: 'ses-sistemleri',
       titleEn: 'Sound Systems | Iotek Technology',
-      description: 'Fabrika, tesis ve kampüsler için profesyonel ses dağıtım, anons ve acil durum seslendirme sistemleri.',
-      descriptionEn: 'Professional audio distribution, public address and emergency voice systems for factories, facilities and campuses.'
+      description: 'Beeses Audio amplifikatörleriyle endüstriyel ses dağıtımı, EN 54 sertifikalı acil anons ve profesyonel ses sistemleri. Fabrika, tesis ve kampüsler için.',
+      descriptionEn: 'Industrial audio distribution, EN 54 certified emergency voice evacuation and professional sound systems with Beeses Audio amplifiers for factories and campuses.'
     }
   },
   {
     path: 'cozumlerimiz/maden-ekipmanlari',
     loadComponent: loadSolutionDetail,
-    title: 'Maden Ekipmanları | Iotek Teknoloji',
+    title: 'Maden Ekipmanları | İotek Teknoloji',
     data: {
       slug: 'maden-ekipmanlari',
       titleEn: 'Mining Equipment | Iotek Technology',
-      description: 'Yer altı ve açık ocak madencilik için güvenli, dayanıklı iletişim, aydınlatma ve izleme ekipmanları.',
-      descriptionEn: 'Safe, rugged communication, lighting and monitoring equipment for underground and open-pit mining.'
+      description: 'Yer altı ve açık ocak madencilik için güvenli ve dayanıklı iletişim, madenci kafa lambası, LED aydınlatma ve izleme ekipmanları.',
+      descriptionEn: 'Safe, rugged communication equipment, miner cap lamps, LED lighting and monitoring solutions for underground and open-pit mining.'
     }
   },
   {
     path: 'cozumlerimiz/guc-elektronigi',
     loadComponent: loadSolutionDetail,
-    title: 'Güç Elektroniği | Iotek Teknoloji',
+    title: 'Güç Elektroniği | İotek Teknoloji',
     data: {
       slug: 'guc-elektronigi',
       titleEn: 'Power Electronics | Iotek Technology',
@@ -119,7 +121,7 @@ export const routes: Routes = [
   {
     path: 'cozumlerimiz/kontrol-merkezi',
     loadComponent: loadSolutionDetail,
-    title: 'Kontrol Merkezi Çözümleri | Iotek Teknoloji',
+    title: 'Kontrol Merkezi Çözümleri | İotek Teknoloji',
     data: {
       slug: 'kontrol-merkezi',
       titleEn: 'Control Center Solutions | Iotek Technology',
@@ -130,12 +132,12 @@ export const routes: Routes = [
   {
     path: 'cozumlerimiz/elektrikli-arazi-araci',
     loadComponent: loadSolutionDetail,
-    title: 'Elektrikli Arazi Aracı | Iotek Teknoloji',
+    title: 'Elektrikli Arazi Aracı | İotek Teknoloji',
     data: {
       slug: 'elektrikli-arazi-araci',
       titleEn: 'Electric Off-Road Vehicle | Iotek Technology',
-      description: 'Zorlu saha koşulları için sıfır emisyonlu, 4x4 çekişli, modüler elektrikli arazi aracı çözümleri.',
-      descriptionEn: 'Zero-emission, 4x4, modular electric off-road vehicle solutions for demanding field conditions.'
+      description: 'Zorlu saha koşulları için sıfır emisyonlu, 4x4 çekişli, modüler elektrikli arazi aracı çözümleri. Grup şirketimiz IOCAR Electrical ile.',
+      descriptionEn: 'Zero-emission, 4x4, modular electric off-road vehicle solutions for demanding field conditions, with our group company IOCAR Electrical.'
     }
   },
 
@@ -143,7 +145,7 @@ export const routes: Routes = [
   {
     path: 'sureclerimiz',
     loadComponent: () => import('./pages/sureclerimiz/sureclerimiz.component').then(m => m.SureclerimizComponent),
-    title: 'Süreçlerimiz | Iotek Teknoloji',
+    title: 'Hizmetlerimiz | İotek Teknoloji',
     data: {
       titleEn: 'Our Services | Iotek Technology',
       description: 'İhtiyaç analizinden projelendirme, kurulum, devreye alma ve bakım-onarıma kadar uçtan uca mühendislik hizmetlerimiz.',
@@ -155,10 +157,10 @@ export const routes: Routes = [
   {
     path: 'gizlilik-politikasi',
     loadComponent: () => import('./pages/legal/legal.component').then(m => m.LegalComponent),
-    title: 'Gizlilik Politikası | Iotek Teknoloji',
+    title: 'Gizlilik Politikası | İotek Teknoloji',
     data: {
       titleEn: 'Privacy Policy | Iotek Technology',
-      description: 'Iotek Teknoloji gizlilik politikası: KVKK kapsamında kişisel verilerinizin nasıl işlendiği ve haklarınız.',
+      description: 'İotek Teknoloji gizlilik politikası: KVKK kapsamında kişisel verilerinizin nasıl işlendiği ve haklarınız.',
       descriptionEn: 'Iotek Technology privacy policy: how your personal data is processed under KVKK and your rights.',
       doc: 'privacy'
     }
@@ -166,26 +168,35 @@ export const routes: Routes = [
   {
     path: 'kullanim-kosullari',
     loadComponent: () => import('./pages/legal/legal.component').then(m => m.LegalComponent),
-    title: 'Kullanım Koşulları | Iotek Teknoloji',
+    title: 'Kullanım Koşulları | İotek Teknoloji',
     data: {
       titleEn: 'Terms of Use | Iotek Technology',
-      description: 'Iotek Teknoloji web sitesinin kullanım koşulları: içeriklerin kullanımı, fikri mülkiyet hakları, sorumluluk sınırları ve harici bağlantılar.',
+      description: 'İotek Teknoloji web sitesinin kullanım koşulları: içeriklerin kullanımı, fikri mülkiyet hakları, sorumluluk sınırları ve harici bağlantılar.',
       descriptionEn: 'Terms of use for the Iotek Technology website: use of content, intellectual property rights, limitation of liability and external links.',
       doc: 'terms'
     }
-  },
+  }
+];
+
+const notFound = (path: string) => ({
+  path,
+  loadComponent: () => import('./pages/not-found/not-found.component').then(m => m.NotFoundComponent),
+  title: '404 - Sayfa Bulunamadı | İotek Teknoloji',
+  data: {
+    notFound: true,
+    titleEn: '404 - Page Not Found | Iotek Technology',
+    description: 'Aradığınız sayfa bulunamadı.',
+    descriptionEn: 'The page you are looking for could not be found.'
+  }
+});
+
+export const routes: Routes = [
+  ...pages,
+  ...pages.map(page => ({ ...page, path: localizePath(page.path!, 'en').slice(1) })),
 
   // Old URLs; the server answers these with a 301 before Angular renders
   ...Object.entries(LEGACY_REDIRECTS).map(([path, redirectTo]) => ({ path, redirectTo, pathMatch: 'full' as const })),
 
-  {
-    path: '**',
-    loadComponent: () => import('./pages/not-found/not-found.component').then(m => m.NotFoundComponent),
-    title: '404 - Sayfa Bulunamadı | Iotek Teknoloji',
-    data: {
-      titleEn: '404 - Page Not Found | Iotek Technology',
-      description: 'Aradığınız sayfa bulunamadı.',
-      descriptionEn: 'The page you are looking for could not be found.'
-    }
-  }
+  { path: 'en', children: [notFound('**')] }, // unknown /en/... URLs: English 404
+  notFound('**')
 ];

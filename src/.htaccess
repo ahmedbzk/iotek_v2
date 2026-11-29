@@ -1,0 +1,82 @@
+# Apache (cPanel / shared hosting) setup for the static build in dist/iotek_v2/browser.
+# Does the same job as server.ts: one 301 to the final URL, prerendered pages, real 404s, caching and security headers.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+# Folders like /iletisim/ hold the prerendered page; serve them at /iletisim without Apache adding a slash
+DirectorySlash Off
+
+AddType image/webp .webp
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # ── HTTPS and bare domain: http:// and www. → https://iotek.com.tr ──
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+  # ── No trailing slash (canonical URLs have none) ──
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteRule ^(.+?)/+$ /$1 [R=301,L]
+
+  # ── Old URLs → new pages. Keep in sync with src/app/seo/redirects.ts ──
+  RewriteRule ^hakkimizda$ /kurumsal/hakkimizda [R=301,L]
+  RewriteRule ^hizmetler/kamera-sistemleri$ /cozumlerimiz/kamera-sistemleri [R=301,L]
+  RewriteRule ^hizmetler/haberlesme-sistemleri$ /cozumlerimiz/haberlesme-sistemleri [R=301,L]
+  RewriteRule ^hizmetler/ses-sistemleri$ /cozumlerimiz/ses-sistemleri [R=301,L]
+  RewriteRule ^hizmetler/maden-ekipmanlari$ /cozumlerimiz/maden-ekipmanlari [R=301,L]
+  RewriteRule ^hizmetler/guc-elektronigi$ /cozumlerimiz/guc-elektronigi [R=301,L]
+  RewriteRule ^hizmetler/kontrol-merkezi$ /cozumlerimiz/kontrol-merkezi [R=301,L]
+  RewriteRule ^hizmetler/elektrikli-arazi-araci$ /cozumlerimiz/elektrikli-arazi-araci [R=301,L]
+  RewriteRule ^cozumlerimiz$ /cozumlerimiz/kamera-sistemleri [R=301,L]
+  RewriteRule ^hizmetlerimiz$ /sureclerimiz [R=301,L]
+  RewriteRule ^bize-ulasin$ /iletisim [R=301,L]
+  RewriteRule ^talep-cozumler$ /iletisim [R=301,L]
+  RewriteRule ^talep-servis$ /iletisim [R=301,L]
+  RewriteRule ^talep-insan-kaynaklari$ /iletisim [R=301,L]
+  RewriteRule ^iocar$ /kurumsal/markalarimiz [R=301,L]
+
+  # The 404 pages are only error documents, not pages of their own
+  RewriteRule ^(en/)?404$ - [R=404,L]
+
+  # ── Prerendered pages: /iletisim → /iletisim/index.html ──
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ /$1/index.html [L]
+</IfModule>
+
+# ── Anything else is a real 404 with the site's own page, in the right language ──
+ErrorDocument 404 /404/index.html
+<If "%{REQUEST_URI} =~ m#^/en(/|$)#">
+  ErrorDocument 404 /en/404/index.html
+</If>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Enable once HTTPS is confirmed working on the domain (browsers then refuse plain http for a year):
+  # Header always set Strict-Transport-Security "max-age=31536000"
+
+  # Build files with a content hash in the name (main-ABCD1234.js) never change: cache forever
+  <FilesMatch "-[A-Z0-9]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Pages: always check for a newer version
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Images, PDFs, fonts, robots.txt, sitemap.xml: picked up within a day after a change
+  <FilesMatch "\.(webp|jpe?g|png|svg|ico|pdf|woff2?|txt|xml)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>

@@ -11,7 +11,7 @@ const tr = {
       desc: 'Mevcut durumunuzu, hedeflerinizi ve saha gerçeklerinizi birlikte değerlendiriyoruz. Paydaş görüşmeleri, keşif çalışmaları ve veri odaklı ölçümlerle kullanım senaryolarını netleştiriyor; riskleri, mevzuat/standart uyumunu ve kapasite planlamasını ortaya koyuyoruz. Sonuçta, önceliklendirilmiş gereksinim listesi, çözüm yaklaşımı ve yol haritasını somutlaştırıyoruz.',
       icon: 'search',
       color: '#00ABCD',
-      image: 'assets/images/services/camera.jpg'
+      image: 'assets/images/hizmetler/ihtiyac-analizi.webp'
     },
     {
       id: 'projelendirme',
@@ -20,7 +20,7 @@ const tr = {
       desc: 'Analiz çıktılarına dayalı, ölçeklenebilir ve sürdürülebilir bir sistem tasarımı oluşturuyoruz. Mimari kurguyu, yerleşim ve altyapı planlarını, güvenlik ve erişim politikalarını, yedeklilik ve izlenebilirlik katmanlarını dokümante ediyor; test ve kabul kriterleri ile proje takvimini netleştiriyoruz. Hedef, sahaya inince kesintisiz uygulanabilir bir proje seti sunmaktır.',
       icon: 'edit',
       color: '#184341',
-      image: 'assets/images/services/control.jpg'
+      image: 'assets/images/hizmetler/projelendirme.webp'
     },
     {
       id: 'uygulama-kurulum',
@@ -29,7 +29,7 @@ const tr = {
       desc: 'Onaylı projeyi sahada hayata geçiriyoruz. Malzeme ve ekipman tedariki, montaj ve kablolama, konfigürasyon ve etiketleme, iş güvenliği prosedürleri ve kalite kontrol adımlarını bütünleşik bir akışla yönetiyoruz. Kurulum sürecinde disiplinler arası koordinasyonu sağlayarak, planlanan performansı ve teslim takvimini güvence altına alıyoruz.',
       icon: 'settings',
       color: '#00ABCD',
-      image: 'assets/images/services/comm.jpg'
+      image: 'assets/images/hizmetler/uygulama-kurulum.webp'
     },
     {
       id: 'devreye-alma',
@@ -38,7 +38,7 @@ const tr = {
       desc: 'Sistemleri test planına göre doğruluyor, kalibrasyon ve performans ayarlarını tamamlıyoruz. Kabul kriterlerini birlikte gözden geçirerek, izleme ve alarm yapılarını devreye alıyoruz. Kullanıcı eğitimleri, operasyon el kitapları ve as-built dokümantasyonla, ilk günden kararlı ve güvenli işletim seviyesine geçiş sağlıyoruz.',
       icon: 'power',
       color: '#184341',
-      image: 'assets/images/services/power.jpg'
+      image: 'assets/images/hizmetler/devreye-alma.webp'
     },
     {
       id: 'bakim-onarim',
@@ -47,7 +47,7 @@ const tr = {
       desc: 'Periyodik bakım, arıza yönetimi ve güncellemelerle sistemlerin sürdürülebilirliğini sağlıyoruz. Uzaktan ve yerinde destek, yedek parça ve envanter yönetimi, performans izleme ve raporlama ile yaşam döngüsü boyunca güvenilir çalışma sunuyoruz. Hedefimiz, duruş sürelerini azaltmak ve toplam sahip olma maliyetini optimize etmektir.',
       icon: 'tool',
       color: '#00ABCD',
-      image: 'assets/images/services/mining.jpg'
+      image: 'assets/images/hizmetler/bakim-onarim.webp'
     }
   ],
   cta: {
@@ -70,7 +70,7 @@ const en: typeof tr = {
       desc: 'We assess your current situation, goals and site conditions together with you. Through stakeholder interviews, site surveys and data-driven measurements, we define use cases and identify risks, regulatory and standards compliance, and capacity requirements. The result is a prioritized list of requirements, a solution approach and a concrete roadmap.',
       icon: 'search',
       color: '#00ABCD',
-      image: 'assets/images/services/camera.jpg'
+      image: 'assets/images/hizmetler/ihtiyac-analizi.webp'
     },
     {
       id: 'projelendirme',
@@ -79,7 +79,7 @@ const en: typeof tr = {
       desc: 'Building on the analysis results, we create a scalable and sustainable system design. We document the system architecture, layout and infrastructure plans, security and access policies, and redundancy and monitoring layers, and we define test and acceptance criteria along with the project schedule. The goal is a complete project package that can be executed on site without interruption.',
       icon: 'edit',
       color: '#184341',
-      image: 'assets/images/services/control.jpg'
+      image: 'assets/images/hizmetler/projelendirme.webp'
     },
     {
       id: 'uygulama-kurulum',
@@ -88,7 +88,7 @@ const en: typeof tr = {
       desc: 'We bring the approved design to life on site. Material and equipment procurement, assembly and cabling, configuration and labeling, occupational safety procedures and quality control are all managed in a single integrated workflow. By coordinating across disciplines throughout installation, we safeguard the planned performance and delivery schedule.',
       icon: 'settings',
       color: '#00ABCD',
-      image: 'assets/images/services/comm.jpg'
+      image: 'assets/images/hizmetler/uygulama-kurulum.webp'
     },
     {
       id: 'devreye-alma',
@@ -97,7 +97,7 @@ const en: typeof tr = {
       desc: 'We verify systems against the test plan and complete calibration and performance tuning. Reviewing the acceptance criteria together with you, we bring monitoring and alarm structures online. With user training, operating manuals and as-built documentation, we ensure a smooth transition to stable, secure operation from day one.',
       icon: 'power',
       color: '#184341',
-      image: 'assets/images/services/power.jpg'
+      image: 'assets/images/hizmetler/devreye-alma.webp'
     },
     {
       id: 'bakim-onarim',
@@ -106,7 +106,7 @@ const en: typeof tr = {
       desc: 'Through periodic maintenance, fault management and updates, we keep your systems running sustainably. With remote and on-site support, spare parts and inventory management, and performance monitoring and reporting, we deliver reliable operation throughout the entire lifecycle. Our aim is to reduce downtime and optimize total cost of ownership.',
       icon: 'tool',
       color: '#00ABCD',
-      image: 'assets/images/services/mining.jpg'
+      image: 'assets/images/hizmetler/bakim-onarim.webp'
     }
   ],
   cta: {

@@ -1,16 +1,20 @@
+import { BrandPipe } from '../../../i18n/brand.pipe';
 import { Component, Input, OnChanges, SimpleChanges, computed, inject, signal, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser, CommonModule } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SolutionDetail, SOLUTIONS_DATA } from '../../../data/solutions.data';
 import { I18nService, localized } from '../../../i18n/i18n.service';
 import { SOLUTION_DETAIL_I18N } from './solution-detail.i18n';
+import { LocalizePipe } from '../../../i18n/localize.pipe';
+import { PRODUCTS, PRODUCT_CATEGORIES } from '../../../pages/urunlerimiz/urunlerimiz.data';
+import { URUNLERIMIZ_I18N } from '../../../pages/urunlerimiz/urunlerimiz.i18n';
 
 const DEFAULT_SLUG = 'kamera-sistemleri';
 
 @Component({
   selector: 'app-solution-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [LocalizePipe, RouterLink, BrandPipe],
   templateUrl: './solution-detail.component.html',
   styleUrl: './solution-detail.component.scss'
 })
@@ -29,6 +33,26 @@ export class SolutionDetailComponent implements OnChanges {
     const data = this.data();
     return data[this.currentSlug()] ?? data[DEFAULT_SLUG];
   });
+
+  private productText = localized(URUNLERIMIZ_I18N);
+
+  /** Catalog products of this page's product group (sound → Beeses, mining → our equipment) */
+  products = computed(() => {
+    const group = this.solution().productGroup;
+    if (!group) return [];
+    const t = this.productText();
+    const categories = PRODUCT_CATEGORIES.filter(c => c.group === group).map(c => c.id);
+    return PRODUCTS.filter(p => categories.includes(p.category)).map(p => ({
+      ...p,
+      name: t.products[p.id]?.name ?? p.name,
+      desc: t.products[p.id]?.desc ?? '',
+      series: t.categories[p.category].name
+    }));
+  });
+
+  viewOnBeeses = computed(() => this.productText().viewOnBeeses);
+  datasheetLabel = computed(() => this.productText().datasheet);
+  requestQuote = computed(() => this.productText().requestQuote);
 
   otherSolutions = computed<SolutionDetail[]>(() =>
     Object.values(this.data()).filter(s => s.slug !== this.currentSlug())

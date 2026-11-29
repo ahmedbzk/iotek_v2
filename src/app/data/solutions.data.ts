@@ -1,4 +1,5 @@
 import { Lang } from '../i18n/i18n.service';
+import { BEESES_URL, ProductGroupId } from '../pages/urunlerimiz/urunlerimiz.data';
 
 export interface SolutionCapability {
   title: string;
@@ -26,6 +27,10 @@ export interface SolutionDetail {
   capabilities: SolutionCapability[];
   technicalHighlights: string[];
   featuresList: string[];
+  /** Group company site this solution is delivered through (shown as a branded band + button) */
+  externalUrl?: string;
+  /** Product group listed on this page (from the Ürünlerimiz catalog) */
+  productGroup?: ProductGroupId;
 }
 
 const tr = {
@@ -34,8 +39,8 @@ const tr = {
     title: 'Kamera Sistemleri',
     badge: 'Akıllı Güvenlik ve Görüntüleme',
     heroSubtitle: 'Kristal berraklığında detay, her saniyede tam hakimiyet; güvenliği izlemekle kalmayın, her ayrıntıya hükmedin.',
-    bannerImage: 'assets/images/solutions/kamera-sistemleri-banner.jpg',
-    overviewImage: 'assets/images/solutions/kamera-sistemleri-overview.jpg',
+    bannerImage: 'assets/images/solutions/kamera-sistemleri-banner.webp',
+    overviewImage: 'assets/images/solutions/kamera-sistemleri-overview.webp',
     overviewBadge: 'AI & IVS Destekli Altyapı',
     overviewHeading: 'IP Tabanlı, Ölçeklenebilir Kamera ve Akıllı Video Analitik Sistemleri',
     description1: 'IP tabanlı, ölçeklenebilir kamera altyapılarıyla tesislerinizi uçtan uca güvence altına alıyoruz. Gelişmiş görüntü işleme ve olay algılama (AI) yetenekleriyle anomali tespiti, istilacı algılama, kişi/araç sınıflandırma ve alan ihlali senaryolarını gerçek zamanlı yönetiyoruz.',
@@ -99,8 +104,8 @@ const tr = {
     title: 'Haberleşme Sistemleri',
     badge: 'Kesintisiz Kurumsal Ağ Altyapısı',
     heroSubtitle: 'Sınırları aşan kesintisiz bağlantı; dünyanın neresinde olursanız olun, en zor koşullarda bile kopmayan iletişim ağı.',
-    bannerImage: 'assets/images/solutions/haberlesme-sistemleri-banner.jpg',
-    overviewImage: 'assets/images/solutions/haberlesme-sistemleri-overview.jpg',
+    bannerImage: 'assets/images/solutions/haberlesme-sistemleri-banner.webp',
+    overviewImage: 'assets/images/solutions/haberlesme-sistemleri-overview.webp',
     overviewBadge: 'Uçtan Uca Endüstriyel İletişim',
     overviewHeading: 'Geniş Alan Haberleşmesi, Fiber Omurga ve Endüstriyel IoT Ağları',
     description1: 'Zorlu sahalarda kesintisiz görüntü, ses ve veri için uçtan uca haberleşme altyapıları tasarlıyor, kuruyor ve yönetiyoruz. Fiber omurgadan PtP/PtMP kablosuz linklere, telsiz/trunk çözümlerinden LTE/5G ve IoT/LoRaWAN ağlarına kadar farklı teknolojileri aynı mimaride bütünleştiriyoruz.',
@@ -161,11 +166,13 @@ const tr = {
 
   'ses-sistemleri': {
     slug: 'ses-sistemleri',
+    externalUrl: BEESES_URL,
+    productGroup: 'ses-sistemleri',
     title: 'Ses Sistemleri',
     badge: 'Profesyonel Akustik ve Ses Dağıtımı',
     heroSubtitle: 'Mükemmel akustiğin mühendislikle buluştuğu nokta; sesi sadece duymakla kalmayacak, her frekansta derinliği hissedeceksiniz.',
-    bannerImage: 'assets/images/solutions/ses-sistemleri-banner.jpg',
-    overviewImage: 'assets/images/solutions/ses-sistemleri-overview.jpg',
+    bannerImage: 'assets/images/solutions/ses-sistemleri-banner.webp',
+    overviewImage: 'assets/images/solutions/ses-sistemleri-overview.webp',
     overviewBadge: 'Türk Mühendisliği ve Ar-Ge',
     overviewHeading: 'Endüstriyel Ses Dağıtımı, Acil Anons ve Özel Tasarım Amfi Çözümleri',
     description1: 'Her noktayı doğal berraklıkla duymak isteyenler için, yüksek teknolojiyle üretilmiş Türk mühendisliği eseri ürünler sunuyoruz. Uzun Ar-Ge süreçleriyle rafine edilen tasarımımız, müziğinizi ve anonslarınızı her zamankinden daha canlı, net ve saf biçimde hissetmeniz için tüm frekanslarda gerçekçi ve güçlü ses üretir.',
@@ -224,11 +231,12 @@ const tr = {
 
   'maden-ekipmanlari': {
     slug: 'maden-ekipmanlari',
+    productGroup: 'maden-ekipmani',
     title: 'Maden Ekipmanları',
     badge: 'ATEX ve Exproof Sertifikalı Güvenlik',
     heroSubtitle: 'Karanlığın en yoğun olduğu tehlikeli sahalarda güven veren ışık; zorlu şartlar için sarsılmaz bir aydınlatma gücü.',
-    bannerImage: 'assets/images/solutions/maden-ekipmanlari-banner.jpg',
-    overviewImage: 'assets/images/solutions/maden-ekipmanlari-overview.jpg',
+    bannerImage: 'assets/images/solutions/maden-ekipmanlari-banner.webp',
+    overviewImage: 'assets/images/solutions/maden-ekipmanlari-overview.webp',
     overviewBadge: 'Ağır Hizmet ve Yeraltı Güvenliği',
     overviewHeading: 'Zorlu Yeraltı Şartlarına Özel Madenci Lambaları ve Tünel Aydınlatması',
     description1: 'Yeraltı madencilik ortamlarının zorlu koşullarına uygun, şarjlı madenci kafa lambaları ve maden aydınlatma armatürü çözümleri üretiyoruz. Yüksek koruma ve güvenlik standartlarına bağlı kalarak, patlayıcı ortam güvenliği için Exproof gerekliliklerini karşılıyoruz.',
@@ -292,8 +300,8 @@ const tr = {
     title: 'Güç Elektroniği',
     badge: 'Kesintisiz ve Akıllı Enerji Yönetimi',
     heroSubtitle: 'Geleceği besleyen kesintisiz ve ölçeklenebilir enerji; kritik operasyonlarınızda durmak bilmeyen, yüksek güvenilirliğe sahip performans.',
-    bannerImage: 'assets/images/solutions/guc-elektronigi-banner.jpg',
-    overviewImage: 'assets/images/solutions/guc-elektronigi-overview.jpg',
+    bannerImage: 'assets/images/solutions/guc-elektronigi-banner.webp',
+    overviewImage: 'assets/images/solutions/guc-elektronigi-overview.webp',
     overviewBadge: 'Piltek & Endüstriyel Güç Sistemleri',
     overviewHeading: 'Özel Pil Paketleri, DC-DC / AC-DC Dönüştürücüler ve Akıllı Enerji Çözümleri',
     description1: 'İhtiyaca özel pil paketleri, DC-DC, AC-DC dönüştürücüler ve şarj modülleri tasarlayıp üretiyoruz. Hedef kapasite ve çalışma süresine göre hücre konfigürasyonlarını optimize ediyor; güvenli BMS, termal yönetim ve dayanıklı mekanik tasarımla uzun ömürlü enerji çözümleri sunuyoruz.',
@@ -357,8 +365,8 @@ const tr = {
     title: 'Kontrol Merkezi Çözümleri',
     badge: '7/24 Kesintisiz Komuta ve İzleme',
     heroSubtitle: 'Karmaşayı disipline eden yönetim mimarisi; stratejik kararların alındığı kalpte, tüm sistemlerin kusursuz senkronizasyonu.',
-    bannerImage: 'assets/images/solutions/kontrol-merkezi-banner.jpg',
-    overviewImage: 'assets/images/solutions/kontrol-merkezi-overview.jpg',
+    bannerImage: 'assets/images/solutions/kontrol-merkezi-banner.webp',
+    overviewImage: 'assets/images/solutions/kontrol-merkezi-overview.webp',
     overviewBadge: 'Komuta Kontrol & Video Wall',
     overviewHeading: 'Operatör Konsolları, Video Wall Duvarları ve Entegre Otomasyon Mimarisi',
     description1: 'Kritik operasyonlar için kurum ve şirketlerin kontrol merkezlerini uçtan uca tasarlıyor, kuruyor ve devreye alıyoruz. Operatör ergonomisi, akustik ve aydınlatma dengesiyle desteklenen çalışma alanlarını; DLP/LED video duvarları, çok kaynaklı görüntü yönetimi, KVM ve otomasyon altyapılarıyla bütünleştiriyoruz.',
@@ -422,8 +430,8 @@ const tr = {
     title: 'Elektrikli Arazi Aracı',
     badge: 'İocar & Yeşil Mobilite Teknolojileri',
     heroSubtitle: 'Sahanın ham gücünü geleceğin akıllı verisiyle birleştiriyoruz; operasyonel mükemmellik için teknolojiyi en uç noktaya taşıyoruz.',
-    bannerImage: 'assets/images/solutions/elektrikli-arazi-araci-banner.jpg',
-    overviewImage: 'assets/images/solutions/elektrikli-arazi-araci-overview.png',
+    bannerImage: 'assets/images/solutions/elektrikli-arazi-araci-banner.webp',
+    overviewImage: 'assets/images/solutions/elektrikli-arazi-araci-overview.webp',
     overviewBadge: 'Sıfır Emisyon & 4x4 Güç',
     overviewHeading: 'Zorlu Arazi Koşullarına Uyumlu, Modüler ve Dayanıklı Elektrikli Platform',
     description1: 'Elektrikli arazi aracı (İocar) projemiz; sürdürülebilir güç aktarımı, çok amaçlı yük taşıma kabiliyeti ve zorlu saha koşullarına uyumlu modüler yapı hedefleriyle geliştirilmektedir. Tasarım yaklaşımımız; 4x4 çekiş mimarisi, yüksek mukavemetli şasi ve işlevsel kasa çözümlerini bir araya getirmektedir.',
@@ -489,8 +497,8 @@ const en: Record<keyof typeof tr, SolutionDetail> = {
     title: 'Camera Systems',
     badge: 'Smart Security & Imaging',
     heroSubtitle: 'Crystal-clear detail and full control every second. Don\'t just watch over your security — command every detail.',
-    bannerImage: 'assets/images/solutions/kamera-sistemleri-banner.jpg',
-    overviewImage: 'assets/images/solutions/kamera-sistemleri-overview.jpg',
+    bannerImage: 'assets/images/solutions/kamera-sistemleri-banner.webp',
+    overviewImage: 'assets/images/solutions/kamera-sistemleri-overview.webp',
     overviewBadge: 'AI & IVS-Powered Infrastructure',
     overviewHeading: 'Scalable IP Camera Systems and Intelligent Video Analytics',
     description1: 'We secure your facilities end to end with scalable, IP-based camera infrastructures. Using advanced image processing and AI-driven event detection, we handle anomaly detection, intrusion detection, person/vehicle classification and perimeter breach scenarios in real time.',
@@ -554,8 +562,8 @@ const en: Record<keyof typeof tr, SolutionDetail> = {
     title: 'Communication Systems',
     badge: 'Always-On Enterprise Network Infrastructure',
     heroSubtitle: 'Seamless connectivity without borders: a communication network that stays up wherever you are, even in the toughest conditions.',
-    bannerImage: 'assets/images/solutions/haberlesme-sistemleri-banner.jpg',
-    overviewImage: 'assets/images/solutions/haberlesme-sistemleri-overview.jpg',
+    bannerImage: 'assets/images/solutions/haberlesme-sistemleri-banner.webp',
+    overviewImage: 'assets/images/solutions/haberlesme-sistemleri-overview.webp',
     overviewBadge: 'End-to-End Industrial Communications',
     overviewHeading: 'Wide-Area Communications, Fiber Backbones and Industrial IoT Networks',
     description1: 'We design, build and manage end-to-end communication infrastructures that deliver uninterrupted video, voice and data across demanding sites. From fiber backbones to PtP/PtMP wireless links, and from radio/trunking solutions to LTE/5G and IoT/LoRaWAN networks, we bring different technologies together in a single architecture.',
@@ -616,11 +624,13 @@ const en: Record<keyof typeof tr, SolutionDetail> = {
 
   'ses-sistemleri': {
     slug: 'ses-sistemleri',
+    externalUrl: BEESES_URL,
+    productGroup: 'ses-sistemleri',
     title: 'Sound Systems',
     badge: 'Professional Acoustics & Audio Distribution',
     heroSubtitle: 'Where perfect acoustics meets engineering: you won\'t just hear the sound, you\'ll feel its depth at every frequency.',
-    bannerImage: 'assets/images/solutions/ses-sistemleri-banner.jpg',
-    overviewImage: 'assets/images/solutions/ses-sistemleri-overview.jpg',
+    bannerImage: 'assets/images/solutions/ses-sistemleri-banner.webp',
+    overviewImage: 'assets/images/solutions/ses-sistemleri-overview.webp',
     overviewBadge: 'Turkish Engineering & R&D',
     overviewHeading: 'Industrial Audio Distribution, Emergency Public Address and Custom-Designed Amplifiers',
     description1: 'For those who want every corner to sound naturally clear, we offer high-tech products engineered and built in Turkey. Refined through extensive R&D, our designs deliver realistic, powerful sound across all frequencies, so your music and announcements come through more vivid, clear and pure than ever.',
@@ -679,11 +689,12 @@ const en: Record<keyof typeof tr, SolutionDetail> = {
 
   'maden-ekipmanlari': {
     slug: 'maden-ekipmanlari',
+    productGroup: 'maden-ekipmani',
     title: 'Mining Equipment',
     badge: 'ATEX & Ex-Certified Safety',
     heroSubtitle: 'Reliable light in the darkest, most hazardous sites: unwavering illumination built for the toughest conditions.',
-    bannerImage: 'assets/images/solutions/maden-ekipmanlari-banner.jpg',
-    overviewImage: 'assets/images/solutions/maden-ekipmanlari-overview.jpg',
+    bannerImage: 'assets/images/solutions/maden-ekipmanlari-banner.webp',
+    overviewImage: 'assets/images/solutions/maden-ekipmanlari-overview.webp',
     overviewBadge: 'Heavy-Duty & Underground Safety',
     overviewHeading: 'Miner Cap Lamps and Tunnel Lighting Built for Harsh Underground Conditions',
     description1: 'We manufacture rechargeable miner cap lamps and mine lighting fixtures designed for the demanding conditions of underground mining. Adhering to strict protection and safety standards, our products meet explosion-proof (Ex) requirements for hazardous atmospheres.',
@@ -747,8 +758,8 @@ const en: Record<keyof typeof tr, SolutionDetail> = {
     title: 'Power Electronics',
     badge: 'Uninterrupted & Smart Energy Management',
     heroSubtitle: 'Uninterrupted, scalable energy that powers the future: highly reliable performance that never stops for your critical operations.',
-    bannerImage: 'assets/images/solutions/guc-elektronigi-banner.jpg',
-    overviewImage: 'assets/images/solutions/guc-elektronigi-overview.jpg',
+    bannerImage: 'assets/images/solutions/guc-elektronigi-banner.webp',
+    overviewImage: 'assets/images/solutions/guc-elektronigi-overview.webp',
     overviewBadge: 'Piltek & Industrial Power Systems',
     overviewHeading: 'Custom Battery Packs, DC-DC / AC-DC Converters and Smart Energy Solutions',
     description1: 'We design and manufacture custom battery packs, DC-DC and AC-DC converters and charging modules. We optimize cell configurations for target capacity and runtime, delivering long-lasting energy solutions with safe BMS, thermal management and rugged mechanical design.',
@@ -812,8 +823,8 @@ const en: Record<keyof typeof tr, SolutionDetail> = {
     title: 'Control Center Solutions',
     badge: '24/7 Uninterrupted Command & Monitoring',
     heroSubtitle: 'A management architecture that brings order to complexity: flawless synchronization of every system at the heart of strategic decision-making.',
-    bannerImage: 'assets/images/solutions/kontrol-merkezi-banner.jpg',
-    overviewImage: 'assets/images/solutions/kontrol-merkezi-overview.jpg',
+    bannerImage: 'assets/images/solutions/kontrol-merkezi-banner.webp',
+    overviewImage: 'assets/images/solutions/kontrol-merkezi-overview.webp',
     overviewBadge: 'Command & Control and Video Walls',
     overviewHeading: 'Operator Consoles, Video Walls and Integrated Automation Architecture',
     description1: 'We design, build and commission control centers end to end for organizations running critical operations. We combine workspaces optimized for operator ergonomics, acoustics and lighting with DLP/LED video walls, multi-source display management, KVM and automation infrastructure.',
@@ -877,8 +888,8 @@ const en: Record<keyof typeof tr, SolutionDetail> = {
     title: 'Electric Off-Road Vehicle',
     badge: 'İocar & Green Mobility Technologies',
     heroSubtitle: 'We combine the raw power of the field with the smart data of the future, pushing technology to its limits for operational excellence.',
-    bannerImage: 'assets/images/solutions/elektrikli-arazi-araci-banner.jpg',
-    overviewImage: 'assets/images/solutions/elektrikli-arazi-araci-overview.png',
+    bannerImage: 'assets/images/solutions/elektrikli-arazi-araci-banner.webp',
+    overviewImage: 'assets/images/solutions/elektrikli-arazi-araci-overview.webp',
     overviewBadge: 'Zero Emissions & 4x4 Power',
     overviewHeading: 'A Modular, Rugged Electric Platform Built for Tough Terrain',
     description1: 'Our electric off-road vehicle project (İocar) is being developed around sustainable power transmission, versatile load-carrying capability and a modular structure suited to demanding field conditions. Our design approach brings together a 4x4 drive architecture, a high-strength chassis and functional body solutions.',

@@ -2,28 +2,39 @@
      HERO SLIDER
 ═══════════════════════════════════ -->
 <section class="hero-section">
+  <!-- Page heading for search engines and screen readers; the slide titles are h2s -->
+  <h1 class="visually-hidden">{{ t().hero.pageTitle }}</h1>
   <div class="hero-slider">
 
     @for (slide of t().slides; track slide.title; let i = $index) {
-      <div class="hero-slide" [class.active]="i === currentSlide">
+      <div class="hero-slide" [class.active]="i === currentSlide" [class.hero-slide--beeses]="slide.brand === 'beeses'">
         <div class="hero-bg">
-          <img [src]="slide.bgImage" alt="" />
+          <img [src]="slide.bgImage" alt="" [attr.loading]="i === 0 ? null : 'lazy'" decoding="async" />
           <div class="hero-overlay"></div>
         </div>
         <div class="container hero-content">
           <div class="hero-text">
-            <span class="hero-badge">{{ slide.tag }}</span>
-            <!-- One h1 per page: only the first slide's title is the page heading -->
-            @if (i === 0) {
-              <h1 class="hero-title">{{ slide.title }}</h1>
-            } @else {
-              <h2 class="hero-title">{{ slide.title }}</h2>
+            @if (slide.brand === 'beeses') {
+              <img src="assets/BeesesLogo.webp" alt="Beeses Audio" class="hero-brand-logo" width="200" height="55" loading="lazy" />
             }
+            <span class="hero-badge">{{ slide.tag }}</span>
+            <h2 class="hero-title">{{ slide.title }}</h2>
             <p class="hero-subtitle">{{ slide.subtitle }}</p>
             <p class="hero-desc">{{ slide.description }}</p>
             <div class="hero-actions">
-              <a [routerLink]="slide.ctaRoute" class="btn btn-primary btn-lg">{{ slide.cta }}</a>
-              <a routerLink="/iletisim" class="btn btn-outline-white btn-lg">{{ t().hero.contactCta }}</a>
+              @if (slide.ctaHref) {
+                <a [href]="slide.ctaHref" target="_blank" rel="noopener" class="btn btn-lg" [class.btn-beeses]="slide.brand === 'beeses'" [class.btn-primary]="slide.brand !== 'beeses'">{{ slide.cta }}</a>
+              } @else {
+                <a [routerLink]="slide.ctaRoute | localize" class="btn btn-primary btn-lg">{{ slide.cta }}</a>
+              }
+              <a [routerLink]="'/iletisim' | localize" class="btn btn-outline-white btn-lg">{{ t().hero.contactCta }}</a>
+            </div>
+          </div>
+          <!-- Sharp image card; the blurred copy above only sets the mood -->
+          <div class="hero-visual">
+            <div class="hero-visual-frame">
+              <img [src]="slide.bgImage" [alt]="slide.title" width="1067" height="800"
+                   [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.loading]="i === 0 ? null : 'lazy'" decoding="async" />
             </div>
           </div>
         </div>
@@ -62,9 +73,9 @@
       <div class="about-text">
         <span class="badge mb-2">{{ t().about.badge }}</span>
         <h2>{{ t().about.titleLine1 }}<br>{{ t().about.titleLine2 }}</h2>
-        <p>{{ t().about.p1 }}</p>
+        <p [innerHTML]="t().about.p1 | brand"></p>
         <p>{{ t().about.p2 }}</p>
-        <a routerLink="/kurumsal/hakkimizda" class="btn btn-primary btn-lg">{{ t().about.cta }}</a>
+        <a [routerLink]="'/kurumsal/hakkimizda' | localize" class="btn btn-primary btn-lg">{{ t().about.cta }}</a>
       </div>
       <div class="about-visual">
         <div class="visual-card">
@@ -124,8 +135,10 @@
     <div class="services-slider-wrapper">
       <div class="services-track" [style.transform]="'translateX(' + (-activeServiceIndex * 340) + 'px)'">
         @for (service of t().services; track service.title; let i = $index) {
-          <a [routerLink]="service.route" class="service-card" [class.active]="activeServiceIndex === i" (click)="goToServiceSlide(i); $event.preventDefault()">
-            <img [src]="service.image" [alt]="service.title" class="service-bg">
+          <a [attr.href]="service.route | localize"
+             class="service-card" [class.active]="activeServiceIndex === i" [class.service-card--beeses]="service.brand === 'beeses'"
+             (click)="onServiceClick(i, $event)">
+            <img [src]="service.image" [alt]="service.title" class="service-bg" loading="lazy" decoding="async">
             <div class="service-overlay"></div>
             <div class="service-content">
               <span class="service-icon">
@@ -213,18 +226,28 @@
     <div class="section-header text-center">
       <h2>{{ t().brandsSection.title }}</h2>
       <div class="divider"></div>
-      <p class="section-desc">{{ t().brandsSection.desc }}</p>
+      <p class="section-desc" [innerHTML]="t().brandsSection.desc | brand"></p>
     </div>
 
     <div class="brands-grid">
       @for (brand of t().brands; track brand.name) {
-        <a [routerLink]="brand.url" class="brand-card">
-          <div class="brand-logo-wrap">
-            <img [src]="brand.logo" [alt]="brand.name" class="brand-logo-img" />
-          </div>
-          <p class="brand-desc">{{ brand.description }}</p>
-          <span class="brand-link">{{ t().brandsSection.link }}</span>
-        </a>
+        @if (brand.href) {
+          <a [href]="brand.href" target="_blank" rel="noopener" class="brand-card brand-card--beeses">
+            <div class="brand-logo-wrap">
+              <img [src]="brand.logo" [alt]="brand.name" class="brand-logo-img" loading="lazy" />
+            </div>
+            <p class="brand-desc">{{ brand.description }}</p>
+            <span class="brand-link">{{ t().brandsSection.link }}</span>
+          </a>
+        } @else {
+          <a [routerLink]="brand.url | localize" [fragment]="brand.fragment" class="brand-card">
+            <div class="brand-logo-wrap">
+              <img [src]="brand.logo" [alt]="brand.name" class="brand-logo-img" loading="lazy" />
+            </div>
+            <p class="brand-desc">{{ brand.description }}</p>
+            <span class="brand-link">{{ t().brandsSection.link }}</span>
+          </a>
+        }
       }
     </div>
   </div>
@@ -268,7 +291,7 @@
             </div>
             <div>
               <span class="ci-label">{{ t().contact.phoneLabel }}</span>
-              <a href="tel:08502034060" class="ci-value">0 (850) 203 4060</a>
+              <a href="tel:+905335012929" class="ci-value">+90 533 501 29 29</a>
             </div>
           </div>
           <div class="contact-info-item">

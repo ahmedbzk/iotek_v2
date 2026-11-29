@@ -1,8 +1,8 @@
 <header class="site-header" [class.scrolled]="isScrolled">
   <div class="header-inner container">
     <!-- Logo -->
-    <a routerLink="/" class="logo" (click)="closeMobileMenu()">
-      <img src="assets/iotek-logo.png" alt="Iotek Teknoloji" class="logo-img" width="569" height="219" />
+    <a [routerLink]="'/' | localize" class="logo" (click)="closeMobileMenu()">
+      <img src="assets/iotek-logo.webp" [alt]="t().logoAlt" class="logo-img" width="569" height="219" />
     </a>
 
     <!-- Desktop Nav -->
@@ -20,17 +20,47 @@
             </button>
             <div class="dropdown-menu" [class.open]="activeDropdown === item.label">
               @for (child of item.children; track child.label) {
-                <a [routerLink]="child.route" [fragment]="child.fragment" class="dropdown-item" routerLinkActive="active" [routerLinkActiveOptions]="activeOptions(child)" (click)="activeDropdown = null">
-                  <svg class="dropdown-layer-icon" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor">
-                    <path d="M12.41 148.02l232.94 105.67c6.8 3.09 14.49 3.09 21.29 0l232.94-105.67c16.55-7.51 16.55-32.52 0-40.03L266.65 2.31a25.607 25.607 0 0 0-21.29 0L12.41 107.98c-16.55 7.51-16.55 32.53 0 40.04zm487.18 88.28l-58.09-26.33-161.64 73.27c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.51 209.97l-58.1 26.33c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 276.3c16.55-7.5 16.55-32.5 0-40zm0 127.8l-57.87-26.23-161.86 73.37c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.29 337.87 12.41 364.1c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 404.1c16.55-7.5 16.55-32.5 0-40z"/>
-                  </svg>
-                  <span class="dropdown-label">{{ child.label }}</span>
-                </a>
+                @if (child.children) {
+                  <div class="dropdown-sub" [class.open]="activeSubmenu === child.label"
+                       (mouseenter)="activeSubmenu = child.label" (mouseleave)="activeSubmenu = null">
+                    <a [routerLink]="child.route | localize" [fragment]="child.fragment" class="dropdown-item dropdown-sub-trigger"
+                       [class.active]="isBranchActive(child)" (click)="activeDropdown = null; activeSubmenu = null">
+                      <svg class="dropdown-layer-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                      <span class="dropdown-label">{{ child.label }}</span>
+                      <svg class="dropdown-sub-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </a>
+                    <div class="dropdown-submenu">
+                      @for (sub of child.children; track sub.label) {
+                        <a [routerLink]="sub.route | localize" [fragment]="sub.fragment" class="dropdown-item"
+                           routerLinkActive="active" [routerLinkActiveOptions]="activeOptions(sub)"
+                           (click)="activeDropdown = null; activeSubmenu = null">
+                          <span class="dropdown-sub-dot" aria-hidden="true"></span>
+                          <span class="dropdown-label">{{ sub.label }}</span>
+                        </a>
+                      }
+                    </div>
+                  </div>
+                } @else if (child.href) {
+                  <a [href]="child.href" target="_blank" rel="noopener" class="dropdown-item link-beeses" (click)="activeDropdown = null">
+                    <svg class="dropdown-layer-icon" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor">
+                      <path d="M12.41 148.02l232.94 105.67c6.8 3.09 14.49 3.09 21.29 0l232.94-105.67c16.55-7.51 16.55-32.52 0-40.03L266.65 2.31a25.607 25.607 0 0 0-21.29 0L12.41 107.98c-16.55 7.51-16.55 32.53 0 40.04zm487.18 88.28l-58.09-26.33-161.64 73.27c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.51 209.97l-58.1 26.33c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 276.3c16.55-7.5 16.55-32.5 0-40zm0 127.8l-57.87-26.23-161.86 73.37c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.29 337.87 12.41 364.1c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 404.1c16.55-7.5 16.55-32.5 0-40z"/>
+                    </svg>
+                    <span class="dropdown-label">{{ child.label }}</span>
+                    <svg class="external-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                  } @else {
+                  <a [routerLink]="child.route | localize" [fragment]="child.fragment" class="dropdown-item" routerLinkActive="active" [routerLinkActiveOptions]="activeOptions(child)" (click)="activeDropdown = null">
+                    <svg class="dropdown-layer-icon" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor">
+                      <path d="M12.41 148.02l232.94 105.67c6.8 3.09 14.49 3.09 21.29 0l232.94-105.67c16.55-7.51 16.55-32.52 0-40.03L266.65 2.31a25.607 25.607 0 0 0-21.29 0L12.41 107.98c-16.55 7.51-16.55 32.53 0 40.04zm487.18 88.28l-58.09-26.33-161.64 73.27c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.51 209.97l-58.1 26.33c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 276.3c16.55-7.5 16.55-32.5 0-40zm0 127.8l-57.87-26.23-161.86 73.37c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.29 337.87 12.41 364.1c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 404.1c16.55-7.5 16.55-32.5 0-40z"/>
+                    </svg>
+                    <span class="dropdown-label">{{ child.label }}</span>
+                  </a>
+                  }
               }
             </div>
           </div>
         } @else {
-          <a [routerLink]="item.route"
+          <a [routerLink]="item.route | localize"
              class="nav-link"
              routerLinkActive="active"
              [routerLinkActiveOptions]="{exact: item.route === '/'}">
@@ -74,8 +104,8 @@
   <div id="mobile-menu" class="mobile-menu" [class.open]="isMobileMenuOpen"
        role="dialog" aria-modal="true" [attr.aria-label]="t().menuLabel">
     <div class="mobile-menu-header">
-      <a routerLink="/" class="mobile-logo-link" (click)="closeMobileMenu(false)">
-        <img src="assets/iotek-logo.png" alt="Iotek Teknoloji" class="mobile-logo" width="569" height="219" />
+      <a [routerLink]="'/' | localize" class="mobile-logo-link" (click)="closeMobileMenu(false)">
+        <img src="assets/iotek-logo.webp" [alt]="t().logoAlt" class="mobile-logo" width="569" height="219" />
       </a>
       <button #mobileClose type="button" class="mobile-close" (click)="closeMobileMenu()" [attr.aria-label]="t().close">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -101,20 +131,59 @@
               </svg>
             </button>
             <div class="mobile-dropdown" [id]="'mobile-sub-' + i" [class.open]="activeDropdown === item.label">
-              @for (child of item.children; track child.label) {
-                <a [routerLink]="child.route" [fragment]="child.fragment" class="mobile-dropdown-item"
-                   routerLinkActive="active" [routerLinkActiveOptions]="activeOptions(child)"
-                   (click)="closeMobileMenu(false)">
-                  <svg class="dropdown-layer-icon" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor">
-                    <path d="M12.41 148.02l232.94 105.67c6.8 3.09 14.49 3.09 21.29 0l232.94-105.67c16.55-7.51 16.55-32.52 0-40.03L266.65 2.31a25.607 25.607 0 0 0-21.29 0L12.41 107.98c-16.55 7.51-16.55 32.53 0 40.04zm487.18 88.28l-58.09-26.33-161.64 73.27c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.51 209.97l-58.1 26.33c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 276.3c16.55-7.5 16.55-32.5 0-40zm0 127.8l-57.87-26.23-161.86 73.37c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.29 337.87 12.41 364.1c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 404.1c16.55-7.5 16.55-32.5 0-40z"/>
-                  </svg>
-                  <span>{{ child.label }}</span>
-                </a>
+              @for (child of item.children; track child.label; let j = $index) {
+                @if (child.children) {
+                  <div class="mobile-sub-group" [class.expanded]="activeSubmenu === child.label">
+                    <button type="button" class="mobile-dropdown-item mobile-sub-trigger"
+                            [class.active]="isBranchActive(child)"
+                            [attr.aria-expanded]="activeSubmenu === child.label"
+                            [attr.aria-controls]="'mobile-sub-' + i + '-' + j"
+                            (click)="toggleSubmenu(child.label)">
+                      <svg class="dropdown-layer-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                      <span>{{ child.label }}</span>
+                      <svg class="mobile-sub-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"
+                           [class.rotate]="activeSubmenu === child.label"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="mobile-dropdown mobile-submenu" [id]="'mobile-sub-' + i + '-' + j" [class.open]="activeSubmenu === child.label">
+                      <a [routerLink]="child.route | localize" [fragment]="child.fragment" class="mobile-dropdown-item mobile-submenu-item"
+                         routerLinkActive="active" [routerLinkActiveOptions]="activeOptions(child)"
+                         (click)="closeMobileMenu(false)">
+                        <span class="dropdown-sub-dot" aria-hidden="true"></span>
+                        <span>{{ t().allInGroup(child.label) }}</span>
+                      </a>
+                      @for (sub of child.children; track sub.label) {
+                        <a [routerLink]="sub.route | localize" [fragment]="sub.fragment" class="mobile-dropdown-item mobile-submenu-item"
+                           routerLinkActive="active" [routerLinkActiveOptions]="activeOptions(sub)"
+                           (click)="closeMobileMenu(false)">
+                          <span class="dropdown-sub-dot" aria-hidden="true"></span>
+                          <span>{{ sub.label }}</span>
+                        </a>
+                      }
+                    </div>
+                  </div>
+                } @else if (child.href) {
+                  <a [href]="child.href" target="_blank" rel="noopener" class="mobile-dropdown-item link-beeses" (click)="closeMobileMenu(false)">
+                    <svg class="dropdown-layer-icon" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor">
+                      <path d="M12.41 148.02l232.94 105.67c6.8 3.09 14.49 3.09 21.29 0l232.94-105.67c16.55-7.51 16.55-32.52 0-40.03L266.65 2.31a25.607 25.607 0 0 0-21.29 0L12.41 107.98c-16.55 7.51-16.55 32.53 0 40.04zm487.18 88.28l-58.09-26.33-161.64 73.27c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.51 209.97l-58.1 26.33c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 276.3c16.55-7.5 16.55-32.5 0-40zm0 127.8l-57.87-26.23-161.86 73.37c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.29 337.87 12.41 364.1c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 404.1c16.55-7.5 16.55-32.5 0-40z"/>
+                    </svg>
+                    <span>{{ child.label }}</span>
+                    <svg class="external-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                  } @else {
+                  <a [routerLink]="child.route | localize" [fragment]="child.fragment" class="mobile-dropdown-item"
+                     routerLinkActive="active" [routerLinkActiveOptions]="activeOptions(child)"
+                     (click)="closeMobileMenu(false)">
+                    <svg class="dropdown-layer-icon" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor">
+                      <path d="M12.41 148.02l232.94 105.67c6.8 3.09 14.49 3.09 21.29 0l232.94-105.67c16.55-7.51 16.55-32.52 0-40.03L266.65 2.31a25.607 25.607 0 0 0-21.29 0L12.41 107.98c-16.55 7.51-16.55 32.53 0 40.04zm487.18 88.28l-58.09-26.33-161.64 73.27c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.51 209.97l-58.1 26.33c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 276.3c16.55-7.5 16.55-32.5 0-40zm0 127.8l-57.87-26.23-161.86 73.37c-7.56 3.43-15.59 5.17-23.86 5.17s-16.29-1.74-23.86-5.17L70.29 337.87 12.41 364.1c-16.55 7.5-16.55 32.5 0 40l232.94 105.59c6.8 3.08 14.49 3.08 21.29 0L499.59 404.1c16.55-7.5 16.55-32.5 0-40z"/>
+                    </svg>
+                    <span>{{ child.label }}</span>
+                  </a>
+                  }
               }
             </div>
           </div>
         } @else {
-          <a [routerLink]="item.route" class="mobile-nav-link"
+          <a [routerLink]="item.route | localize" class="mobile-nav-link"
              routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
              (click)="closeMobileMenu(false)">{{ item.label }}</a>
         }

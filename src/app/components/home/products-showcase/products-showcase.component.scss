@@ -281,3 +281,48 @@
     .btn { justify-content: center; }
   }
 }
+
+
+/* ── Beeses Audio products ── */
+.brand-pill--beeses {
+  background: var(--beeses-dark);
+  color: var(--beeses-gold-light);
+  border: 1px solid var(--beeses-gold);
+}
+
+.product-card--beeses {
+  border-top: 3px solid var(--beeses-gold);
+}
+
+.product-link--beeses {
+  color: var(--beeses-gold);
+
+  &:hover { color: var(--beeses-gold-light); }
+}
+
+.beeses-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--beeses-dark);
+  border: 1px solid rgba(181, 129, 49, 0.55);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  img { width: 110px; height: auto; flex-shrink: 0; }
+  strong { color: var(--beeses-gold); font-weight: 700; }
+
+  &:hover {
+    border-color: var(--beeses-gold);
+    box-shadow: 0 6px 20px rgba(181, 129, 49, 0.25);
+  }
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}

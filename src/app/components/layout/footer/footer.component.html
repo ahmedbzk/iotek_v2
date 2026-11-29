@@ -6,10 +6,10 @@
 
       <!-- Brand Column -->
       <div class="footer-col footer-brand">
-        <a routerLink="/" class="footer-logo-wrap">
-          <img src="assets/iotek.png" alt="Iotek Teknoloji" class="footer-logo" />
+        <a [routerLink]="'/' | localize" class="footer-logo-wrap">
+          <img src="assets/iotek.webp" [alt]="t().logoAlt" class="footer-logo" loading="lazy" width="600" height="300" />
         </a>
-        <p class="footer-desc">{{ t().desc }}</p>
+        <p class="footer-desc" [innerHTML]="t().desc | brand"></p>
 
         <!-- Social Links -->
         <small class="footer-follow">{{ t().followUs }}</small>
@@ -49,8 +49,17 @@
       <div class="footer-col">
         <h4 class="footer-title">{{ t().solutionsTitle }}</h4>
         <ul class="footer-links">
-          @for (item of solutions(); track item.route) {
-            <li><a [routerLink]="item.route" class="footer-link">{{ item.label }}</a></li>
+          @for (item of solutions(); track item.label) {
+            <li>
+              @if (item.href) {
+                <a [href]="item.href" target="_blank" rel="noopener" class="footer-link link-beeses">
+                  {{ item.label }}
+                  <svg class="external-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              } @else {
+                <a [routerLink]="item.route | localize" class="footer-link">{{ item.label }}</a>
+              }
+            </li>
           }
         </ul>
       </div>
@@ -60,7 +69,7 @@
         <h4 class="footer-title">{{ t().corporateTitle }}</h4>
         <ul class="footer-links">
           @for (link of t().corporateLinks; track link.route) {
-            <li><a [routerLink]="link.route" class="footer-link">{{ link.label }}</a></li>
+            <li><a [routerLink]="link.route | localize" class="footer-link">{{ link.label }}</a></li>
           }
         </ul>
 
@@ -69,14 +78,14 @@
           @for (brand of brands; track brand.name) {
             <li>
               @if (brand.href) {
-                <a [href]="brand.href" target="_blank" rel="noopener" class="footer-link">
+                <a [href]="brand.href" target="_blank" rel="noopener" class="footer-link link-beeses">
                   {{ brand.name }}
                   <svg class="external-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
                   </svg>
                 </a>
               } @else {
-                <a [routerLink]="brand.route" class="footer-link">{{ brand.name }}</a>
+                <a [routerLink]="brand.route | localize" [fragment]="brand.fragment" class="footer-link">{{ brand.name }}</a>
               }
             </li>
           }
@@ -141,11 +150,11 @@
   <!-- Footer Bottom -->
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
-      <p>&copy; {{ currentYear }} {{ t().copyright }}</p>
+      <p>&copy; {{ currentYear }} <span [innerHTML]="t().copyright | brand"></span></p>
       <p class="footer-bottom-links">
-        <a routerLink="/gizlilik-politikasi">{{ t().privacy }}</a>
+        <a [routerLink]="'/gizlilik-politikasi' | localize">{{ t().privacy }}</a>
         <span>·</span>
-        <a routerLink="/kullanim-kosullari">{{ t().terms }}</a>
+        <a [routerLink]="'/kullanim-kosullari' | localize">{{ t().terms }}</a>
       </p>
     </div>
   </div>

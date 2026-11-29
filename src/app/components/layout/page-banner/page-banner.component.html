@@ -6,7 +6,7 @@
 
   <div class="container banner-content">
     <nav class="banner-breadcrumb" [attr.aria-label]="t().breadcrumb">
-      <a routerLink="/">{{ t().home }}</a>
+      <a [routerLink]="'/' | localize">{{ t().home }}</a>
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       <span aria-current="page">{{ title }}</span>
     </nav>

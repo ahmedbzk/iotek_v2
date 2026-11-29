@@ -50,7 +50,6 @@
     <select [id]="idPrefix + '-subject'" formControlName="subject" required
             [attr.aria-invalid]="showError('subject')"
             [attr.aria-describedby]="showError('subject') ? idPrefix + '-subject-error' : null">
-      <option value="" disabled>{{ t().subject.placeholder }}</option>
       @for (opt of t().subject.options; track opt.value) {
         <option [value]="opt.value">{{ opt.label }}</option>
       }
@@ -107,7 +106,7 @@
              [attr.aria-invalid]="showError('consent')"
              [attr.aria-describedby]="showError('consent') ? idPrefix + '-consent-error' : null">
       <span>
-        {{ t().consent.before }}<a routerLink="/gizlilik-politikasi" target="_blank">{{ t().consent.link }}</a>{{ t().consent.after }}
+        {{ t().consent.before }}<a [routerLink]="'/gizlilik-politikasi' | localize" target="_blank">{{ t().consent.link }}</a>{{ t().consent.after }}
         <span class="req" aria-hidden="true">*</span>
       </span>
     </label>
@@ -127,7 +126,7 @@
       </div>
     }
     @if (status() === 'error') {
-      <div class="form-alert form-alert--error">{{ t().error }}</div>
+      <div class="form-alert form-alert--error">{{ rateLimited() ? t().rateLimited : t().error }}</div>
     }
   </div>
 

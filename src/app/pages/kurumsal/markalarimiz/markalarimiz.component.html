@@ -8,14 +8,14 @@
   <div class="container">
     <span class="badge mb-2">{{ t().intro.badge }}</span>
     <h2 class="h2 mb-4">{{ t().intro.title }}</h2>
-    <p class="text-muted" style="max-width: 800px; margin: 0 auto; font-size: 1.1rem;">{{ t().intro.text }}</p>
+    <p class="text-muted" style="max-width: 800px; margin: 0 auto; font-size: 1.1rem;" [innerHTML]="t().intro.text | brand"></p>
   </div>
 </section>
 
 <!-- Section 3, 4, 5: Brands -->
 <section class="brands-showcase">
   @for (brand of t().brands; track brand.name; let i = $index) {
-    <div class="brand-row section" [class.bg-light]="i % 2 !== 0">
+    <div class="brand-row section" [id]="brand.id" [class.bg-light]="i % 2 !== 0">
       <div class="container">
         <div class="brand-grid" [class.reverse]="brand.reverse">
           <div class="brand-content animate-fade-up">
@@ -31,11 +31,15 @@
                 </li>
               }
             </ul>
-            <a routerLink="/iletisim" class="btn btn-outline-primary">{{ t().brandButton }}</a>
+            @if (brand.href) {
+              <a [href]="brand.href" target="_blank" rel="noopener" class="btn btn-beeses">{{ t().brandSiteButton }}</a>
+            } @else {
+              <a [routerLink]="'/iletisim' | localize" class="btn btn-outline-primary">{{ t().brandButton }}</a>
+            }
           </div>
           <div class="brand-image animate-fade-up" style="animation-delay: 0.2s">
             <div class="image-showcase">
-              <img [src]="brand.image" [alt]="brand.name" class="main-img shadow-lg">
+              <img [src]="brand.image" [alt]="brand.name" class="main-img shadow-lg" loading="lazy">
               <div class="accent-box"></div>
             </div>
           </div>
@@ -50,6 +54,6 @@
   <div class="container">
     <h2 class="h2 mb-4" style="color: #fff;">{{ t().cta.title }}</h2>
     <p class="mb-5" style="max-width: 600px; margin: 0 auto; font-size: 1.1rem; opacity: 0.9;">{{ t().cta.text }}</p>
-    <a routerLink="/iletisim" class="btn" style="background: #fff; color: var(--color-primary); padding: 1rem 2.5rem; font-weight: 600; font-size: 1.1rem;">{{ t().cta.button }}</a>
+    <a [routerLink]="'/iletisim' | localize" class="btn" style="background: #fff; color: var(--color-primary); padding: 1rem 2.5rem; font-weight: 600; font-size: 1.1rem;">{{ t().cta.button }}</a>
   </div>
 </section>

@@ -4,12 +4,12 @@
   <div class="container">
     <article class="legal-content">
       <p class="legal-updated">{{ t().lastUpdated }}</p>
-      <p class="legal-intro">{{ doc().intro }}</p>
+      <p class="legal-intro" [innerHTML]="doc().intro | brand"></p>
 
       @for (section of doc().sections; track section.heading) {
         <h2>{{ section.heading }}</h2>
         @for (paragraph of section.paragraphs; track $index) {
-          <p>{{ paragraph }}</p>
+          <p [innerHTML]="paragraph | brand"></p>
         }
         @if (section.items) {
           <ul>

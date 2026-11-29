@@ -9,13 +9,13 @@
 
     <!-- Beeses Audio redirect strip -->
     <div class="beeses-strip">
-      <img src="assets/BeesesLogo.png" alt="Beeses Audio" class="beeses-logo" width="160" height="48" />
+      <img src="assets/BeesesLogo.webp" alt="Beeses Audio" class="beeses-logo" width="160" height="48" />
       <div class="beeses-text">
         <span class="beeses-badge">{{ t().beeses.badge }}</span>
         <h2 class="beeses-title">{{ t().beeses.title }}</h2>
         <p>{{ t().beeses.text }}</p>
       </div>
-      <a [href]="beesesUrl" target="_blank" rel="noopener" class="btn btn-primary beeses-cta"
+      <a [href]="beesesUrl" target="_blank" rel="noopener" class="btn btn-beeses beeses-cta"
          [attr.aria-label]="t().beeses.cta + ' (' + t().externalHint + ')'">
         {{ t().beeses.cta }}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -36,15 +36,38 @@
               <span class="tab-name">{{ t().allProducts }}</span>
             </button>
           </li>
-          @for (cat of categories(); track cat.id) {
-            <li class="tab-item" [class.active]="activeFilter() === cat.id">
-              <button type="button" (click)="setActive(cat.id)" [attr.aria-pressed]="activeFilter() === cat.id">
-                <span class="tab-code">{{ cat.code }}</span>
-                <span class="tab-name">
-                  {{ cat.name }}
-                  <small>{{ t().productCount(cat.count) }}</small>
-                </span>
-              </button>
+          @for (group of groups(); track group.id) {
+            <li class="tab-item tab-group" [class.active]="activeFilter() === group.id"
+                [class.in-group]="isGroupActive(group.id)" [class.expanded]="openGroups().has(group.id)">
+              <div class="tab-group-row">
+                <button type="button" class="tab-group-btn" (click)="onGroupClick(group.id)" [attr.aria-pressed]="activeFilter() === group.id">
+                  <span class="tab-code">{{ group.code }}</span>
+                  <span class="tab-name">
+                    {{ group.name }}
+                    <small>{{ t().productCount(group.count) }}</small>
+                  </span>
+                </button>
+                <button type="button" class="tab-group-toggle" (click)="toggleGroup(group.id)"
+                        [attr.aria-expanded]="openGroups().has(group.id)" [attr.aria-controls]="'tab-sub-' + group.id"
+                        [attr.aria-label]="t().toggleGroup(group.name)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <ul class="tab-sub" [id]="'tab-sub-' + group.id">
+                @for (cat of group.categories; track cat.id) {
+                  <li class="tab-item tab-sub-item" [class.active]="activeFilter() === cat.id">
+                    <button type="button" (click)="setActive(cat.id)" [attr.aria-pressed]="activeFilter() === cat.id">
+                      <span class="tab-code">{{ cat.code }}</span>
+                      <span class="tab-name">
+                        {{ cat.name }}
+                        <small>{{ t().productCount(cat.count) }}</small>
+                      </span>
+                    </button>
+                  </li>
+                }
+              </ul>
             </li>
           }
         </ul>
@@ -69,7 +92,7 @@
                 <p class="product-desc">{{ prod.desc }}</p>
                 <div class="product-actions">
                   @if (prod.beesesUrl) {
-                    <a [href]="prod.beesesUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm"
+                    <a [href]="prod.beesesUrl" target="_blank" rel="noopener" class="btn btn-beeses btn-sm"
                        [attr.aria-label]="prod.name + ' – ' + t().viewOnBeeses + ' (' + t().externalHint + ')'">
                       {{ t().viewOnBeeses }}
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -78,7 +101,7 @@
                       </svg>
                     </a>
                   } @else {
-                    <a routerLink="/iletisim" class="btn btn-primary btn-sm">{{ t().requestQuote }}</a>
+                    <a [routerLink]="'/iletisim' | localize" class="btn btn-primary btn-sm">{{ t().requestQuote }}</a>
                   }
                   @if (prod.datasheet) {
                     <a [href]="prod.datasheet" target="_blank" rel="noopener" class="btn btn-outline btn-sm"
@@ -104,7 +127,7 @@
         <h2>{{ t().cta.title }}</h2>
         <p>{{ t().cta.text }}</p>
       </div>
-      <a routerLink="/iletisim" class="btn btn-outline-white">{{ t().cta.button }}</a>
+      <a [routerLink]="'/iletisim' | localize" class="btn btn-outline-white">{{ t().cta.button }}</a>
     </div>
 
   </div>

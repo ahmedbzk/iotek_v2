@@ -4,6 +4,7 @@ import { localized } from '../../../i18n/i18n.service';
 import { URUNLERIMIZ_I18N } from '../../../pages/urunlerimiz/urunlerimiz.i18n';
 import { BEESES_URL, PRODUCTS, PRODUCT_CATEGORIES, ProductCategoryId } from '../../../pages/urunlerimiz/urunlerimiz.data';
 import { PRODUCTS_SHOWCASE_I18N } from './products-showcase.i18n';
+import { LocalizePipe } from '../../../i18n/localize.pipe';
 
 type Filter = ProductCategoryId | 'all';
 
@@ -11,7 +12,7 @@ type Filter = ProductCategoryId | 'all';
 @Component({
   selector: 'app-products-showcase',
   standalone: true,
-  imports: [RouterLink],
+  imports: [LocalizePipe, RouterLink],
   templateUrl: './products-showcase.component.html',
   styleUrl: './products-showcase.component.scss'
 })

@@ -10,7 +10,7 @@
 
         <!-- Breadcrumbs -->
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-          <a routerLink="/" class="breadcrumb-link">
+          <a [routerLink]="'/' | localize" class="breadcrumb-link">
             <svg class="breadcrumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
               <polyline points="9 22 9 12 15 12 15 22"/>
@@ -36,7 +36,7 @@
           <p class="hero-subtitle">{{ solution.heroSubtitle }}</p>
 
           <div class="hero-actions">
-            <a routerLink="/iletisim" class="btn btn-primary btn-lg">
+            <a [routerLink]="'/iletisim' | localize" class="btn btn-primary btn-lg">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                 <polyline points="22,6 12,13 2,6"/>
@@ -51,17 +51,16 @@
               <span>{{ t().heroDetails }}</span>
             </button>
           </div>
+            @if (solution.externalUrl) {
+              <a [href]="solution.externalUrl" target="_blank" rel="noopener" class="hero-beeses">
+                <span>{{ t().heroBeesesBefore }}</span>
+                <img src="assets/beeses-logo-trim.webp" alt="Beeses Audio" width="461" height="89" />
+                <span>{{ t().heroBeesesAfter }}</span>
+                <svg class="hero-beeses-ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            }
         </div>
 
-        <!-- Floating Key Stats Bar -->
-        <div class="hero-stats-grid">
-          @for (stat of solution.stats; track stat.label) {
-            <div class="hero-stat-card">
-              <div class="stat-number">{{ stat.value }}</div>
-              <div class="stat-label">{{ stat.label }}</div>
-            </div>
-          }
-        </div>
 
       </div>
     </section>
@@ -101,13 +100,13 @@
             </div>
 
             <div class="overview-cta">
-              <a routerLink="/iletisim" class="btn btn-primary">
+              <a [routerLink]="'/iletisim' | localize" class="btn btn-primary">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
                 <span>{{ t().talkToEngineers }}</span>
               </a>
-              <span class="overview-call-info">{{ t().orCallNow }} <strong>0 (850) 203 4060</strong></span>
+              <span class="overview-call-info">{{ t().orCallNow }} <strong>+90 533 501 29 29</strong></span>
             </div>
           </div>
 
@@ -142,6 +141,87 @@
         </div>
       </div>
     </section>
+
+    <!-- ─── 2b. GROUP COMPANY BRAND (Beeses Audio) ────────────────────── -->
+    @if (solution.externalUrl) {
+      <section class="section section--sm beeses-band">
+        <div class="container">
+          <div class="beeses-band-inner">
+            <img src="assets/BeesesLogo.webp" alt="Beeses Audio" class="beeses-band-logo" width="220" height="61" loading="lazy" />
+            <div class="beeses-band-text">
+              <span class="beeses-band-badge">{{ t().beesesBadge }}</span>
+              <h2>{{ t().beesesTitle }}</h2>
+              <p>{{ t().beesesText }}</p>
+            </div>
+            <a [href]="solution.externalUrl" target="_blank" rel="noopener" class="btn btn-beeses btn-lg">
+              <span>{{ t().visitBeesesSite }}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- ─── 2c. PRODUCTS (Beeses Audio / mining equipment) ────────────── -->
+    @if (solution.productGroup && products().length) {
+      <section id="urunler" class="section section-products">
+        <div class="container">
+          <div class="section-header text-center">
+            <div class="section-tag justify-center">
+              <span class="tag-dot"></span>
+              <span>{{ t().productsTag }}</span>
+            </div>
+            <h2 class="section-title">{{ t().productsTitle[solution.productGroup] }}</h2>
+            <p class="section-desc">{{ t().productsDesc[solution.productGroup] }}</p>
+          </div>
+
+          <div class="sd-products-grid">
+            @for (prod of products(); track prod.id) {
+              <article class="sd-product-card" [class.sd-product-card--beeses]="!!prod.beesesUrl">
+                <div class="sd-product-image">
+                  <img [src]="prod.image" [alt]="prod.name" loading="lazy" />
+                </div>
+                <div class="sd-product-info">
+                  <span class="sd-product-series">{{ prod.series }}</span>
+                  <h3 class="sd-product-name">{{ prod.name }}</h3>
+                  <p class="sd-product-desc">{{ prod.desc }}</p>
+                  <div class="sd-product-actions">
+                    @if (prod.beesesUrl) {
+                      <a [href]="prod.beesesUrl" target="_blank" rel="noopener" class="btn btn-beeses btn-sm">
+                        {{ viewOnBeeses() }}
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                      </a>
+                    } @else {
+                      <a [routerLink]="'/iletisim' | localize" class="btn btn-primary btn-sm">{{ requestQuote() }}</a>
+                    }
+                    @if (prod.datasheet) {
+                      <a [href]="prod.datasheet" target="_blank" rel="noopener" class="btn btn-outline btn-sm sd-pdf-btn"
+                         [attr.aria-label]="prod.name + ' – ' + datasheetLabel()">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        {{ datasheetLabel() }}
+                      </a>
+                    }
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+
+          <div class="sd-products-more">
+            <a [routerLink]="'/urunlerimiz' | localize" [fragment]="solution.productGroup" class="btn btn-outline">
+              {{ t().productsAll }}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    }
 
     <!-- ─── 3. KEY CAPABILITIES (BİLEŞENLER) ────────────────────────────── -->
     <section class="section section-capabilities section--bg">
@@ -321,7 +401,7 @@
               <span>{{ t().techTag }}</span>
             </div>
             <h2 class="tech-section-title">
-              {{ t().techTitleBefore }}<span class="text-iotek-cyan">Iotek</span>{{ t().techTitleAfter }}
+              {{ t().techTitleBefore }}<span [innerHTML]="t().brandName | brand"></span>{{ t().techTitleAfter }}
             </h2>
             <p class="tech-section-desc">
               {{ t().techDesc }}
@@ -368,7 +448,7 @@
 
             <!-- Quick Channels Bar with Icons -->
             <div class="contact-channels">
-              <a href="tel:08502034060" class="channel-card">
+              <a href="tel:+905335012929" class="channel-card">
                 <div class="channel-icon phone-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
@@ -376,7 +456,7 @@
                 </div>
                 <div class="channel-info">
                   <span class="channel-label">{{ t().channelPhone }}</span>
-                  <span class="channel-value">0 (850) 203 4060</span>
+                  <span class="channel-value">+90 533 501 29 29</span>
                 </div>
               </a>
 
@@ -409,14 +489,14 @@
 
             <!-- Action Buttons -->
             <div class="cta-actions">
-              <a routerLink="/iletisim" class="btn btn-primary btn-lg">
+              <a [routerLink]="'/iletisim' | localize" class="btn btn-primary btn-lg">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <line x1="22" y1="2" x2="11" y2="13"/>
                   <polygon points="22 2 15 22 11 13 2 9 22 2"/>
                 </svg>
                 <span>{{ t().ctaForm }}</span>
               </a>
-              <a href="tel:08502034060" class="btn btn-outline-white btn-lg">
+              <a href="tel:+905335012929" class="btn btn-outline-white btn-lg">
                 <span>{{ t().ctaCall }}</span>
               </a>
             </div>
@@ -434,16 +514,14 @@
             <span>{{ t().otherTag }}</span>
           </div>
           <h2 class="section-title">{{ t().otherTitle }}</h2>
-          <p class="section-desc">
-            {{ t().otherDesc }}
-          </p>
+          <p class="section-desc" [innerHTML]="t().otherDesc | brand"></p>
         </div>
 
         <div class="other-solutions-grid">
           @for (other of otherSolutions(); track other.slug) {
-            <a [routerLink]="'/cozumlerimiz/' + other.slug" class="other-solution-card">
+            <a [routerLink]="('/cozumlerimiz/' + other.slug) | localize" class="other-solution-card" [class.other-solution-card--beeses]="!!other.externalUrl">
               <div class="other-card-img-wrap">
-                <img [src]="other.bannerImage" [alt]="other.title" class="other-card-img" loading="lazy" />
+                <img [src]="other.overviewImage" [alt]="other.title" class="other-card-img" loading="lazy" />
                 <span class="other-card-badge">{{ other.badge }}</span>
               </div>
               <div class="other-card-body">

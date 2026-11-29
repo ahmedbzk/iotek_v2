@@ -1,77 +1,273 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Every page in both languages; keep in sync with src/app/i18n/paths.ts -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://iotek.com.tr/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://iotek.com.tr/urunlerimiz</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/urunlerimiz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/products"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/urunlerimiz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en/products</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/urunlerimiz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/products"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/urunlerimiz"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://iotek.com.tr/kurumsal/hakkimizda</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/kurumsal/hakkimizda"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/about-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/kurumsal/hakkimizda"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en/about-us</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/kurumsal/hakkimizda"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/about-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/kurumsal/hakkimizda"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://iotek.com.tr/kurumsal/markalarimiz</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/kurumsal/markalarimiz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/our-brands"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/kurumsal/markalarimiz"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://iotek.com.tr/sureclerimiz</loc>
+    <loc>https://iotek.com.tr/en/our-brands</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/kurumsal/markalarimiz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/our-brands"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/kurumsal/markalarimiz"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://iotek.com.tr/iletisim</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/iletisim"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/iletisim"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en/contact</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/iletisim"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/iletisim"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://iotek.com.tr/cozumlerimiz/kamera-sistemleri</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/kamera-sistemleri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/camera-systems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/kamera-sistemleri"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://iotek.com.tr/cozumlerimiz/ses-sistemleri</loc>
+    <loc>https://iotek.com.tr/en/solutions/camera-systems</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/kamera-sistemleri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/camera-systems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/kamera-sistemleri"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://iotek.com.tr/cozumlerimiz/haberlesme-sistemleri</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/haberlesme-sistemleri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/communication-systems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/haberlesme-sistemleri"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en/solutions/communication-systems</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/haberlesme-sistemleri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/communication-systems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/haberlesme-sistemleri"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/cozumlerimiz/ses-sistemleri</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/ses-sistemleri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/sound-systems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/ses-sistemleri"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en/solutions/sound-systems</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/ses-sistemleri"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/sound-systems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/ses-sistemleri"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://iotek.com.tr/cozumlerimiz/maden-ekipmanlari</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/maden-ekipmanlari"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/mining-equipment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/maden-ekipmanlari"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en/solutions/mining-equipment</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/maden-ekipmanlari"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/mining-equipment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/maden-ekipmanlari"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://iotek.com.tr/cozumlerimiz/guc-elektronigi</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/guc-elektronigi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/power-electronics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/guc-elektronigi"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://iotek.com.tr/cozumlerimiz/elektrikli-arazi-araci</loc>
+    <loc>https://iotek.com.tr/en/solutions/power-electronics</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/guc-elektronigi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/power-electronics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/guc-elektronigi"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://iotek.com.tr/cozumlerimiz/kontrol-merkezi</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/kontrol-merkezi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/control-center"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/kontrol-merkezi"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://iotek.com.tr/en/solutions/control-center</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/kontrol-merkezi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/control-center"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/kontrol-merkezi"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/cozumlerimiz/elektrikli-arazi-araci</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/elektrikli-arazi-araci"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/electric-off-road-vehicle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/elektrikli-arazi-araci"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en/solutions/electric-off-road-vehicle</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/cozumlerimiz/elektrikli-arazi-araci"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/solutions/electric-off-road-vehicle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/cozumlerimiz/elektrikli-arazi-araci"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/sureclerimiz</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/sureclerimiz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/sureclerimiz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en/services</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/sureclerimiz"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/sureclerimiz"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://iotek.com.tr/gizlilik-politikasi</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/gizlilik-politikasi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/gizlilik-politikasi"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en/privacy-policy</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/gizlilik-politikasi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/gizlilik-politikasi"/>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://iotek.com.tr/kullanim-kosullari</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/kullanim-kosullari"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/terms-of-use"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/kullanim-kosullari"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://iotek.com.tr/en/terms-of-use</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://iotek.com.tr/kullanim-kosullari"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iotek.com.tr/en/terms-of-use"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iotek.com.tr/kullanim-kosullari"/>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>

@@ -5,15 +5,15 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  min-height: 420px;
-  padding-block: 5rem 6rem;
+  min-height: 320px;
+  padding-block: 3.25rem 5rem;
   // Shows through where the photo layer fades out, matching the next section
   background-color: var(--banner-fade);
   color: #fff;
 
   @media (max-width: 767px) {
     min-height: 0;
-    padding-block: 3.5rem 5.5rem;
+    padding-block: 2.5rem 4.5rem;
   }
 }
 
@@ -22,7 +22,7 @@
 .banner-bg {
   position: absolute;
   inset: 0;
-  background: url(/assets/banner.jpg) center / cover no-repeat;
+  background: url(/assets/banner.webp) center / cover no-repeat;
   $fade: 120px;
   $mask: linear-gradient(
     180deg,

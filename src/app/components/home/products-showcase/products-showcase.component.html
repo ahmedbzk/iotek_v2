@@ -29,10 +29,10 @@
 
     <div class="showcase-track" #track (scroll)="updateEdges()">
       @for (prod of products(); track prod.id) {
-        <article class="product-card">
+        <article class="product-card" [class.product-card--beeses]="prod.brand === 'beeses'">
           <div class="product-media">
             @if (prod.brand === 'beeses') {
-              <span class="brand-pill">Beeses Audio</span>
+              <span class="brand-pill brand-pill--beeses">Beeses Audio</span>
             }
             <img [src]="prod.image" [alt]="prod.name" loading="lazy" width="800" height="534" />
           </div>
@@ -41,7 +41,7 @@
             <h3>{{ prod.name }}</h3>
             <p>{{ prod.desc }}</p>
             @if (prod.beesesUrl) {
-              <a [href]="prod.beesesUrl" target="_blank" rel="noopener" class="product-link"
+              <a [href]="prod.beesesUrl" target="_blank" rel="noopener" class="product-link product-link--beeses"
                  [attr.aria-label]="prod.name + ' – ' + catalog().viewOnBeeses + ' (' + catalog().externalHint + ')'">
                 {{ catalog().viewOnBeeses }}
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -49,7 +49,7 @@
                 </svg>
               </a>
             } @else {
-              <a routerLink="/urunlerimiz" [fragment]="prod.category" class="product-link"
+              <a [routerLink]="'/urunlerimiz' | localize" [fragment]="prod.category" class="product-link"
                  [attr.aria-label]="prod.name + ' – ' + t().details">
                 {{ t().details }}
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -61,11 +61,11 @@
     </div>
 
     <div class="showcase-foot">
-      <a routerLink="/urunlerimiz" class="btn btn-primary">{{ t().allProducts }}</a>
-      <p>
-        {{ t().beesesNote }}
-        <a [href]="beesesUrl" target="_blank" rel="noopener">{{ t().beesesLink }}</a>
-      </p>
+      <a [routerLink]="'/urunlerimiz' | localize" class="btn btn-primary">{{ t().allProducts }}</a>
+      <a [href]="beesesUrl" target="_blank" rel="noopener" class="beeses-note">
+        <img src="assets/BeesesLogo.webp" alt="Beeses Audio" width="110" height="30" loading="lazy" />
+        <span>{{ t().beesesNote }} <strong>{{ t().beesesLink }}</strong></span>
+      </a>
     </div>
 
   </div>

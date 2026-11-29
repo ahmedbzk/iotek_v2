@@ -13,9 +13,9 @@
   position: relative;
   background-color: #ffffff; // shows through where .hero-bg fades out
   color: #ffffff;
-  padding-top: 3.5rem;
-  padding-bottom: 6.5rem;
-  min-height: 480px;
+  padding-top: 2.5rem;
+  padding-bottom: 5rem;
+  min-height: 380px;
   display: flex;
   align-items: center;
 }
@@ -26,7 +26,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: url('/assets/banner.jpg') center / cover no-repeat;
+  background: url('/assets/banner.webp') center / cover no-repeat;
   $fade: 120px; // starts just below the stats card so the card always sits on the dark part
   $mask: linear-gradient(
     180deg,
@@ -102,7 +102,7 @@
 /* Hero Body */
 .hero-body {
   max-width: 800px;
-  margin: 0 auto 3.5rem auto;
+  margin: 0 auto 1.5rem auto;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -156,71 +156,6 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 1rem;
-}
-
-/* Hero Stats Bar */
-.hero-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-  background: rgba(13, 43, 41, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px);
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 12px 30px rgba(13, 43, 41, 0.18);
-
-  @media (max-width: 991px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
-
-  @media (max-width: 575px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.hero-stat-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 0.5rem;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
-
-  &:last-child {
-    border-right: none;
-  }
-
-  @media (max-width: 991px) {
-    &:nth-child(2) {
-      border-right: none;
-    }
-  }
-
-  @media (max-width: 575px) {
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 1rem;
-    &:last-child {
-      border-bottom: none;
-    }
-  }
-
-  .stat-number {
-    font-family: var(--font-heading);
-    font-size: clamp(26px, 3.5vw, 34px);
-    font-weight: 800;
-    color: var(--color-primary);
-    line-height: 1.2;
-    margin-bottom: 0.25rem;
-  }
-
-  .stat-label {
-    font-size: 13.5px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
-  }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -1024,3 +959,236 @@
     }
   }
 }
+
+
+/* Beeses Audio card (links to beesesaudio.com) */
+.other-solution-card--beeses {
+  .other-card-badge {
+    background: var(--beeses-dark);
+    color: var(--beeses-gold-light);
+  }
+
+  .other-card-link { color: var(--beeses-gold); }
+}
+
+
+/* Beeses Audio band on the sound systems page */
+.beeses-band {
+  background: var(--beeses-dark);
+  border-top: 3px solid var(--beeses-gold);
+  border-bottom: 3px solid var(--beeses-gold);
+}
+
+.beeses-band-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2.5rem;
+
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: center;
+    justify-items: center;
+  }
+}
+
+.beeses-band-logo {
+  width: 220px;
+  height: auto;
+}
+
+.beeses-band-text {
+  h2 {
+    color: #fff;
+    font-size: clamp(20px, 2.4vw, 26px);
+    margin: 0.35rem 0 0.5rem;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+  }
+}
+
+.beeses-band-badge {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--beeses-gold);
+}
+
+
+/* ── Product section (sound systems → Beeses, mining → our equipment) ── */
+.sd-products-grid {
+  /* flex instead of grid so an incomplete last row is centered */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+
+  > .sd-product-card {
+    flex: 0 1 calc((100% - 4.5rem) / 4);
+    min-width: 240px;
+
+    @media (max-width: 575px) { flex-basis: 100%; }
+  }
+}
+
+.sd-product-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  &--beeses {
+    border-top-color: var(--beeses-gold);
+
+    .sd-product-series {
+      background: var(--beeses-dark);
+      color: var(--beeses-gold-light);
+    }
+
+    &:hover { box-shadow: 0 16px 40px rgba(181, 129, 49, 0.18); }
+  }
+}
+
+.sd-product-image {
+  aspect-ratio: 4 / 3;
+  background: var(--color-bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.sd-product-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 1.25rem;
+}
+
+.sd-product-series {
+  align-self: flex-start;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  background: rgba(0, 171, 205, 0.1);
+  color: var(--color-primary);
+  margin-bottom: 0.6rem;
+}
+
+.sd-product-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin: 0 0 0.35rem;
+}
+
+.sd-product-desc {
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.55;
+  margin: 0 0 1rem;
+  flex-grow: 1;
+}
+
+.sd-product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+
+  .btn {
+    height: 40px;
+    padding: 0 0.85rem;
+    font-size: 13px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+}
+
+/* outlined in our blue, same width as the main button (matches the products page) */
+.sd-pdf-btn { border-width: 2px; }
+
+.sd-products-more {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+
+/* Beeses Audio line in the sound systems hero: a sentence with the logo inline, in a dark pill */
+.hero-beeses {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.1rem;
+  margin-top: 1.75rem;
+  /* a little extra on top for the small tagline above the wordmark */
+  padding: 1.15rem 2.1rem 1rem;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.6);
+  border: 1px solid rgba(181, 129, 49, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+
+  span:empty { display: none; }
+
+  /* The logo has a small tagline above the wordmark (top 30% of the image).
+     Pull it up out of the layout box so the wordmark itself is centered with the text. */
+  img {
+    height: 30px;
+    width: auto;
+    display: block;
+    margin-top: -9px;
+  }
+
+  &:hover, &:focus-visible {
+    background: rgba(18, 18, 18, 0.75);
+    border-color: var(--beeses-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(181, 129, 49, 0.3);
+
+    .hero-beeses-ext { color: var(--beeses-gold-light); opacity: 1; }
+  }
+
+  @media (max-width: 575px) {
+    border-radius: 18px;
+    font-size: 15px;
+    padding: 1rem 1.25rem 0.9rem;
+    img { height: 26px; margin-top: -8px; }
+  }
+}
+
+.hero-beeses-ext { flex-shrink: 0; color: var(--beeses-gold); opacity: 0.85; transition: color 0.2s, opacity 0.2s; }

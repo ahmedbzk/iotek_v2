@@ -8,7 +8,7 @@ const tr = {
     address: 'Adres',
     addressValue: 'Oruçreis Mah. Giyimkent Sitesi 16.Sokak, No:112-114, 34235 Esenler/İstanbul'
   },
-  mapTitle: 'Iotek Teknoloji ofis konumu'
+  mapTitle: 'İotek Teknoloji ofis konumu'
 };
 
 const en: typeof tr = {
