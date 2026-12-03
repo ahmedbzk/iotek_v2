@@ -1,8 +1,9 @@
-<header class="site-header" [class.scrolled]="isScrolled">
+<header class="site-header" [class.scrolled]="isScrolled" [class.on-hero]="onHero">
   <div class="header-inner container">
     <!-- Logo -->
     <a [routerLink]="'/' | localize" class="logo" (click)="closeMobileMenu()">
-      <img src="assets/iotek-logo.webp" [alt]="t().logoAlt" class="logo-img" width="569" height="219" />
+      <img src="assets/iotek-logo.webp" [alt]="t().logoAlt" class="logo-img logo-img--dark" width="569" height="219" />
+      <img src="assets/iotek-logo-light.webp" alt="" aria-hidden="true" class="logo-img logo-img--light" width="569" height="219" />
     </a>
 
     <!-- Desktop Nav -->

@@ -16,12 +16,12 @@
   pointer-events: auto;
   background: #fff;
   border-bottom: 1px solid rgba(0, 0, 0, 0.07);
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow 0.3s ease, background 0.35s ease, border-color 0.35s ease;
 
   &.scrolled {
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
-    .header-inner { height: 70px; }
-    .logo-img { height: 48px; }
+    .header-inner { height: 78px; }
+    .logo-img { height: 56px; }
   }
 }
 
@@ -33,6 +33,48 @@
   transition: height 0.3s ease;
 
   @media (max-width: 480px) { height: 70px; }
+}
+
+/* ── Over the home hero: transparent bar, light logo and links ── */
+/* Both logos are always rendered and stacked, so on scroll they cross-fade and shrink together */
+.logo { position: relative; }
+.logo-img--light {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-header.on-hero {
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+
+  .logo-img--dark { opacity: 0; }
+  .logo-img--light { opacity: 1; }
+
+  .desktop-nav > .nav-item > .nav-link,
+  .desktop-nav > .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+
+    &:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    &.active { color: var(--color-primary-light); }
+  }
+
+  .lang-switch {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .lang-btn:not(.active) {
+    color: rgba(255, 255, 255, 0.75);
+    &:hover { color: #fff; }
+  }
+
+  .hamburger {
+    &:hover { background: rgba(255, 255, 255, 0.1); }
+    span { background: #fff; }
+  }
 }
 
 /* ── Logo ── */
@@ -47,7 +89,7 @@
   height: 64px;
   width: auto;
   object-fit: contain;
-  transition: height 0.3s ease;
+  transition: height 0.3s ease, opacity 0.3s ease;
 
   @media (max-width: 480px) { height: 46px; }
 }

@@ -209,7 +209,6 @@ $rows = [
     'Dil' => strtoupper($lang),
     'Gönderilen sayfa' => $page ?: '-',
     'Tarih' => $sentAt,
-    'IP' => client_ip(),
     'KVKK onayı' => 'Evet',
 ];
 

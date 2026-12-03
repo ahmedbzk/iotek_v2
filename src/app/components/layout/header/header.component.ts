@@ -35,6 +35,8 @@ export class HeaderComponent {
   langs = LANGS;
 
   isScrolled = false;
+  /** Home page: the bar is transparent over the dark hero until the page is scrolled */
+  isHome = false;
   isMobileMenuOpen = false;
   activeDropdown: string | null = null;
   /** Open nested group inside a dropdown (e.g. Ürünlerimiz › Ses Sistemleri) */
@@ -44,7 +46,17 @@ export class HeaderComponent {
     // Close the drawer on any navigation, including browser back/forward
     this.router.events
       .pipe(filter(e => e instanceof NavigationEnd), takeUntilDestroyed())
-      .subscribe(() => this.closeMobileMenu(false));
+      .subscribe(() => {
+        this.closeMobileMenu(false);
+        const path = this.router.url.split(/[?#]/)[0];
+        this.isHome = path === '/' || path === localizePath('/', 'en');
+        if (isPlatformBrowser(this.platformId)) this.onWindowScroll();
+      });
+  }
+
+  /** Transparent bar with light logo/links, shown only at the top of the home page */
+  get onHero(): boolean {
+    return this.isHome && !this.isScrolled && !this.isMobileMenuOpen;
   }
 
   @HostListener('window:scroll')

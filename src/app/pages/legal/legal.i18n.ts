@@ -31,7 +31,6 @@ const tr = {
           items: [
             'İletişim formları aracılığıyla paylaştığınız ad soyad, e-posta adresi, telefon numarası, firma bilgisi ve mesaj içeriği',
             'Talebinize eklediğiniz dosyalar',
-            'IP adresi, tarayıcı türü ve ziyaret zamanı gibi teknik kayıtlar',
             'Dil tercihiniz gibi tarayıcınızda saklanan site ayarları'
           ]
         },
@@ -111,7 +110,6 @@ const en: typeof tr = {
           items: [
             'Name, email address, phone number, company details and message content you share through contact forms',
             'Files you attach to your request',
-            'Technical records such as IP address, browser type and time of visit',
             'Site settings stored in your browser, such as your language preference'
           ]
         },

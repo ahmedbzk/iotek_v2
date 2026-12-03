@@ -1,16 +1,21 @@
 /* ═══════════════ HERO ═══════════════ */
 .hero-section {
+  /* The hero runs up under the header, which is transparent here (bar height: 101px; 71px on phones) */
+  --header-h: 101px;
   position: relative;
   overflow: hidden;
+  margin-top: calc(var(--header-h) * -1);
+
+  @media (max-width: 480px) { --header-h: 71px; }
 }
 
 .hero-slider {
   position: relative;
-  height: 640px;
-  background: #081226;
+  height: calc(640px + var(--header-h));
+  background: #041c24;
 
-  @media (max-width: 991px) { height: 600px; }
-  @media (max-width: 480px) { height: 520px; }
+  @media (max-width: 991px) { height: calc(600px + var(--header-h)); }
+  @media (max-width: 480px) { height: calc(520px + var(--header-h)); }
 }
 
 .hero-slide {
@@ -37,15 +42,30 @@
   }
 }
 
+/* Brand tones from the logo: deep petrol base, cyan (#00ABCD) light */
 .hero-overlay {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 78% 50%, rgba(0, 171, 205, 0.18), transparent 45%),
-    linear-gradient(to right, rgba(8, 18, 38, 0.95) 0%, rgba(8, 18, 38, 0.82) 50%, rgba(8, 18, 38, 0.7) 100%);
+    radial-gradient(ellipse 45% 60% at 76% 52%, rgba(0, 171, 205, 0.30), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 8% 100%, rgba(0, 171, 205, 0.16), transparent 70%),
+    linear-gradient(105deg, rgba(3, 24, 31, 0.97) 0%, rgba(5, 38, 48, 0.88) 48%, rgba(10, 60, 72, 0.72) 100%);
+
+  /* the logo's dot motif, faded in from the right */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(0, 171, 205, 0.35) 1.2px, transparent 1.6px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.55), transparent 55%);
+    mask-image: linear-gradient(to left, rgba(0,0,0,0.55), transparent 55%);
+  }
 
   @media (max-width: 991px) {
-    background: linear-gradient(rgba(8, 18, 38, 0.78), rgba(8, 18, 38, 0.92));
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(0, 171, 205, 0.22), transparent 70%),
+      linear-gradient(rgba(4, 30, 38, 0.82), rgba(3, 24, 31, 0.95));
   }
 }
 
@@ -57,7 +77,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
   align-items: center;
   gap: 4rem;
-  padding-block: 3rem 4rem;
+  padding-block: calc(3rem + var(--header-h)) 4rem;
 
   @media (max-width: 1199px) { gap: 2.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); }
   @media (max-width: 991px) { grid-template-columns: 1fr; }
@@ -89,6 +109,7 @@
     inset: 22px -18px -18px 22px;
     border: 2px solid rgba(0, 171, 205, 0.55);
     border-radius: 22px;
+    box-shadow: 0 0 40px rgba(0, 171, 205, 0.18);
   }
 }
 
@@ -97,7 +118,7 @@
   aspect-ratio: 4 / 3;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 30px 60px rgba(1, 16, 22, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.12);
 
   img {
@@ -165,7 +186,7 @@
 /* ── Slider Buttons ── */
 .slider-btn {
   position: absolute;
-  top: 50%;
+  top: calc(50% + var(--header-h) / 2);
   transform: translateY(-50%);
   z-index: 10;
   width: 42px;
@@ -705,7 +726,9 @@
     }
   }
 
-  .hero-visual::before { border-color: rgba(181, 129, 49, 0.65); }
+  .hero-overlay::after { background-image: radial-gradient(rgba(181, 129, 49, 0.3) 1.2px, transparent 1.6px); }
+
+  .hero-visual::before { border-color: rgba(181, 129, 49, 0.65); box-shadow: 0 0 40px rgba(181, 129, 49, 0.15); }
 
   .hero-badge {
     background: var(--beeses-gold);
