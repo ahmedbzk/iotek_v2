@@ -11,7 +11,6 @@ interface FabLink {
   external: boolean;
 }
 
-/** Floating contact button (bottom right). Opens on hover on desktop and on tap/keyboard everywhere. */
 @Component({
   selector: 'app-social-fab',
   standalone: true,
@@ -41,7 +40,6 @@ export class SocialFabComponent {
     this.open.update(v => !v);
   }
 
-  // Hover handlers only react to a real mouse; touch taps fire them too and would fight the click toggle
   onPointerEnter(event: PointerEvent): void {
     if (event.pointerType === 'mouse') this.open.set(true);
   }

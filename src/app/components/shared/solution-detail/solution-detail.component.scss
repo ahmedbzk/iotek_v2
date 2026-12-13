@@ -6,12 +6,9 @@
   overflow-x: hidden;
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   1. HERO BANNER
-   ───────────────────────────────────────────────────────────────────────────── */
 .solution-hero {
   position: relative;
-  background-color: #ffffff; // shows through where .hero-bg fades out
+  background-color: #ffffff;
   color: #ffffff;
   padding-top: 2.5rem;
   padding-bottom: 5rem;
@@ -20,14 +17,12 @@
   align-items: center;
 }
 
-// Photo + existing shade in one layer that fades out over its last 120px (eased stops),
-// so the hero blends into the white section below without a band or hard edge
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 1;
   background: url('/assets/banner.webp') center / cover no-repeat;
-  $fade: 120px; // starts just below the stats card so the card always sits on the dark part
+  $fade: 120px;
   $mask: linear-gradient(
     180deg,
     #000 0%,
@@ -57,7 +52,6 @@
   flex-direction: column;
 }
 
-/* Breadcrumb */
 .breadcrumb-nav {
   display: flex;
   align-items: center;
@@ -99,7 +93,6 @@
   font-weight: 600;
 }
 
-/* Hero Body */
 .hero-body {
   max-width: 800px;
   margin: 0 auto 1.5rem auto;
@@ -158,9 +151,6 @@
   gap: 1rem;
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   2. OVERVIEW & DESCRIPTIONS
-   ───────────────────────────────────────────────────────────────────────────── */
 .section-overview {
   padding-block: 5.5rem;
   background-color: #ffffff;
@@ -233,7 +223,6 @@
   margin-bottom: 2rem;
 }
 
-/* Feature Checklist */
 .feature-checklist {
   background: #f8fafc;
   border-radius: 10px;
@@ -299,7 +288,6 @@
   }
 }
 
-/* Visual Card */
 .visual-card {
   position: relative;
 }
@@ -385,9 +373,6 @@
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   3. CAPABILITIES GRID
-   ───────────────────────────────────────────────────────────────────────────── */
 .section-capabilities {
   padding-block: 5.5rem;
 }
@@ -496,9 +481,6 @@
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   4. PROCESS / WORKFLOW
-   ───────────────────────────────────────────────────────────────────────────── */
 .section-process {
   padding-block: 5.5rem;
   background: #ffffff;
@@ -557,9 +539,6 @@
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   5. TECHNICAL HIGHLIGHTS SHOWCASE (LIGHT & BRAND COLORS)
-   ───────────────────────────────────────────────────────────────────────────── */
 .section-tech-specs {
   padding-block: 5.5rem;
   background-color: #f7fcfe;
@@ -701,9 +680,6 @@
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   6. CONTACT CTA SECTION
-   ───────────────────────────────────────────────────────────────────────────── */
 .section-contact-cta {
   padding-block: 5.5rem;
   background: #ffffff;
@@ -768,7 +744,6 @@
   max-width: 720px;
 }
 
-/* Contact Channels */
 .contact-channels {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -841,9 +816,6 @@
   gap: 1rem;
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   7. OTHER SOLUTIONS
-   ───────────────────────────────────────────────────────────────────────────── */
 .section-other-solutions {
   padding-block: 5.5rem;
   background: #f8fafc;
@@ -960,8 +932,6 @@
   }
 }
 
-
-/* Beeses Audio card (links to beesesaudio.com) */
 .other-solution-card--beeses {
   .other-card-badge {
     background: var(--beeses-dark);
@@ -971,8 +941,6 @@
   .other-card-link { color: var(--beeses-gold); }
 }
 
-
-/* Beeses Audio band on the sound systems page */
 .beeses-band {
   background: var(--beeses-dark);
   border-top: 3px solid var(--beeses-gold);
@@ -1021,10 +989,7 @@
   color: var(--beeses-gold);
 }
 
-
-/* ── Product section (sound systems → Beeses, mining → our equipment) ── */
 .sd-products-grid {
-  /* flex instead of grid so an incomplete last row is centered */
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1132,7 +1097,6 @@
   }
 }
 
-/* outlined in our blue, same width as the main button (matches the products page) */
 .sd-pdf-btn { border-width: 2px; }
 
 .sd-products-more {
@@ -1140,8 +1104,6 @@
   margin-top: 2.5rem;
 }
 
-
-/* Beeses Audio line in the sound systems hero: a sentence with the logo inline, in a dark pill */
 .hero-beeses {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1149,7 +1111,6 @@
   justify-content: center;
   gap: 0.6rem 1.1rem;
   margin-top: 1.75rem;
-  /* a little extra on top for the small tagline above the wordmark */
   padding: 1.15rem 2.1rem 1rem;
   border-radius: 999px;
   background: rgba(18, 18, 18, 0.6);
@@ -1165,8 +1126,6 @@
 
   span:empty { display: none; }
 
-  /* The logo has a small tagline above the wordmark (top 30% of the image).
-     Pull it up out of the layout box so the wordmark itself is centered with the text. */
   img {
     height: 30px;
     width: auto;

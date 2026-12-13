@@ -1,17 +1,4 @@
 <?php
-/**
- * Contact form endpoint: validates a submission from the site's contact forms
- * (Bize Ulaşın page and the home page form) and emails it with PHPMailer over SMTP.
- *
- * Request:  POST multipart/form-data — name, company, email, phone, subject, message,
- *           consent ("1"), lang ("tr"|"en"), page (path of the page the form was sent from),
- *           website (honeypot, must be empty), file (optional PDF, max 10 MB)
- * Response: JSON {"ok": true} or {"ok": false, "error": "<code>", "fields": [...]}
- *           200 sent · 405 wrong method · 403 foreign origin · 413 too large · 422 invalid
- *           429 rate limited · 500 server/SMTP problem (details only in the PHP error log)
- *
- * SMTP settings live in a config file, see config.example.php. Requires PHP 7.4+.
- */
 
 declare(strict_types=1);
 
@@ -22,7 +9,6 @@ require __DIR__ . '/lib/PHPMailer/Exception.php';
 require __DIR__ . '/lib/PHPMailer/PHPMailer.php';
 require __DIR__ . '/lib/PHPMailer/SMTP.php';
 
-// Must match SUBJECT_VALUES in src/app/components/shared/contact-form/contact-form.i18n.ts
 const SUBJECTS = [
     'Servis', 'Teknik Destek', 'Pazarlama', 'Satış', 'Muhasebe',
     'Kamera Sistemleri', 'Ses Sistemleri', 'Haberleşme Sistemleri', 'Maden Ekipmanları',
@@ -41,12 +27,6 @@ function respond(int $status, array $body): void
     exit;
 }
 
-/**
- * Config lookup, first match wins:
- *  1. path in the IOTEK_MAIL_CONFIG environment variable
- *  2. iotek-mail-config.php one level ABOVE the web root (recommended: not reachable from the web)
- *  3. config.php next to this file (blocked from the web by api/.htaccess)
- */
 function load_config(): array
 {
     $candidates = array_filter([
@@ -70,20 +50,47 @@ function text_length(string $value): int
     return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
 }
 
-/** Single-line field: trimmed, line breaks and control characters removed */
 function field(string $name): string
 {
     $value = isset($_POST[$name]) && is_string($_POST[$name]) ? $_POST[$name] : '';
     return trim((string) preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $value));
 }
 
-function client_ip(): string
+const CLOUDFLARE_RANGES = [
+    '173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18',
+    '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17',
+    '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+    '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32',
+    '2a06:98c0::/29', '2c0f:f248::/32',
+];
+
+function ip_in_range(string $ip, string $cidr): bool
 {
-    // Only REMOTE_ADDR is trusted; forwarded headers can be forged by the client
-    return $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+    [$subnet, $bits] = explode('/', $cidr);
+    $ipBin = @inet_pton($ip);
+    $subnetBin = @inet_pton($subnet);
+    if ($ipBin === false || $subnetBin === false || strlen($ipBin) !== strlen($subnetBin)) return false;
+    $bits = (int) $bits;
+    $bytes = intdiv($bits, 8);
+    if (substr($ipBin, 0, $bytes) !== substr($subnetBin, 0, $bytes)) return false;
+    $rest = $bits % 8;
+    if ($rest === 0) return true;
+    $mask = (0xFF << (8 - $rest)) & 0xFF;
+    return (ord($ipBin[$bytes]) & $mask) === (ord($subnetBin[$bytes]) & $mask);
 }
 
-/** Allows `limit` submissions per IP within `window` seconds; state is kept in the system temp dir */
+function client_ip(): string
+{
+    $remote = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+    $forwarded = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '';
+    if ($forwarded !== '' && filter_var($forwarded, FILTER_VALIDATE_IP)) {
+        foreach (CLOUDFLARE_RANGES as $range) {
+            if (ip_in_range($remote, $range)) return $forwarded;
+        }
+    }
+    return $remote;
+}
+
 function rate_limited(int $limit, int $window): bool
 {
     $dir = sys_get_temp_dir() . '/iotek-contact-rate';
@@ -113,8 +120,6 @@ function h(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-// ── Request checks ──────────────────────────────────────────────
-
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     respond(405, ['ok' => false, 'error' => 'method_not_allowed']);
@@ -122,28 +127,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 
 $config = load_config();
 
-// Browsers always send Origin on cross-site POSTs; reject posts made from other websites
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowedOrigins = $config['allowed_origins'] ?? [];
 if ($origin !== '' && $allowedOrigins && !in_array(rtrim($origin, '/'), $allowedOrigins, true)) {
     respond(403, ['ok' => false, 'error' => 'forbidden_origin']);
 }
 
-// A body larger than post_max_size arrives with empty $_POST and $_FILES
 if (empty($_POST) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
     respond(413, ['ok' => false, 'error' => 'too_large']);
 }
 
-// Honeypot filled in: answer like a success so bots don't retry, send nothing
 if (field('website') !== '') {
     respond(200, ['ok' => true]);
 }
-
-if (rate_limited((int) ($config['rate_limit']['max'] ?? 5), (int) ($config['rate_limit']['window'] ?? 600))) {
-    respond(429, ['ok' => false, 'error' => 'rate_limited']);
-}
-
-// ── Validation (mirrors the Angular form) ───────────────────────
 
 $name = field('name');
 $company = field('company');
@@ -177,7 +173,6 @@ if (isset($_FILES['file']) && ($_FILES['file']['error'] ?? UPLOAD_ERR_NO_FILE) !
         && $upload['size'] > 0
         && $upload['size'] <= MAX_FILE_BYTES;
     if ($ok) {
-        // Check the real content, not the browser-supplied type or extension
         $head = (string) file_get_contents($upload['tmp_name'], false, null, 0, 5);
         $mime = function_exists('finfo_open')
             ? (string) finfo_file(finfo_open(FILEINFO_MIME_TYPE), $upload['tmp_name'])
@@ -197,7 +192,9 @@ if ($invalid) {
     respond(422, ['ok' => false, 'error' => 'validation', 'fields' => $invalid]);
 }
 
-// ── Email ───────────────────────────────────────────────────────
+if (rate_limited((int) ($config['rate_limit']['max'] ?? 5), (int) ($config['rate_limit']['window'] ?? 600))) {
+    respond(429, ['ok' => false, 'error' => 'rate_limited']);
+}
 
 $sentAt = (new DateTime('now', new DateTimeZone('Europe/Istanbul')))->format('d.m.Y H:i');
 $rows = [
@@ -228,7 +225,6 @@ $html = '<div style="font-family:Arial,sans-serif;font-size:14px;max-width:640px
     . '<p style="color:#99a;font-size:12px;margin-top:24px">Bu e-postayı yanıtladığınızda yanıt doğrudan ' . h($email) . ' adresine gider.</p>'
     . '</div>';
 
-/** PHPMailer set up from config['smtp'] */
 function new_mailer(array $config): PHPMailer
 {
     $smtp = $config['smtp'];
@@ -251,7 +247,6 @@ try {
     $mail = new_mailer($config);
     foreach ((array) $config['to'] as $recipient) $mail->addAddress($recipient);
     foreach ((array) ($config['bcc'] ?? []) as $recipient) $mail->addBCC($recipient);
-    // From stays our own SMTP account (SPF/DKIM pass); replies go to the visitor
     $mail->addReplyTo($email, $name);
     $mail->Subject = '[Web Formu] ' . $subject . ' - ' . $name . ($company ? ' (' . $company . ')' : '');
     $mail->isHTML(true);
@@ -264,7 +259,6 @@ try {
     respond(500, ['ok' => false, 'error' => 'send_failed']);
 }
 
-// Optional confirmation to the visitor; a failure here doesn't fail the request
 if (!empty($config['auto_reply'])) {
     try {
         $reply = new_mailer($config);

@@ -1,5 +1,3 @@
-// Single source of truth for Iotek contact channels (footer, mobile menu, social FAB).
-// Social accounts match the current iotek.com.tr site.
 
 export const CONTACT = {
   phone: {
@@ -7,10 +5,6 @@ export const CONTACT = {
     href: 'tel:+905335012929'
   },
   email: 'info@iotek.com.tr',
-  /**
-   * WhatsApp number in international format without "+" or spaces (e.g. '905321234567').
-   * The WhatsApp button is hidden while this is null.
-   */
   whatsapp: '905335012929' as string | null,
   social: {
     instagram: 'https://www.instagram.com/iotekcorp/',

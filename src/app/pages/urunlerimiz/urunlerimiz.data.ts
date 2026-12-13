@@ -1,18 +1,14 @@
-// Language-independent product catalog. Category ids double as URL fragments
-// (e.g. /urunlerimiz#sql) and match the anchors on the current iotek.com.tr site.
 
 export const BEESES_URL = 'https://beesesaudio.com';
 
 export type ProductCategoryId = 'sql' | 'of' | 'petek' | 'mkl' | 'maa';
 
-/** Top-level product groups; ids double as URL fragments (/urunlerimiz#ses-sistemleri) */
 export type ProductGroupId = 'ses-sistemleri' | 'maden-ekipmani';
 
 export interface ProductCategory {
   id: ProductCategoryId;
   code: string;
   group: ProductGroupId;
-  /** Brand that manufactures the series; Beeses series link out to beesesaudio.com */
   brand: 'beeses' | 'iotek';
 }
 
@@ -31,9 +27,7 @@ export interface Product {
   name: string;
   category: ProductCategoryId;
   image: string;
-  /** Local datasheet PDF, when one is available */
   datasheet?: string;
-  /** Product page on beesesaudio.com, when the product is listed there */
   beesesUrl?: string;
 }
 

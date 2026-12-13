@@ -1,7 +1,6 @@
 export interface NavItem {
   label: string;
   route?: string;
-  /** External link, opened in a new tab */
   href?: string;
   fragment?: string;
   children?: NavItem[];

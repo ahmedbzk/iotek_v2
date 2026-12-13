@@ -2,7 +2,6 @@ import { ProductCategoryId, ProductGroupId } from './urunlerimiz.data';
 
 interface ProductText {
   desc: string;
-  /** Overrides the catalog name when the name itself needs translating */
   name?: string;
 }
 

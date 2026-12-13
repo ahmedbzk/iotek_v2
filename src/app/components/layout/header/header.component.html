@@ -1,12 +1,10 @@
 <header class="site-header" [class.scrolled]="isScrolled" [class.on-hero]="onHero">
   <div class="header-inner container">
-    <!-- Logo -->
     <a [routerLink]="'/' | localize" class="logo" (click)="closeMobileMenu()">
       <img src="assets/iotek-logo.webp" [alt]="t().logoAlt" class="logo-img logo-img--dark" width="569" height="219" />
       <img src="assets/iotek-logo-light.webp" alt="" aria-hidden="true" class="logo-img logo-img--light" width="569" height="219" />
     </a>
 
-    <!-- Desktop Nav -->
     <nav class="desktop-nav">
       @for (item of t().nav; track item.label) {
         @if (item.children) {
@@ -71,7 +69,6 @@
       }
     </nav>
 
-    <!-- Language Switch -->
     <div class="lang-switch" role="group" [attr.aria-label]="t().langLabel">
       @for (lang of langs; track lang) {
         <button type="button" class="lang-btn"
@@ -82,7 +79,6 @@
       }
     </div>
 
-    <!-- CTA Button -->
     <a [href]="'mailto:' + contact.email" class="btn btn-primary header-cta" (click)="closeMobileMenu()">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
@@ -91,7 +87,6 @@
       {{ t().cta }}
     </a>
 
-    <!-- Mobile Hamburger -->
     <button #hamburger type="button" class="hamburger" [class.active]="isMobileMenuOpen"
             (click)="toggleMobileMenu()" [attr.aria-label]="t().toggleMenu"
             [attr.aria-expanded]="isMobileMenuOpen" aria-controls="mobile-menu">
@@ -101,7 +96,6 @@
     </button>
   </div>
 
-  <!-- Mobile Menu Drawer -->
   <div id="mobile-menu" class="mobile-menu" [class.open]="isMobileMenuOpen"
        role="dialog" aria-modal="true" [attr.aria-label]="t().menuLabel">
     <div class="mobile-menu-header">
@@ -230,7 +224,6 @@
     </div>
   </div>
 
-  <!-- Mobile Overlay -->
   @if (isMobileMenuOpen) {
     <div class="mobile-overlay" (click)="closeMobileMenu()"></div>
   }

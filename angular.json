@@ -30,8 +30,22 @@
               "src/robots.txt",
               "src/sitemap.xml",
               "src/assets",
-              { "glob": ".htaccess", "input": "src", "output": "/" },
-              { "glob": "**/*", "input": "src/api", "output": "api", "ignore": ["config.php"] }
+              {
+                "glob": "web.config",
+                "input": "src",
+                "output": "/"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/api",
+                "output": "api",
+                "ignore": [
+                  "config.php",
+                  "config.example.php",
+                  "lib/PHPMailer/VERSION",
+                  "lib/PHPMailer/LICENSE"
+                ]
+              }
             ],
             "styles": [
               "src/styles.scss"
@@ -41,9 +55,6 @@
             "prerender": {
               "discoverRoutes": true,
               "routesFile": "prerender-routes.txt"
-            },
-            "ssr": {
-              "entry": "server.ts"
             }
           },
           "configurations": {

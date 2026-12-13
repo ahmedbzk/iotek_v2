@@ -9,15 +9,20 @@ import { CONTACT_FORM_I18N, DEFAULT_SUBJECT } from './contact-form.i18n';
 import { LocalizePipe } from '../../../i18n/localize.pipe';
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
-/** Treats whitespace-only input as empty. */
 function notBlank(control: AbstractControl): ValidationErrors | null {
   const value = control.value as string | null;
   return value && !value.trim() ? { required: true } : null;
 }
 
-/** Optional phone: 10–15 digits, allowing spaces, dashes, parentheses and a leading +. */
+function trimmedMinLength(min: number) {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const length = ((control.value as string | null) ?? '').trim().length;
+    return length > 0 && length < min ? { minlength: { requiredLength: min, actualLength: length } } : null;
+  };
+}
+
 function phone(control: AbstractControl): ValidationErrors | null {
   const value = (control.value as string | null)?.trim();
   if (!value) return null;
@@ -45,7 +50,6 @@ type FormStatus = 'idle' | 'sending' | 'success' | 'error';
   styleUrl: './contact-form.component.scss'
 })
 export class ContactFormComponent implements OnDestroy {
-  /** Prefix for element ids, so the form can appear on several pages without id clashes */
   @Input() idPrefix = 'cf';
 
   private fb = inject(FormBuilder);
@@ -59,19 +63,17 @@ export class ContactFormComponent implements OnDestroy {
   t = localized(CONTACT_FORM_I18N);
   status = signal<FormStatus>('idle');
   submitted = signal(false);
-  /** Too many submissions from this visitor (server answered 429) */
   rateLimited = signal(false);
 
   form = this.fb.nonNullable.group({
-    name: ['', [Validators.required, notBlank, Validators.minLength(2), Validators.maxLength(100)]],
+    name: ['', [Validators.required, notBlank, trimmedMinLength(2), Validators.maxLength(100)]],
     company: ['', [Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
+    email: ['', [Validators.required, Validators.maxLength(254), Validators.pattern(EMAIL_PATTERN)]],
     phone: ['', [phone]],
     subject: [DEFAULT_SUBJECT as string, [Validators.required]],
-    message: ['', [Validators.required, notBlank, Validators.minLength(10), Validators.maxLength(2000)]],
+    message: ['', [Validators.required, notBlank, trimmedMinLength(10), Validators.maxLength(2000)]],
     file: this.fb.control<File | null>(null, [pdfFile]),
     consent: [false, [Validators.requiredTrue]],
-    // Honeypot: hidden from people, bots tend to fill it in
     website: ['']
   });
 
@@ -84,17 +86,12 @@ export class ContactFormComponent implements OnDestroy {
     return control.invalid && (control.touched || this.submitted());
   }
 
-  /** Message for the first failing validator of a field */
   errorFor(name: 'name' | 'company' | 'email' | 'phone' | 'subject' | 'message' | 'file' | 'consent'): string {
     const errors = this.form.controls[name].errors;
     if (!errors) return '';
     const messages = this.t()[name] as Record<string, unknown>;
-    if (errors['required']) return String(messages['required'] ?? '');
-    if (errors['minlength']) return String(messages['minlength'] ?? '');
-    if (errors['maxlength']) return String(messages['maxlength'] ?? '');
-    if (errors['fileType']) return String(messages['fileType'] ?? '');
-    if (errors['fileSize']) return String(messages['fileSize'] ?? '');
-    return String(messages['invalid'] ?? '');
+    const key = ['required', 'minlength', 'maxlength', 'fileType', 'fileSize'].find(k => errors[k] && messages[k]);
+    return String(messages[key ?? 'invalid'] ?? '');
   }
 
   onFileChange(event: Event): void {
@@ -121,7 +118,6 @@ export class ContactFormComponent implements OnDestroy {
 
     const value = this.form.getRawValue();
     if (value.website) {
-      // Honeypot filled: pretend success without sending anything
       this.onSuccess(fileInput);
       return;
     }
@@ -162,7 +158,6 @@ export class ContactFormComponent implements OnDestroy {
 
   private focusFirstInvalid(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    // Wait for aria-invalid attributes to update after change detection
     setTimeout(() => {
       const el = (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>('[aria-invalid="true"]');
       el?.focus();

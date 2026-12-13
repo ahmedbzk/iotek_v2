@@ -11,21 +11,15 @@ export interface ContactPayload {
   message: string;
   file: File | null;
   lang: string;
-  /** Path of the page the form was sent from, shown in the email */
   page: string;
 }
 
-/**
- * PHP endpoint that emails submissions with PHPMailer (src/api/contact.php, deployed to /api/contact.php).
- * `ng serve` can't run PHP, so in development mode sending is only simulated.
- */
 export const CONTACT_ENDPOINT = '/api/contact.php';
 
 @Injectable({ providedIn: 'root' })
 export class ContactService {
   private http = inject(HttpClient);
 
-  /** Errors with the HttpErrorResponse; status 429 means too many submissions from this visitor */
   send(payload: ContactPayload): Observable<void> {
     if (isDevMode()) {
       console.info('[contact] Development mode: message not sent', payload);

@@ -28,7 +28,6 @@ export class UrunlerimizComponent implements OnInit {
   beesesUrl = BEESES_URL;
 
   activeFilter = signal<Filter>('all');
-  /** Groups whose sub-list is expanded in the sidebar */
   openGroups = signal<ReadonlySet<ProductGroupId>>(new Set());
 
   groups = computed(() => {
@@ -92,7 +91,6 @@ export class UrunlerimizComponent implements OnInit {
     return groupOf(this.activeFilter()) === group;
   }
 
-  /** Clicking a group shows all its products and opens its sub-list; clicking it again closes the list */
   onGroupClick(group: ProductGroupId) {
     if (this.activeFilter() === group && this.openGroups().has(group)) {
       this.toggleGroup(group);

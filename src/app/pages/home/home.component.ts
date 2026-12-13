@@ -23,14 +23,13 @@ export class HomeComponent implements OnInit, OnDestroy {
   currentSlide = 0;
   private autoplayInterval: any;
 
-  // Service slider (Center-mode)
   activeServiceIndex = 0;
   private serviceAutoplayInterval: any;
 
   startServiceAutoplay() {
     this.serviceAutoplayInterval = setInterval(() => {
       this.nextServiceSlide();
-    }, 4000); // 4 seconds
+    }, 4000);
   }
 
   stopServiceAutoplay() {
@@ -50,7 +49,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.startServiceAutoplay();
   }
 
-  /** First click centers a card; clicking the centered card opens its page */
   onServiceClick(i: number, event: MouseEvent) {
     if (this.activeServiceIndex !== i) {
       event.preventDefault();
@@ -69,9 +67,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.startServiceAutoplay();
   }
 
-
   ngOnInit() {
-    // Autoplay timers would keep SSR from ever stabilizing, so start them only in the browser
     if (!isPlatformBrowser(this.platformId)) return;
     this.startAutoplay();
     this.startServiceAutoplay();

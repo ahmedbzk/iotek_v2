@@ -1,6 +1,3 @@
-/* ═══════════════════════════════════
-   HİZMETLERİMİZ (SÜREÇLER)
-═══════════════════════════════════ */
 .bg-accent {
   background-color: var(--color-bg-light);
 }
@@ -21,7 +18,7 @@
   display: flex;
   align-items: center;
   gap: 4rem;
-  scroll-margin-top: 160px; /* Fix for fixed header covering anchor links */
+  scroll-margin-top: 160px;
 
   &.reverse {
     flex-direction: row-reverse;
@@ -117,7 +114,7 @@
   box-shadow: 0 10px 20px rgba(0,0,0,0.15);
   border: 4px solid #fff;
   transition: transform 0.3s ease;
-  
+
   &:hover {
     transform: scale(1.1);
   }

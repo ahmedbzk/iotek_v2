@@ -1,12 +1,9 @@
-// The host keeps the full (unscrolled) height in the page flow so shrinking the bar on scroll
-// never shifts the layout — otherwise scroll anchoring pulls scrollY back under the threshold
-// and the header flickers between both states. The empty strip below a shrunk bar lets clicks through.
 :host {
   display: block;
   position: sticky;
   top: 0;
   z-index: 1000;
-  height: 101px; // bar + 1px border
+  height: 101px;
   pointer-events: none;
 
   @media (max-width: 480px) { height: 71px; }
@@ -35,8 +32,6 @@
   @media (max-width: 480px) { height: 70px; }
 }
 
-/* ── Over the home hero: transparent bar, light logo and links ── */
-/* Both logos are always rendered and stacked, so on scroll they cross-fade and shrink together */
 .logo { position: relative; }
 .logo-img--light {
   position: absolute;
@@ -77,7 +72,6 @@
   }
 }
 
-/* ── Logo ── */
 .logo {
   flex-shrink: 0;
   display: flex;
@@ -94,7 +88,6 @@
   @media (max-width: 480px) { height: 46px; }
 }
 
-/* ── Desktop Nav ── */
 .desktop-nav {
   display: flex;
   align-items: center;
@@ -134,7 +127,6 @@
 
 .has-dropdown:hover .nav-link svg { transform: rotate(180deg); }
 
-/* ── Dropdown ── */
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 6px);
@@ -198,7 +190,6 @@
   }
 }
 
-/* ── Header CTA ── */
 .header-cta {
   flex-shrink: 0;
   font-size: 13.5px;
@@ -208,7 +199,6 @@
   @media (max-width: 991px) { display: none; }
 }
 
-/* ── Hamburger ── */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -246,7 +236,6 @@
   @media (max-width: 991px) { display: flex; }
 }
 
-/* ── Mobile Menu ── */
 .mobile-menu {
   position: fixed;
   top: 0;
@@ -260,7 +249,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   transform: translateX(100%);
-  visibility: hidden; // keeps closed-menu links out of the tab order
+  visibility: hidden;
   transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.35s;
   z-index: 1001;
 
@@ -325,7 +314,6 @@
   border-bottom: 1px solid #f0f2f4;
 }
 
-// Square corners keep the separator line straight
 .mobile-nav > .mobile-nav-link,
 .mobile-nav-group > .mobile-nav-link { border-radius: 0; }
 
@@ -355,7 +343,6 @@
   &:hover { color: var(--color-primary); background: rgba(0,171,205,0.06); }
   &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
 
-  // Current page (or a group containing it)
   &.active {
     color: var(--color-primary);
 
@@ -378,7 +365,7 @@
 .mobile-dropdown {
   max-height: 0;
   overflow: hidden;
-  visibility: hidden; // keeps collapsed links out of the tab order
+  visibility: hidden;
   transition: max-height 0.3s ease, visibility 0s linear 0.3s;
 
   &.open {
@@ -520,7 +507,6 @@
   backdrop-filter: blur(2px);
 }
 
-/* ── Language Switch ── */
 .lang-switch {
   display: inline-flex;
   flex-shrink: 0;
@@ -560,9 +546,6 @@
   }
 }
 
-/* ── Desktop width tiers ──
-   The header uses its own, wider container than page content so logo, nav, language switch and CTA
-   fit on one line; each tier tightens spacing so the row never overflows the container. */
 .header-inner.container { max-width: 1320px; }
 
 @media (min-width: 1200px) and (max-width: 1399px) {
@@ -573,7 +556,6 @@
   .header-cta { margin-left: 0.5rem; padding: 0.6rem 1rem; }
 }
 
-// Narrow desktops/landscape tablets: drop the CTA ("Bize Ulaşın" is already in the nav)
 @media (min-width: 992px) and (max-width: 1199px) {
   .header-inner { gap: 1rem; }
   .logo-img { height: 52px; }
@@ -582,8 +564,6 @@
   .header-cta { display: none; }
 }
 
-
-/* ── Nested submenu (Ürünlerimiz › Ses Sistemleri / Maden Ekipmanı) ── */
 .dropdown-sub {
   position: relative;
   border-bottom: 1px solid #f2f3f5;
@@ -599,7 +579,6 @@
   transition: transform 0.2s, color 0.2s;
 }
 
-/* Opens to the right of the parent menu */
 .dropdown-submenu {
   position: absolute;
   top: -0.5rem;
@@ -615,7 +594,6 @@
   transform: translateX(-6px);
   transition: opacity 0.18s, visibility 0.18s, transform 0.18s;
 
-  /* invisible bridge so the pointer can travel from the item to the flyout */
   &::after {
     content: "";
     position: absolute;
@@ -653,7 +631,6 @@
 .dropdown-submenu .dropdown-item:hover .dropdown-sub-dot,
 .dropdown-submenu .dropdown-item.active .dropdown-sub-dot { opacity: 1; }
 
-/* Mobile nested group */
 .mobile-sub-trigger {
   width: 100%;
   background: none;

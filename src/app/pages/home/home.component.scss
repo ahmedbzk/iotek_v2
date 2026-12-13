@@ -1,6 +1,4 @@
-/* ═══════════════ HERO ═══════════════ */
 .hero-section {
-  /* The hero runs up under the header, which is transparent here (bar height: 101px; 71px on phones) */
   --header-h: 101px;
   position: relative;
   overflow: hidden;
@@ -26,7 +24,6 @@
   &.active { opacity: 1; z-index: 1; }
 }
 
-/* Background: the slide image, heavily blurred and darkened (its resolution doesn't matter here) */
 .hero-bg {
   position: absolute;
   inset: 0;
@@ -42,7 +39,6 @@
   }
 }
 
-/* Brand tones from the logo: deep petrol base, cyan (#00ABCD) light */
 .hero-overlay {
   position: absolute;
   inset: 0;
@@ -51,7 +47,6 @@
     radial-gradient(ellipse 40% 50% at 8% 100%, rgba(0, 171, 205, 0.16), transparent 70%),
     linear-gradient(105deg, rgba(3, 24, 31, 0.97) 0%, rgba(5, 38, 48, 0.88) 48%, rgba(10, 60, 72, 0.72) 100%);
 
-  /* the logo's dot motif, faded in from the right */
   &::after {
     content: "";
     position: absolute;
@@ -93,7 +88,6 @@
   @media (max-width: 991px) { max-width: 100%; }
 }
 
-/* Sharp image card on the right, never shown larger than the source image */
 .hero-visual {
   position: relative;
   opacity: 0;
@@ -102,7 +96,6 @@
 
   @media (max-width: 991px) { display: none; }
 
-  /* offset accent frame behind the card */
   &::before {
     content: "";
     position: absolute;
@@ -183,7 +176,6 @@
   }
 }
 
-/* ── Slider Buttons ── */
 .slider-btn {
   position: absolute;
   top: calc(50% + var(--header-h) / 2);
@@ -210,7 +202,6 @@
 .slider-prev { left: 1rem; }
 .slider-next { right: 1rem; }
 
-/* ── Dots ── */
 .slider-dots {
   position: absolute;
   bottom: 1.25rem;
@@ -235,7 +226,6 @@
   transition: background 0.3s, width 0.3s;
   flex-shrink: 0;
 
-  /* Larger invisible tap area for touch screens; the visible dot stays small */
   position: relative;
   &::before {
     content: '';
@@ -250,13 +240,11 @@
   }
 }
 
-/* ═══════════════ SERVICES STRIP ═══════════════ */
 .services-strip {
   background: #fff;
   padding-block: 4rem;
 }
 
-/* Slider wrapper */
 .services-slider-wrapper {
   position: relative;
   overflow: hidden;
@@ -358,7 +346,6 @@
   }
 }
 
-/* Slider navigation */
 .slider-nav {
   display: flex;
   align-items: center;
@@ -401,7 +388,6 @@
   transition: background 0.3s, width 0.3s;
   flex-shrink: 0;
 
-  /* Larger invisible tap area for touch screens; the visible dot stays small */
   position: relative;
   &::before {
     content: '';
@@ -416,7 +402,6 @@
   }
 }
 
-/* ═══════════════ BRANDS ═══════════════ */
 .brands-section { background: #f4f6f9; }
 
 .section-header { margin-bottom: 2.5rem; }
@@ -458,7 +443,6 @@
     transform: translateY(-5px);
   }
 
-  // Mobile: logo on the left, description and link stacked on the right
   @media (max-width: 767px) {
     display: grid;
     grid-template-columns: 120px 1fr;
@@ -513,7 +497,6 @@
   margin-top: auto;
 }
 
-/* ═══════════════ STATS ═══════════════ */
 .stats-section {
   background: linear-gradient(135deg, #0b1c3a 0%, #004d61 100%) !important;
 }
@@ -550,7 +533,6 @@
   letter-spacing: 0.06em;
 }
 
-/* ═══════════════ ABOUT CTA ═══════════════ */
 .about-cta-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -612,7 +594,6 @@
   margin: 0;
 }
 
-/* ═══════════════ HOME CONTACT FORM ═══════════════ */
 .home-contact {
   background: var(--color-bg-light);
   padding-block: 5rem;
@@ -701,13 +682,10 @@
   }
 }
 
-// Reserves the form's height until the deferred contact form loads, avoiding layout shift
 .contact-form-placeholder {
   min-height: 720px;
 }
 
-
-/* ── Beeses Audio branding (slides/cards that link to beesesaudio.com) ── */
 .hero-brand-logo {
   display: block;
   width: clamp(140px, 18vw, 200px);

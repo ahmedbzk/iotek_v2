@@ -1,4 +1,3 @@
-// Same photo as the solution pages hero, so all inner pages share one look
 .page-banner {
   --banner-fade: #ffffff;
   position: relative;
@@ -7,7 +6,6 @@
   align-items: center;
   min-height: 320px;
   padding-block: 3.25rem 5rem;
-  // Shows through where the photo layer fades out, matching the next section
   background-color: var(--banner-fade);
   color: #fff;
 
@@ -17,8 +15,6 @@
   }
 }
 
-// Photo + shade in one layer. The layer itself fades to transparent over the last 120px
-// with eased stops, so there is no visible band or edge where the banner ends.
 .banner-bg {
   position: absolute;
   inset: 0;
@@ -40,8 +36,6 @@
   -webkit-mask-image: $mask;
 }
 
-// Even shade for legible white text; it does not get darker towards the bottom,
-// so no dark strip forms right above the fade
 .banner-overlay {
   position: absolute;
   inset: 0;

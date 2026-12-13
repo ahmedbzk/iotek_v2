@@ -32,7 +32,6 @@ export class AppComponent implements OnInit {
   private i18n = inject(I18nService);
 
   constructor() {
-    // The language follows the URL; set it before the new page's components are created
     this.router.events
       .pipe(filter((e): e is ResolveEnd => e instanceof ResolveEnd))
       .subscribe(e => this.i18n.setLang(langFromUrl(e.urlAfterRedirects)));

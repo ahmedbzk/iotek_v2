@@ -1,4 +1,3 @@
-// Subject option values stay Turkish in both languages so submitted data is identical
 const SUBJECT_VALUES = [
   'Servis',
   'Teknik Destek',
@@ -17,7 +16,6 @@ const SUBJECT_VALUES = [
 
 type SubjectValue = (typeof SUBJECT_VALUES)[number];
 
-/** Preselected subject; the form also returns to it after a reset */
 export const DEFAULT_SUBJECT: SubjectValue = 'Genel Bilgi';
 
 const SUBJECT_LABELS_EN: Record<SubjectValue, string> = {

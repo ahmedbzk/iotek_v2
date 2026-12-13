@@ -14,7 +14,6 @@ import { LocalizePipe } from '../../../i18n/localize.pipe';
 export class PageBannerComponent {
   @Input() title: string = '';
   @Input() subtitle: string = '';
-  /** Background colour of the section right below the banner; the banner fades into it */
   @Input() fadeTo: string = '#ffffff';
 
   t = localized(PAGE_BANNER_I18N);

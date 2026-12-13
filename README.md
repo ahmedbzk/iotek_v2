@@ -1,6 +1,6 @@
 # Iotek Teknoloji Web Sitesi
 
-Iotek Teknoloji kurumsal web sitesi. Angular 17 (standalone component'ler), SSR ve prerender ile çalışır; Türkçe ve İngilizce içerik sunar.
+Iotek Teknoloji kurumsal web sitesi. Angular 17 (standalone component'ler) ile yazılmıştır; tüm sayfalar build sırasında statik HTML olarak üretilir (prerender); Türkçe ve İngilizce içerik sunar.
 
 ## Komutlar
 
@@ -8,20 +8,22 @@ Iotek Teknoloji kurumsal web sitesi. Angular 17 (standalone component'ler), SSR 
 | --- | --- |
 | `npm start` | Geliştirme sunucusu: http://localhost:4200 |
 | `npm run build` | Prod build `dist/iotek_v2/` altına; tüm sayfalar prerender edilir |
-| `npm run serve:ssr:iotek_v2` | Prod build'i Node/Express SSR sunucusuyla çalıştırır (varsayılan port 4000, `PORT` ile değişir) |
 
-## Sunucuya çıkış (Apache / cPanel + PHP)
+## Sunucuya çıkış (Windows / Plesk / IIS + PHP, Cloudflare arkasında)
 
-İletişim formları PHP (PHPMailer) ile mail gönderdiği için site, PHP destekli bir Apache hostinge (cPanel vb.) statik olarak yüklenir:
+İletişim formları PHP (PHPMailer) ile mail gönderdiği için site, PHP açık bir hostinge statik olarak yüklenir. Canlı hosting Windows + Plesk (IIS):
 
-1. `npm run build`
-2. `dist/iotek_v2/browser/` klasörünün **içeriğini** `public_html/` altına yükleyin. Gizli dosyalar dahil: `.htaccess`, `api/.htaccess` ve `api/.user.ini` de gitmeli.
-3. `src/api/config.example.php` dosyasını kopyalayıp SMTP bilgileriyle doldurun ve sunucuda **`public_html`'in bir üst klasörüne** `iotek-mail-config.php` adıyla koyun (ör. `/home/kullanici/iotek-mail-config.php`). Alternatif: `public_html/api/config.php`. Bu dosya git'e ve build'e girmez.
-4. Formdan deneme mesajı gönderin. Gelmezse hata nedeni hostingin PHP error log'unda `[contact]` ile başlar.
+1. Plesk → PHP Settings: **PHP support** açık olmalı (7.4 veya üstü).
+2. `npm run build`
+3. `dist/iotek_v2/browser/` klasörünün **içeriğini** `httpdocs/` altına yükleyin (`web.config` ve `api/.user.ini` dahil).
+4. `src/api/config.example.php` dosyasını kopyalayıp SMTP bilgileriyle doldurun ve sunucuda **`httpdocs`'un bir üst klasörüne** `iotek-mail-config.php` adıyla koyun (ör. `D:\vhosts\iotek.com.tr\iotek-mail-config.php`). Alternatif: `httpdocs/api/config.php`. Bu dosya git'e ve build'e girmez.
+5. Formdan deneme mesajı gönderin. Gelmezse hata nedeni PHP error log'unda (Plesk → Logs) `[contact]` ile başlar.
 
-`.htaccess` şunları yapar: http/www → https://iotek.com.tr 301, sondaki `/` kaldırma, eski adreslerin 301 yönlendirmesi (`src/app/seo/redirects.ts` ile senkron tutulmalı), prerender edilmiş sayfaların sunulması, TR/EN 404 sayfası (gerçek 404 kodu), önbellek ve güvenlik başlıkları.
+`src/web.config` (IIS URL Rewrite) şunları yapar: http/www → https://iotek.com.tr 301, sondaki `/` kaldırma, eski adreslerin 301 yönlendirmesi (`src/app/seo/redirects.ts` ile senkron tutulmalı), prerender edilmiş sayfaların sunulması, `/api` altında yalnızca `contact.php`'ye erişim, TR/EN 404 sayfası (gerçek 404 kodu), önbellek ve güvenlik başlıkları.
 
-Node sunucusu (`server.ts`) alternatif olarak duruyor ama PHP çalıştıramaz; formlar için PHP hosting gerekir.
+Cloudflare: SSL modu şu an **Flexible** (sunucuda sertifika yok). İleride Cloudflare Origin Certificate Plesk'e kurulup **Full (strict)**'e geçilmesi önerilir. `contact.php` ziyaretçi IP'sini, istek gerçekten Cloudflare IP'lerinden geliyorsa `CF-Connecting-IP` başlığından alır (hız sınırı için).
+
+Sunucuya `dist/iotek_v2/browser/` dışında bir şey yüklenmez; `dist/iotek_v2/server/` sadece prerender için üretilir.
 
 ## İletişim formu (PHPMailer)
 
@@ -64,7 +66,7 @@ src/robots.txt, src/sitemap.xml
 ## Canlıya almadan önce
 
 - [ ] **İletişim formu:** Sunucuda mail config dosyası oluşturulmalı (yukarıdaki 3. adım) ve test mesajı gönderilmeli. SMTP kullanıcısı ile `from` adresi aynı olmalı; alan adında SPF/DKIM kayıtları açık olmalı, yoksa mailler spam'e düşer.
-- [ ] **HTTPS:** SSL sertifikası çalıştıktan sonra `.htaccess` içindeki `Strict-Transport-Security` satırı açılabilir.
+- [ ] **HTTPS:** HTTPS sorunsuz çalıştığı görüldükten sonra `src/web.config` içindeki `customHeaders` listesine `<add name="Strict-Transport-Security" value="max-age=31536000" />` eklenebilir.
 - [ ] **Google Search Console:** Site doğrulanıp `https://iotek.com.tr/sitemap.xml` gönderilmeli. Google Business Profile adres/telefon bilgisi sitedekiyle aynı olmalı.
 - [ ] **Yasal metinler:** `pages/legal/legal.i18n.ts` içindeki Gizlilik Politikası ve Kullanım Koşulları genel bir taslaktır; hukuki kontrolden geçirilmeli ve şirketin tam ticari unvanı eklenmeli.
 - [ ] **Alan adı:** Site adresi `https://iotek.com.tr` olarak `i18n/i18n-title.strategy.ts` (`SITE_URL`), `src/index.html`, `src/robots.txt` ve `src/sitemap.xml` içinde geçer; farklıysa güncelleyin.

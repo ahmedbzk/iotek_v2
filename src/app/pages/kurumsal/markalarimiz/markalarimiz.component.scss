@@ -7,11 +7,11 @@
   grid-template-columns: 1fr;
   gap: 3rem;
   align-items: center;
-  
+
   @media (min-width: 992px) {
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
-    
+
     &.reverse {
       .brand-content {
         order: 2;
@@ -27,14 +27,14 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  
+
   li {
     display: flex;
     align-items: center;
     margin-bottom: 0.75rem;
     font-weight: 500;
     color: var(--color-heading);
-    
+
     svg {
       margin-right: 0.75rem;
       flex-shrink: 0;
@@ -45,7 +45,7 @@
 .image-showcase {
   position: relative;
   padding: 1rem;
-  
+
   .main-img {
     position: relative;
     z-index: 2;
@@ -53,11 +53,11 @@
     width: 100%;
     height: auto;
     aspect-ratio: 4/3;
-    object-fit: contain; /* Changed from cover to contain for logos */
-    background: #fff; /* Optional: adds a white background inside the image container if logo has transparent background */
-    padding: 2rem; /* Add some padding so the logo breathes nicely inside the box */
+    object-fit: contain;
+    background: #fff;
+    padding: 2rem;
   }
-  
+
   .accent-box {
     position: absolute;
     top: 0;
@@ -70,7 +70,7 @@
     z-index: 1;
     transform: translate(-10px, -10px);
   }
-  
+
   &::after {
     content: '';
     position: absolute;
@@ -86,7 +86,6 @@
   }
 }
 
-/* Anchor targets (/kurumsal/markalarimiz#piltek) must clear the fixed header */
 .brand-row {
   scroll-margin-top: 90px;
 }

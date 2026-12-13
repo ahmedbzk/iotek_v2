@@ -1,14 +1,12 @@
 @if (solution(); as solution) {
   <div class="solution-page">
 
-    <!-- ─── 1. HERO BANNER ─────────────────────────────────────────────── -->
     <section class="solution-hero">
       <div class="hero-bg" aria-hidden="true">
         <div class="hero-overlay"></div>
       </div>
       <div class="container hero-container">
 
-        <!-- Breadcrumbs -->
         <nav class="breadcrumb-nav" aria-label="Breadcrumb">
           <a [routerLink]="'/' | localize" class="breadcrumb-link">
             <svg class="breadcrumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -23,7 +21,6 @@
           <span class="breadcrumb-current">{{ solution.title }}</span>
         </nav>
 
-        <!-- Hero Content -->
         <div class="hero-body">
           <div class="hero-badge">
             <svg class="hero-badge-icon" viewBox="0 0 512 512" fill="currentColor">
@@ -61,16 +58,13 @@
             }
         </div>
 
-
       </div>
     </section>
 
-    <!-- ─── 2. OVERVIEW & DESCRIPTIONS ─────────────────────────────────── -->
     <section id="cozum-detay" class="section section-overview">
       <div class="container">
         <div class="overview-grid">
 
-          <!-- Left Column: Copy & Core Points -->
           <div class="overview-content">
             <div class="section-tag">
               <span class="tag-dot"></span>
@@ -82,7 +76,6 @@
             <p class="overview-lead">{{ solution.description1 }}</p>
             <p class="overview-text">{{ solution.description2 }}</p>
 
-            <!-- Feature Checkpoints -->
             <div class="feature-checklist">
               <h4 class="checklist-title">{{ t().checklistTitle }}</h4>
               <ul class="checklist">
@@ -110,7 +103,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Visual Card -->
           <div class="overview-visual">
             <div class="visual-card">
               <div class="visual-img-wrap">
@@ -123,7 +115,6 @@
                 </div>
               </div>
 
-              <!-- Guarantee Callout Banner -->
               <div class="visual-callout">
                 <div class="callout-icon">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -142,7 +133,6 @@
       </div>
     </section>
 
-    <!-- ─── 2b. GROUP COMPANY BRAND (Beeses Audio) ────────────────────── -->
     @if (solution.externalUrl) {
       <section class="section section--sm beeses-band">
         <div class="container">
@@ -164,7 +154,6 @@
       </section>
     }
 
-    <!-- ─── 2c. PRODUCTS (Beeses Audio / mining equipment) ────────────── -->
     @if (solution.productGroup && products().length) {
       <section id="urunler" class="section section-products">
         <div class="container">
@@ -223,7 +212,6 @@
       </section>
     }
 
-    <!-- ─── 3. KEY CAPABILITIES (BİLEŞENLER) ────────────────────────────── -->
     <section class="section section-capabilities section--bg">
       <div class="container">
         <div class="section-header text-center">
@@ -363,7 +351,6 @@
       </div>
     </section>
 
-    <!-- ─── 4. PROCESS / WORKFLOW ──────────────────────────────────────── -->
     <section class="section section-process">
       <div class="container">
         <div class="section-header text-center">
@@ -389,7 +376,6 @@
       </div>
     </section>
 
-    <!-- ─── 5. TECHNICAL HIGHLIGHTS SHOWCASE ────────────────────────── -->
     <section class="section section-tech-specs">
       <div class="container">
         <div class="tech-showcase">
@@ -430,7 +416,6 @@
       </div>
     </section>
 
-    <!-- ─── 6. BİZE ULAŞIN / CONTACT CTA ───────────────────────────────── -->
     <section class="section section-contact-cta">
       <div class="container">
         <div class="contact-cta-wrapper">
@@ -446,7 +431,6 @@
               {{ t().ctaLead }}
             </p>
 
-            <!-- Quick Channels Bar with Icons -->
             <div class="contact-channels">
               <a href="tel:+905335012929" class="channel-card">
                 <div class="channel-icon phone-icon">
@@ -487,7 +471,6 @@
               </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="cta-actions">
               <a [routerLink]="'/iletisim' | localize" class="btn btn-primary btn-lg">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -505,7 +488,6 @@
       </div>
     </section>
 
-    <!-- ─── 7. OTHER SOLUTIONS (DİĞER ÇÖZÜMLERİMİZ) ─────────────────────── -->
     <section class="section section-other-solutions">
       <div class="container">
         <div class="section-header text-center">

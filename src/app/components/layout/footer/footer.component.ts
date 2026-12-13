@@ -21,8 +21,7 @@ export class FooterComponent {
   contact = CONTACT;
   currentYear = new Date().getFullYear();
 
-  /** Same solution list as the header menu, so both stay in sync */
-  solutions = computed(() => 
+  solutions = computed(() =>
     this.nav().nav.find(item => item.children?.[0]?.route?.startsWith('/cozumlerimiz/'))?.children ?? []
   );
 

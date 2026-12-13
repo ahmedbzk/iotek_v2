@@ -35,15 +35,12 @@ export class HeaderComponent {
   langs = LANGS;
 
   isScrolled = false;
-  /** Home page: the bar is transparent over the dark hero until the page is scrolled */
   isHome = false;
   isMobileMenuOpen = false;
   activeDropdown: string | null = null;
-  /** Open nested group inside a dropdown (e.g. Ürünlerimiz › Ses Sistemleri) */
   activeSubmenu: string | null = null;
 
   constructor() {
-    // Close the drawer on any navigation, including browser back/forward
     this.router.events
       .pipe(filter(e => e instanceof NavigationEnd), takeUntilDestroyed())
       .subscribe(() => {
@@ -54,7 +51,6 @@ export class HeaderComponent {
       });
   }
 
-  /** Transparent bar with light logo/links, shown only at the top of the home page */
   get onHero(): boolean {
     return this.isHome && !this.isScrolled && !this.isMobileMenuOpen;
   }
@@ -74,34 +70,28 @@ export class HeaderComponent {
     if (this.isMobileMenuOpen) this.closeMobileMenu();
   }
 
-  /** True when the current page is one of the group's children (for highlighting the group).
-   *  Nested groups whose children all share one page match on the #fragment too. */
   isGroupActive(item: NavItem): boolean {
     const [path, frag] = this.router.url.split('#');
     const cleanPath = path.split('?')[0];
     const lang = this.i18n.lang();
     return !!item.children?.some(child => {
       if (child.children?.length) {
-        // top-level groups (no fragment) light up anywhere on the page; nested groups need their own section
         return item.fragment ? this.isBranchActive(child) : !!child.route && localizePath(child.route, lang) === cleanPath;
       }
       return !!child.route && localizePath(child.route, lang) === cleanPath && (!item.fragment || child.fragment === frag);
     });
   }
 
-  /** Nested group is active when its own section or one of its children is shown */
   isBranchActive(item: NavItem): boolean {
     const [path, frag] = this.router.url.split('#');
     const own = !!item.route && localizePath(item.route, this.i18n.lang()) === path.split('?')[0] && item.fragment === frag;
     return own || this.isGroupActive(item);
   }
 
-  /** Links into page sections (e.g. /urunlerimiz#sql) are only active when the fragment matches too */
   activeOptions(item: NavItem): IsActiveMatchOptions {
     return item.fragment ? EXACT_PATH_AND_FRAGMENT : EXACT_PATH;
   }
 
-  /** Switching language = opening the same page's URL in the other language (keeps the #section) */
   setLang(lang: Lang) {
     this.activeDropdown = null;
     if (lang === this.i18n.lang()) return;
@@ -118,7 +108,6 @@ export class HeaderComponent {
       return;
     }
     this.isMobileMenuOpen = true;
-    // Open the group containing the current page so it is visible right away
     const group = this.t().nav.find(item => this.isGroupActive(item));
     this.activeDropdown = group?.label ?? null;
     this.activeSubmenu = group?.children?.find(c => c.children && this.isBranchActive(c))?.label ?? null;

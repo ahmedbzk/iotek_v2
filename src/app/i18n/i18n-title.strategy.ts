@@ -9,11 +9,6 @@ export const SITE_URL = 'https://iotek.com.tr';
 const OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 const OG_LOCALES = { tr: 'tr_TR', en: 'en_US' } as const;
 
-/**
- * Sets the page title and SEO meta tags for the active route and language.
- * Routes provide `title` / `data.description` (Turkish) and `data.titleEn` / `data.descriptionEn` (English).
- * The language comes from the URL (I18nService), which is already updated when this runs.
- */
 @Injectable({ providedIn: 'root' })
 export class I18nTitleStrategy extends TitleStrategy {
   private title = inject(Title);
@@ -54,11 +49,9 @@ export class I18nTitleStrategy extends TitleStrategy {
     this.setName('twitter:image', OG_IMAGE);
     this.setLink('canonical', null, isNotFound ? null : url);
 
-    // hreflang: tells search engines the Turkish and English URLs are the same page in two languages
     for (const l of LANGS) this.setLink('alternate', l, isNotFound ? null : urlFor(l));
     this.setLink('alternate', 'x-default', isNotFound ? null : urlFor('tr'));
 
-    // Breadcrumb structured data (Home › Page) so Google can show the page path in results
     const isHome = localizePath(snapshot.url, 'tr') === '/';
     this.setJsonLd('ld-breadcrumb', isNotFound || isHome ? null : {
       '@context': 'https://schema.org',
@@ -70,7 +63,6 @@ export class I18nTitleStrategy extends TitleStrategy {
     });
   }
 
-  /** Creates, updates or (with null data) removes a JSON-LD <script id="…"> in <head> */
   private setJsonLd(id: string, data: object | null): void {
     let script = this.document.getElementById(id);
     if (!data) {
@@ -94,7 +86,6 @@ export class I18nTitleStrategy extends TitleStrategy {
     this.meta.updateTag({ property, content }, `property="${property}"`);
   }
 
-  /** Creates, updates or (with a null href) removes a <link rel="…" [hreflang="…"]> in <head> */
   private setLink(rel: string, hreflang: string | null, href: string | null): void {
     const selector = `link[rel="${rel}"]` + (hreflang ? `[hreflang="${hreflang}"]` : '');
     let link = this.document.head.querySelector<HTMLLinkElement>(selector);

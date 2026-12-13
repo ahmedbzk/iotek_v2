@@ -1,8 +1,4 @@
-<!-- ═══════════════════════════════════
-     HERO SLIDER
-═══════════════════════════════════ -->
 <section class="hero-section">
-  <!-- Page heading for search engines and screen readers; the slide titles are h2s -->
   <h1 class="visually-hidden">{{ t().hero.pageTitle }}</h1>
   <div class="hero-slider">
 
@@ -30,7 +26,6 @@
               <a [routerLink]="'/iletisim' | localize" class="btn btn-outline-white btn-lg">{{ t().hero.contactCta }}</a>
             </div>
           </div>
-          <!-- Sharp image card; the blurred copy above only sets the mood -->
           <div class="hero-visual">
             <div class="hero-visual-frame">
               <img [src]="slide.bgImage" [alt]="slide.title" width="1067" height="800"
@@ -41,7 +36,6 @@
       </div>
     }
 
-    <!-- Controls -->
     <button class="slider-btn slider-prev" (click)="prevSlide()" [attr.aria-label]="t().hero.prev">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
         <polyline points="15 18 9 12 15 6"></polyline>
@@ -53,7 +47,6 @@
       </svg>
     </button>
 
-    <!-- Dots -->
     <div class="slider-dots">
       @for (slide of t().slides; track slide.title; let i = $index) {
         <button class="dot" [class.active]="i === currentSlide"
@@ -64,9 +57,6 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     HAKKIMIZDA
-═══════════════════════════════════ -->
 <section class="about-cta section">
   <div class="container">
     <div class="about-cta-inner">
@@ -120,9 +110,6 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     ÇÖZÜMLERİMİZ
-═══════════════════════════════════ -->
 <section class="services-strip section">
   <div class="container">
     <div class="section-header text-center">
@@ -131,7 +118,6 @@
       <p class="section-desc">{{ t().servicesSection.desc }}</p>
     </div>
 
-    <!-- Slider -->
     <div class="services-slider-wrapper">
       <div class="services-track" [style.transform]="'translateX(' + (-activeServiceIndex * 340) + 'px)'">
         @for (service of t().services; track service.title; let i = $index) {
@@ -195,7 +181,6 @@
       </div>
     </div>
 
-    <!-- Nav -->
     <div class="slider-nav">
       <button class="slider-nav-btn" (click)="prevServiceSlide()" [attr.aria-label]="t().servicesSection.prev">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
@@ -213,14 +198,8 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     ÜRÜNLERİMİZ
-═══════════════════════════════════ -->
 <app-products-showcase></app-products-showcase>
 
-<!-- ═══════════════════════════════════
-     MARKALARIMIZ
-═══════════════════════════════════ -->
 <section class="brands-section section">
   <div class="container">
     <div class="section-header text-center">
@@ -253,9 +232,6 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     STATS
-═══════════════════════════════════ -->
 <section class="stats-section section--sm section--dark">
   <div class="container">
     <div class="stats-grid">
@@ -269,14 +245,10 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════
-     İLETİŞİM FORMU
-═══════════════════════════════════ -->
 <section class="home-contact section">
   <div class="container">
     <div class="home-contact-inner">
 
-      <!-- Sol: Metin & bilgi -->
       <div class="home-contact-text">
         <span class="badge mb-2">{{ t().contact.badge }}</span>
         <h2>{{ t().contact.titleLine1 }}<br>{{ t().contact.titleLine2 }}</h2>
@@ -321,9 +293,7 @@
         </div>
       </div>
 
-      <!-- Sağ: Form -->
       <div class="home-contact-form-wrap">
-        <!-- Below the fold: load the form (and Angular forms) only when it scrolls into view -->
         @defer (on viewport) {
           <app-contact-form idPrefix="hc"></app-contact-form>
         } @placeholder {

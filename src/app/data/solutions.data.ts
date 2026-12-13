@@ -27,9 +27,7 @@ export interface SolutionDetail {
   capabilities: SolutionCapability[];
   technicalHighlights: string[];
   featuresList: string[];
-  /** Group company site this solution is delivered through (shown as a branded band + button) */
   externalUrl?: string;
-  /** Product group listed on this page (from the Ürünlerimiz catalog) */
   productGroup?: ProductGroupId;
 }
 

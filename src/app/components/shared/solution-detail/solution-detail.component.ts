@@ -36,7 +36,6 @@ export class SolutionDetailComponent implements OnChanges {
 
   private productText = localized(URUNLERIMIZ_I18N);
 
-  /** Catalog products of this page's product group (sound → Beeses, mining → our equipment) */
   products = computed(() => {
     const group = this.solution().productGroup;
     if (!group) return [];

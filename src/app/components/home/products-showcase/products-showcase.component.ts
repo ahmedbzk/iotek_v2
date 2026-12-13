@@ -8,7 +8,6 @@ import { LocalizePipe } from '../../../i18n/localize.pipe';
 
 type Filter = ProductCategoryId | 'all';
 
-/** Home page product carousel; product data and texts are shared with the Ürünlerimiz page. */
 @Component({
   selector: 'app-products-showcase',
   standalone: true,
@@ -47,7 +46,6 @@ export class ProductsShowcaseComponent {
   });
 
   constructor() {
-    // Arrow state depends on the rendered width, so it can only be measured in the browser
     afterNextRender(() => this.updateEdges());
   }
 
@@ -58,7 +56,6 @@ export class ProductsShowcaseComponent {
 
   setFilter(filter: Filter): void {
     this.activeFilter.set(filter);
-    // Filtered list is rendered on the next tick; reset scroll and arrow state then
     setTimeout(() => {
       this.track?.nativeElement.scrollTo({ left: 0 });
       this.updateEdges();

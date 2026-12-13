@@ -3,13 +3,9 @@ import { HomeComponent } from './pages/home/home.component';
 import { LEGACY_REDIRECTS } from './seo/redirects';
 import { localizePath } from './i18n/paths';
 
-// Solution pages share one component; `data.slug` is bound to its `slug` input (withComponentInputBinding)
 const loadSolutionDetail = () =>
   import('./components/shared/solution-detail/solution-detail.component').then(m => m.SolutionDetailComponent);
 
-// Turkish title/description go in `title` and `data.description`, English ones in
-// `data.titleEn` and `data.descriptionEn` (see I18nTitleStrategy, which also sets the SEO meta tags).
-// Each page is listed once with its Turkish path; the English route (/en/...) is generated from i18n/paths.ts.
 const pages: Routes = [
   {
     path: '',
@@ -62,7 +58,6 @@ const pages: Routes = [
     }
   },
 
-  // Çözümlerimiz Rotaları
   {
     path: 'cozumlerimiz/kamera-sistemleri',
     loadComponent: loadSolutionDetail,
@@ -141,7 +136,6 @@ const pages: Routes = [
     }
   },
 
-  // Süreçlerimiz Rotası (Süreçler)
   {
     path: 'sureclerimiz',
     loadComponent: () => import('./pages/sureclerimiz/sureclerimiz.component').then(m => m.SureclerimizComponent),
@@ -153,7 +147,6 @@ const pages: Routes = [
     }
   },
 
-  // Yasal Sayfalar
   {
     path: 'gizlilik-politikasi',
     loadComponent: () => import('./pages/legal/legal.component').then(m => m.LegalComponent),
@@ -194,9 +187,8 @@ export const routes: Routes = [
   ...pages,
   ...pages.map(page => ({ ...page, path: localizePath(page.path!, 'en').slice(1) })),
 
-  // Old URLs; the server answers these with a 301 before Angular renders
   ...Object.entries(LEGACY_REDIRECTS).map(([path, redirectTo]) => ({ path, redirectTo, pathMatch: 'full' as const })),
 
-  { path: 'en', children: [notFound('**')] }, // unknown /en/... URLs: English 404
+  { path: 'en', children: [notFound('**')] },
   notFound('**')
 ];

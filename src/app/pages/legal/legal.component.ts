@@ -9,7 +9,6 @@ import { LEGAL_I18N } from './legal.i18n';
 
 type LegalDocId = 'privacy' | 'terms';
 
-/** Renders the privacy policy or terms of use, selected by the route's `data.doc`. */
 @Component({
   selector: 'app-legal',
   standalone: true,

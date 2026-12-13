@@ -1,6 +1,5 @@
 import { BEESES_URL } from '../urunlerimiz/urunlerimiz.data';
 
-/** One image per solution, shared by the hero slides and the "Çözümlerimiz" cards so they stay in sync */
 const SOLUTION_IMAGES = {
   camera: 'assets/images/hero-camera.webp',
   sound: 'assets/images/solutions/ses-sistemleri-overview.webp',
@@ -18,9 +17,7 @@ export interface HeroSlide {
   description: string;
   cta: string;
   ctaRoute: string;
-  /** External CTA target (opens in a new tab); overrides ctaRoute */
   ctaHref?: string;
-  /** Slide is branded as a group company (logo + colors) */
   brand?: 'beeses';
   bgImage: string;
 }
@@ -30,9 +27,7 @@ export interface Brand {
   logo: string;
   description: string;
   url: string;
-  /** Section on the brands page */
   fragment?: string;
-  /** Brand website, opened in a new tab instead of url */
   href?: string;
 }
 
@@ -41,7 +36,6 @@ export interface Service {
   title: string;
   desc: string;
   route: string;
-  /** Delivered through a group company brand (shown in its colors) */
   brand?: 'beeses';
   image: string;
 }

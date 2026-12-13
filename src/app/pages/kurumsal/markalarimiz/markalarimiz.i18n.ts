@@ -8,7 +8,6 @@ interface BrandRow {
   image: string;
   logo: string;
   reverse: boolean;
-  /** Brand website, opened in a new tab */
   href?: string;
 }
 
