@@ -77,12 +77,6 @@
 .fab-whatsapp { --brand: #25d366; }
 .fab-phone { --brand: var(--color-primary); }
 .fab-email { --brand: var(--color-secondary); }
-.fab-instagram {
-  --brand: #e1306c;
-  &:hover, &:focus-visible { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-}
-.fab-linkedin { --brand: #0a66c2; }
-.fab-youtube { --brand: #ff0000; }
 
 .fab-label {
   position: absolute;

@@ -5,13 +5,7 @@ export const CONTACT = {
     href: 'tel:+905335012929'
   },
   email: 'info@iotek.com.tr',
-  whatsapp: '905335012929' as string | null,
-  social: {
-    instagram: 'https://www.instagram.com/iotekcorp/',
-    linkedin: 'https://www.linkedin.com/company/iotekcorp/',
-    youtube: 'https://www.youtube.com/channel/UC8H2WYNX7a5_DyJ2W5ij83A',
-    facebook: 'https://www.facebook.com/iotekcorp/'
-  }
+  whatsapp: '905335012929' as string | null
 };
 
 export function whatsappUrl(number: string): string {

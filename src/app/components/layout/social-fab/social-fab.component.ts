@@ -3,7 +3,7 @@ import { localized } from '../../../i18n/i18n.service';
 import { CONTACT, whatsappUrl } from '../../../config/contact.config';
 import { SOCIAL_FAB_I18N } from './social-fab.i18n';
 
-type Channel = 'whatsapp' | 'phone' | 'email' | 'instagram' | 'linkedin' | 'youtube';
+type Channel = 'whatsapp' | 'phone' | 'email';
 
 interface FabLink {
   id: Channel;
@@ -28,10 +28,7 @@ export class SocialFabComponent {
     if (CONTACT.whatsapp) links.push({ id: 'whatsapp', href: whatsappUrl(CONTACT.whatsapp), external: true });
     links.push(
       { id: 'phone', href: CONTACT.phone.href, external: false },
-      { id: 'email', href: `mailto:${CONTACT.email}`, external: false },
-      { id: 'instagram', href: CONTACT.social.instagram, external: true },
-      { id: 'linkedin', href: CONTACT.social.linkedin, external: true },
-      { id: 'youtube', href: CONTACT.social.youtube, external: true }
+      { id: 'email', href: `mailto:${CONTACT.email}`, external: false }
     );
     return links;
   });
