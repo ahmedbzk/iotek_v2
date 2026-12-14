@@ -619,6 +619,28 @@
   }
 }
 
+// Dar masaüstünde (992–1399px) "Ürünlerimiz" sağ kenara yakın: alt menüyü sola aç,
+// yoksa gizliyken bile sayfa genişliğine eklenip yatay kaydırma çubuğu oluşturuyor.
+@media (min-width: 992px) and (max-width: 1399px) {
+  .dropdown-submenu {
+    left: auto;
+    right: calc(100% + 4px);
+    transform: translateX(6px);
+
+    &::after {
+      right: auto;
+      left: 100%;
+    }
+  }
+
+  .dropdown-sub-chevron { transform: rotate(180deg); }
+
+  .dropdown-sub.open,
+  .dropdown-sub:focus-within {
+    > .dropdown-sub-trigger .dropdown-sub-chevron { transform: rotate(180deg) translateX(2px); }
+  }
+}
+
 .dropdown-sub-dot {
   width: 6px;
   height: 6px;

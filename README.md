@@ -21,7 +21,7 @@ Iotek Teknoloji kurumsal web sitesi. Angular 17 (standalone component'ler) ile y
 
 `src/web.config` (IIS URL Rewrite) şunları yapar: http/www → https://iotek.com.tr 301, sondaki `/` kaldırma, eski adreslerin 301 yönlendirmesi (`src/app/seo/redirects.ts` ile senkron tutulmalı), prerender edilmiş sayfaların sunulması, `/api` altında yalnızca `contact.php`'ye erişim, TR/EN 404 sayfası (gerçek 404 kodu), önbellek ve güvenlik başlıkları.
 
-Cloudflare: SSL modu şu an **Flexible** (sunucuda sertifika yok). İleride Cloudflare Origin Certificate Plesk'e kurulup **Full (strict)**'e geçilmesi önerilir. `contact.php` ziyaretçi IP'sini, istek gerçekten Cloudflare IP'lerinden geliyorsa `CF-Connecting-IP` başlığından alır (hız sınırı için).
+Cloudflare: SSL modu **Full (strict)**; sunucuda Cloudflare Origin Certificate (10 Aralık 2041'e kadar geçerli) kurulu. `contact.php` ziyaretçi IP'sini, istek gerçekten Cloudflare IP'lerinden geliyorsa `CF-Connecting-IP` başlığından alır (hız sınırı için).
 
 Sunucuya `dist/iotek_v2/browser/` dışında bir şey yüklenmez; `dist/iotek_v2/server/` sadece prerender için üretilir.
 
